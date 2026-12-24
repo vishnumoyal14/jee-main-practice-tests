@@ -756,6 +756,415 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
 ]);
 
 window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Electrostatics (round 2) ---------------- */
+{id:'elec-7', ch:'electrostatics', type:'num', lvl:'medium',
+ q:'2 &mu;C ke point charge se 30 cm door electric potential kitna hai? (V me, k = 9&times;10<sup>9</sup>)',
+ ans:60000, tol:1,
+ sol:'V = kq/r = 9&times;10<sup>9</sup> &times; 2&times;10<sup>-6</sup> / 0.3 = 6&times;10<sup>4</sup> V.'},
+
+{id:'elec-8', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Electric field lines ek doosre ko intersect kyun nahi karti?',
+ o:['Intersection par do directions ka field matlab hota, jo possible nahi','Wo seedhi hoti hain','Wo hamesha parallel hoti hain','Unme energy nahi hoti'], a:0,
+ sol:'Har point par field ki ek hi direction hoti hai. Intersection ka matlab ek point par do directions, jo impossible hai.'},
+
+{id:'elec-9', ch:'electrostatics', type:'num', lvl:'easy',
+ q:'2 &mu;F aur 3 &mu;F ke capacitors parallel me jude hain. Equivalent capacitance? (&mu;F me)',
+ ans:5, tol:0.01,
+ sol:'Parallel me capacitance add hoti hai: 2 + 3 = 5 &mu;F.'},
+
+{id:'elec-10', ch:'electrostatics', type:'mcq', lvl:'medium',
+ q:'Uniform electric field me rakhe electric dipole par kya lagta hai?',
+ o:['Torque lagta hai par net force zero','Net force lagta hai par torque zero','Dono lagte hain','Kuch nahi lagta'], a:0,
+ sol:'Dono charges par barabar aur ulti force lagti hai, isliye net force zero, par unke beech separation se torque banta hai (&tau; = pE sin&theta;).'},
+
+{id:'elec-11', ch:'electrostatics', type:'num', lvl:'easy',
+ q:'2 C charge ko 10 V potential difference ke through le jane me kitna work hota hai? (J me)',
+ ans:20, tol:0.01,
+ sol:'W = qV = 2 &times; 10 = 20 J.'},
+
+{id:'elec-12', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Charged spherical shell ke andar electric field kitna hota hai?',
+ o:['Zero','Surface par maximum','Andar badhta hai','Uniform non-zero'], a:0,
+ sol:'Gauss law se, shell ke andar koi charge enclosed nahi, isliye E = 0. Potential andar constant rehta hai.'},
+
+/* ---------------- Current Electricity (round 2) ---------------- */
+{id:'curr-7', ch:'current', type:'num', lvl:'easy',
+ q:'Teen 3 &Omega; ke resistors parallel me jode gaye. Equivalent resistance? (&Omega;)',
+ ans:1, tol:0.01,
+ sol:'1/R = 1/3 + 1/3 + 1/3 = 1 &rArr; R = 1 &Omega;.'},
+
+{id:'curr-8', ch:'current', type:'num', lvl:'easy',
+ q:'5 &Omega; ke resistor me 2 A current beh raha hai. Usme power loss kitni hai? (W)',
+ ans:20, tol:0.01,
+ sol:'P = I<sup>2</sup>R = 4 &times; 5 = 20 W.'},
+
+{id:'curr-9', ch:'current', type:'mcq', lvl:'easy',
+ q:'Kirchhoff ka voltage law kis conservation par based hai?',
+ o:['Energy conservation','Charge conservation','Momentum conservation','Mass conservation'], a:0,
+ sol:'Closed loop me potential changes ka sum zero hota hai, kyunki energy conserve rehti hai.'},
+
+{id:'curr-10', ch:'current', type:'num', lvl:'medium',
+ q:'10 V EMF aur 2 &Omega; internal resistance wali battery 3 &Omega; ke resistor se judi hai. Terminal voltage kitna hai? (V)',
+ ans:6, tol:0.01,
+ sol:'I = 10/(3+2) = 2 A. Terminal voltage = E &minus; Ir = 10 &minus; 4 = 6 V.'},
+
+{id:'curr-11', ch:'current', type:'mcq', lvl:'easy',
+ q:'Resistivity kis par depend karti hai?',
+ o:['Material aur temperature par','Sirf lambai par','Sirf area par','Sirf voltage par'], a:0,
+ sol:'&rho; material ka property hai (temperature se badalta hai). Resistance R = &rho;L/A dimensions par depend karta hai.'},
+
+{id:'curr-12', ch:'current', type:'num', lvl:'medium',
+ q:'100 W ka bulb 200 V par chalta hai. Uska resistance kitna hai? (&Omega;)',
+ ans:400, tol:0.01,
+ sol:'R = V<sup>2</sup>/P = 40000/100 = 400 &Omega;.'},
+
+/* ---------------- Rotational Motion (round 2) ---------------- */
+{id:'rot-7', ch:'rotation', type:'num', lvl:'easy',
+ q:'0.5 m door point par 10 N ka force perpendicular lagta hai. Torque kitna hai? (N&middot;m)',
+ ans:5, tol:0.01,
+ sol:'&tau; = r F sin&theta; = 0.5 &times; 10 &times; 1 = 5 N&middot;m.'},
+
+{id:'rot-8', ch:'rotation', type:'mcq', lvl:'easy',
+ q:'Moment of inertia kis par depend karta hai?',
+ o:['Mass distribution aur axis ki position par','Sirf mass par','Sirf angular velocity par','Sirf torque par'], a:0,
+ sol:'I = &Sigma;mr<sup>2</sup>. Mass axis se jitna door, I utna zyada. Isliye axis badalne par I badal jata hai.'},
+
+{id:'rot-9', ch:'rotation', type:'num', lvl:'medium',
+ q:'Ek wheel 20 rad/s se 4 s me ruk jata hai. Angular deceleration kitna hai? (rad/s<sup>2</sup>)',
+ ans:5, tol:0.01,
+ sol:'&alpha; = (&omega;<sub>f</sub> &minus; &omega;<sub>i</sub>)/t = (0 &minus; 20)/4 = &minus;5, magnitude 5 rad/s<sup>2</sup>.'},
+
+{id:'rot-10', ch:'rotation', type:'mcq', lvl:'medium',
+ q:'Radius of gyration k ka formula kya hai?',
+ o:['k = &radic;(I/M)','k = I/M','k = IM','k = &radic;(M/I)'], a:0,
+ sol:'I = Mk<sup>2</sup> se k = &radic;(I/M). Ye batata hai ki poori mass axis se kitni door concentrated ho.'},
+
+{id:'rot-11', ch:'rotation', type:'num', lvl:'easy',
+ q:'I = 2 kg m<sup>2</sup> aur &omega; = 3 rad/s. Angular momentum kitna hai?',
+ ans:6, tol:0.01,
+ sol:'L = I&omega; = 2 &times; 3 = 6 kg m<sup>2</sup>/s.'},
+
+{id:'rot-12', ch:'rotation', type:'mcq', lvl:'medium',
+ q:'Rolling body ki total kinetic energy kya hoti hai?',
+ o:['&frac12;mv<sup>2</sup> + &frac12;I&omega;<sup>2</sup>','Sirf &frac12;mv<sup>2</sup>','Sirf &frac12;I&omega;<sup>2</sup>','mv<sup>2</sup>'], a:0,
+ sol:'Rolling me translation aur rotation dono hote hain, isliye dono energies add hoti hain.'},
+
+/* ---------------- Atomic Structure (round 2) ---------------- */
+{id:'atom-7', ch:'atomic', type:'num', lvl:'easy',
+ q:'n = 2 shell me maximum kitne electrons ho sakte hain?',
+ ans:8, tol:0.01,
+ sol:'2n<sup>2</sup> = 2(4) = 8.'},
+
+{id:'atom-8', ch:'atomic', type:'mcq', lvl:'easy',
+ q:'Heisenberg uncertainty principle kya kehta hai?',
+ o:['Position aur momentum dono ko ek saath exactly nahi jaan sakte','Energy aur time hamesha exact hote hain','Electron ka path fixed hota hai','Sirf position measure nahi kar sakte'], a:0,
+ sol:'&Delta;x&middot;&Delta;p &ge; h/4&pi;. Ek jitna exact, doosra utna hi uncertain.'},
+
+{id:'atom-9', ch:'atomic', type:'num', lvl:'medium',
+ q:'620 nm wavelength ke photon ki energy kitni hai? (eV me, 2 decimal)',
+ ans:2.0, tol:0.05,
+ sol:'E = 1240/&lambda;(nm) = 1240/620 = 2.0 eV.'},
+
+{id:'atom-10', ch:'atomic', type:'mcq', lvl:'easy',
+ q:'Hund ka rule kya kehta hai?',
+ o:['Pehle har degenerate orbital me ek electron, phir pairing','Pehle pairing hoti hai','Electrons sirf s orbital me jate hain','Orbitals ka order fixed nahi'], a:0,
+ sol:'Same energy ke orbitals me electrons pehle singly bharte hain (same spin), phir pairing hoti hai. Isliye half-filled orbitals stable hote hain.'},
+
+{id:'atom-11', ch:'atomic', type:'mcq', lvl:'medium',
+ q:'Hydrogen atom me n-ve orbit ka radius kis ke proportional hai?',
+ o:['n<sup>2</sup>','n','1/n','1/n<sup>2</sup>'], a:0,
+ sol:'r<sub>n</sub> = 0.529 n<sup>2</sup> &Aring;. Radius n<sup>2</sup> se badhta hai.'},
+
+{id:'atom-12', ch:'atomic', type:'num', lvl:'hard',
+ q:'3p orbital me kitne radial nodes hote hain?',
+ ans:1, tol:0.01,
+ sol:'Radial nodes = n &minus; l &minus; 1 = 3 &minus; 1 &minus; 1 = 1.'},
+
+/* ---------------- Chemical Bonding (round 2) ---------------- */
+{id:'bond-7', ch:'bonding', type:'num', lvl:'medium',
+ q:'C<sub>2</sub>H<sub>4</sub> (ethene) me total kitne sigma bonds hain?',
+ ans:5, tol:0.01,
+ sol:'4 C&ndash;H sigma + 1 C&ndash;C sigma = 5. (C=C ka doosra bond pi hai.)'},
+
+{id:'bond-8', ch:'bonding', type:'mcq', lvl:'medium',
+ q:'Bond angle ka sahi order kaunsa hai?',
+ o:['H<sub>2</sub>O < NH<sub>3</sub> < CH<sub>4</sub>','CH<sub>4</sub> < NH<sub>3</sub> < H<sub>2</sub>O','NH<sub>3</sub> < H<sub>2</sub>O < CH<sub>4</sub>','Teeno barabar'], a:0,
+ sol:'Lone pairs bond angle ghatate hain. CH<sub>4</sub> 109.5&deg;, NH<sub>3</sub> 107&deg;, H<sub>2</sub>O 104.5&deg;.'},
+
+{id:'bond-9', ch:'bonding', type:'num', lvl:'hard',
+ q:'NH<sub>4</sub><sup>+</sup> me nitrogen ka formal charge kitna hai?',
+ ans:1, tol:0.01,
+ sol:'Formal charge = valence electrons &minus; (lone pair electrons + &frac12; bonding electrons) = 5 &minus; (0 + 4) = +1.'},
+
+{id:'bond-10', ch:'bonding', type:'mcq', lvl:'easy',
+ q:'N<sub>2</sub> aur O<sub>2</sub> me kiska bond order zyada hai?',
+ o:['N<sub>2</sub> (3)','O<sub>2</sub> (2)','Dono barabar','Compare nahi kar sakte'], a:0,
+ sol:'N<sub>2</sub> ka bond order 3 (triple bond), O<sub>2</sub> ka 2 (double bond).'},
+
+{id:'bond-11', ch:'bonding', type:'mcq', lvl:'easy',
+ q:'Ionic bond kaise banta hai?',
+ o:['Electron transfer se','Electron sharing se','Proton transfer se','Neutron sharing se'], a:0,
+ sol:'Ek atom electron deta hai, doosra leta hai, aur ions ke beech electrostatic attraction se bond banta hai.'},
+
+{id:'bond-12', ch:'bonding', type:'num', lvl:'easy',
+ q:'H<sub>2</sub>O molecule me total kitne lone pairs hain?',
+ ans:2, tol:0.01,
+ sol:'Oxygen ke paas 6 valence electrons me se 2 bond banate hain, baaki 4 do lone pairs banate hain.'},
+
+/* ---------------- Coordination Compounds (round 2) ---------------- */
+{id:'coord-7', ch:'coordination', type:'num', lvl:'medium',
+ q:'[Co(NH<sub>3</sub>)<sub>6</sub>]Cl<sub>3</sub> solution me total kitne ions deta hai?',
+ ans:4, tol:0.01,
+ sol:'Ek [Co(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup> aur teen Cl<sup>&minus;</sup>, total 4 ions.'},
+
+{id:'coord-8', ch:'coordination', type:'mcq', lvl:'easy',
+ q:'EDTA kaunsa ligand hai?',
+ o:['Hexadentate','Bidentate','Monodentate','Tridentate'], a:0,
+ sol:'EDTA apne 6 donor atoms (2 N + 4 O) se judta hai, isliye hexadentate. Isi liye chelate complexes bahut stable banate hain.'},
+
+{id:'coord-9', ch:'coordination', type:'num', lvl:'medium',
+ q:'[Ni(CO)<sub>4</sub>] me Ni ka oxidation state kya hai?',
+ ans:0, tol:0.01,
+ sol:'CO neutral ligand hai, isliye complex neutral hone ke liye Ni ka oxidation state 0 hoga.'},
+
+{id:'coord-10', ch:'coordination', type:'mcq', lvl:'hard',
+ q:'[Fe(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> me kitne unpaired electrons hain?',
+ o:['4','0','2','5'], a:0,
+ sol:'Fe<sup>2+</sup> = d<sup>6</sup>. H<sub>2</sub>O weak field ligand hai, isliye high spin: t<sub>2g</sub><sup>4</sup>e<sub>g</sub><sup>2</sup>, matlab 4 unpaired.'},
+
+{id:'coord-11', ch:'coordination', type:'mcq', lvl:'medium',
+ q:'Ambidentate ligand ka example kaunsa hai?',
+ o:['SCN<sup>&minus;</sup>','NH<sub>3</sub>','H<sub>2</sub>O','Cl<sup>&minus;</sup>'], a:0,
+ sol:'SCN<sup>&minus;</sup> S ya N se jud sakta hai (thiocyanato ya isothiocyanato). Aise ligand ambidentate kehlate hain.'},
+
+{id:'coord-12', ch:'coordination', type:'num', lvl:'medium',
+ q:'[Fe(C<sub>2</sub>O<sub>4</sub>)<sub>3</sub>]<sup>3&minus;</sup> me Fe ka coordination number kitna hai?',
+ ans:6, tol:0.01,
+ sol:'Oxalate bidentate hai, teen ligands &rArr; 3 &times; 2 = 6 donor atoms.'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Chemical Kinetics (round 2) ---------------- */
+{id:'kinet-7', ch:'kinetics', type:'mcq', lvl:'medium',
+ q:'Second order reaction (rate = k[A]<sup>2</sup>) ke rate constant ki unit kya hai?',
+ o:['L mol<sup>-1</sup> s<sup>-1</sup>','s<sup>-1</sup>','mol L<sup>-1</sup> s<sup>-1</sup>','mol<sup>2</sup> L<sup>-2</sup> s<sup>-1</sup>'], a:0,
+ sol:'k = rate/[A]<sup>2</sup> = (mol L<sup>-1</sup> s<sup>-1</sup>)/(mol L<sup>-1</sup>)<sup>2</sup> = L mol<sup>-1</sup> s<sup>-1</sup>.'},
+
+{id:'kinet-8', ch:'kinetics', type:'num', lvl:'medium',
+ q:'Zero order reaction me k = 0.1 M/s hai aur initial concentration 1 M hai. Poori tarah khatam hone me kitna time lagega? (s)',
+ ans:10, tol:0.01,
+ sol:'Zero order me [A] = [A]<sub>0</sub> &minus; kt. [A] = 0 rakhne par t = 1/0.1 = 10 s.'},
+
+{id:'kinet-9', ch:'kinetics', type:'num', lvl:'medium',
+ q:'First order reaction ki half life 20 min hai. 60 min baad kitna percentage bachega?',
+ ans:12.5, tol:0.1,
+ sol:'60 min = 3 half lives. 100 &rarr; 50 &rarr; 25 &rarr; 12.5%.'},
+
+{id:'kinet-10', ch:'kinetics', type:'mcq', lvl:'easy',
+ q:'Catalyst reaction par kya asar karta hai?',
+ o:['Activation energy kam karke rate badhata hai, equilibrium nahi badalta','Equilibrium ko product side shift karta hai','Reaction ko rukwa deta hai','Sirf temperature badhata hai'], a:0,
+ sol:'Catalyst alternative path deta hai jiski E<sub>a</sub> kam hoti hai, isliye rate badhti hai. Equilibrium constant aur position nahi badalte.'},
+
+{id:'kinet-11', ch:'kinetics', type:'num', lvl:'easy',
+ q:'First order reaction ka k = 0.0693 min<sup>-1</sup>. Half life kitni hai? (min)',
+ ans:10, tol:0.01,
+ sol:'t<sub>1/2</sub> = 0.693/k = 0.693/0.0693 = 10 min.'},
+
+{id:'kinet-12', ch:'kinetics', type:'mcq', lvl:'easy',
+ q:'Reaction rate ko kaise define karte hain?',
+ o:['Reactant ki concentration me kami per unit time','Product ki total concentration','Reactant ka mass','Reaction ka temperature'], a:0,
+ sol:'Rate = reactant ki concentration ghatne ki dar (ya product badhne ki dar), per unit time. Ye hamesha positive hoti hai.'},
+
+/* ---------------- Quadratic Equations (round 2) ---------------- */
+{id:'quad-7', ch:'quadratic', type:'num', lvl:'medium',
+ q:'2x<sup>2</sup> &minus; 7x + 3 = 0 ke roots ka product kitna hai? (decimal)',
+ ans:1.5, tol:0.01,
+ sol:'Product = c/a = 3/2 = 1.5.'},
+
+{id:'quad-8', ch:'quadratic', type:'mcq', lvl:'medium',
+ q:'Agar equation ke roots ek doosre ke reciprocal hon to kya sach hai?',
+ o:['a = c','a = b','b = c','a + c = 0'], a:0,
+ sol:'Product of roots = c/a = 1 &rArr; a = c.'},
+
+{id:'quad-9', ch:'quadratic', type:'num', lvl:'easy',
+ q:'x<sup>2</sup> &minus; 6x + 9 = 0 ke equal roots hain. Root kya hai?',
+ ans:3, tol:0.01,
+ sol:'(x&minus;3)<sup>2</sup> = 0 &rArr; x = 3. (Ya x = &minus;b/2a = 6/2 = 3.)'},
+
+{id:'quad-10', ch:'quadratic', type:'mcq', lvl:'easy',
+ q:'Agar discriminant negative ho to roots kaisi hoti hain?',
+ o:['Complex conjugate','Real aur equal','Real aur distinct','Zero'], a:0,
+ sol:'D < 0 &rArr; square root negative &rArr; roots complex conjugate pair hote hain.'},
+
+{id:'quad-11', ch:'quadratic', type:'num', lvl:'easy',
+ q:'x<sup>2</sup> + 4x &minus; 5 = 0 ke roots ka sum kitna hai?',
+ ans:-4, tol:0.01,
+ sol:'Sum = &minus;b/a = &minus;4.'},
+
+{id:'quad-12', ch:'quadratic', type:'mcq', lvl:'medium',
+ q:'Agar &alpha; aur &beta; roots hain to equation kaunsa hai?',
+ o:['x<sup>2</sup> &minus; (&alpha;+&beta;)x + &alpha;&beta; = 0','x<sup>2</sup> + (&alpha;+&beta;)x + &alpha;&beta; = 0','x<sup>2</sup> &minus; &alpha;&beta;x + (&alpha;+&beta;) = 0','x<sup>2</sup> + &alpha;&beta;x &minus; (&alpha;+&beta;) = 0'], a:0,
+ sol:'x<sup>2</sup> &minus; (sum)x + (product) = 0. Sum &alpha;+&beta;, product &alpha;&beta;.'},
+
+/* ---------------- Three Dimensional Geometry (round 2) ---------------- */
+{id:'td-7', ch:'threeD', type:'num', lvl:'easy',
+ q:'Points (2, 3, 4) aur (2, 3, 10) ke beech ki doori kitni hai?',
+ ans:6, tol:0.01,
+ sol:'Sirf z badla: |10 &minus; 4| = 6.'},
+
+{id:'td-8', ch:'threeD', type:'mcq', lvl:'easy',
+ q:'Plane x = 0 kya hai?',
+ o:['yz-plane','xy-plane','xz-plane','x-axis'], a:0,
+ sol:'x = 0 par saare points ka x-coordinate zero, matlab poora yz-plane.'},
+
+{id:'td-9', ch:'threeD', type:'num', lvl:'medium',
+ q:'Point (3, 4, 0) ki z-axis se doori kitni hai?',
+ ans:5, tol:0.01,
+ sol:'z-axis se doori = &radic;(x<sup>2</sup> + y<sup>2</sup>) = &radic;(9+16) = 5.'},
+
+{id:'td-10', ch:'threeD', type:'mcq', lvl:'easy',
+ q:'x-axis ke parallel line ke direction ratios kya honge?',
+ o:['(1, 0, 0)','(0, 1, 0)','(0, 0, 1)','(1, 1, 0)'], a:0,
+ sol:'x-axis ki direction (1, 0, 0) hai, isliye parallel line ke DRs bhi usi ke proportional honge.'},
+
+{id:'td-11', ch:'threeD', type:'num', lvl:'easy',
+ q:'Planes z = 3 aur z = 7 ke beech ki doori kitni hai?',
+ ans:4, tol:0.01,
+ sol:'Dono parallel planes hain, doori = |7 &minus; 3| = 4.'},
+
+{id:'td-12', ch:'threeD', type:'mcq', lvl:'medium',
+ q:'Agar line ke direction ratios plane ke normal ke proportional hon to line aur plane ke beech ka angle kya hai?',
+ o:['90&deg; (line plane ke perpendicular)','0&deg; (line plane me)','45&deg;','60&deg;'], a:0,
+ sol:'Line normal ke along hai, matlab plane ke perpendicular. Isi liye line plane ko 90&deg; par kaatti hai.'},
+
+/* ---------------- Definite Integration (round 2) ---------------- */
+{id:'def-7', ch:'definite', type:'num', lvl:'easy',
+ q:'&int;<sub>0</sub><sup>2</sup> x<sup>3</sup> dx kitna hai?',
+ ans:4, tol:0.01,
+ sol:'[x<sup>4</sup>/4] 0 se 2 = 16/4 = 4.'},
+
+{id:'def-8', ch:'definite', type:'mcq', lvl:'medium',
+ q:'Agar f(x) odd function ho to &int;<sub>&minus;a</sub><sup>a</sup> f(x)dx kitna hota hai?',
+ o:['Zero','2&int;<sub>0</sub><sup>a</sup> f(x)dx','a','f(a)'], a:0,
+ sol:'Odd function ka symmetric interval par integral zero hota hai, kyunki dono taraf ke hisse cancel ho jate hain.'},
+
+{id:'def-9', ch:'definite', type:'num', lvl:'easy',
+ q:'&int;<sub>0</sub><sup>&pi;</sup> sin x dx kitna hai?',
+ ans:2, tol:0.01,
+ sol:'[&minus;cos x] 0 se &pi; = &minus;(&minus;1) + 1 = 2.'},
+
+{id:'def-10', ch:'definite', type:'mcq', lvl:'medium',
+ q:'&int;<sub>0</sub><sup>1</sup> dx/(1+x<sup>2</sup>) kitna hai?',
+ o:['&pi;/4','&pi;/2','1','&pi;'], a:0,
+ sol:'[tan<sup>&minus;1</sup>x] 0 se 1 = &pi;/4 &minus; 0 = &pi;/4.'},
+
+{id:'def-11', ch:'definite', type:'num', lvl:'medium',
+ q:'&int;<sub>1</sub><sup>2</sup> (1/x) dx kitna hai? (2 decimal)',
+ ans:0.69, tol:0.01,
+ sol:'[ln x] 1 se 2 = ln2 &asymp; 0.693.'},
+
+{id:'def-12', ch:'definite', type:'mcq', lvl:'medium',
+ q:'Agar f(x) even function ho to &int;<sub>&minus;a</sub><sup>a</sup> f(x)dx kitna hota hai?',
+ o:['2&int;<sub>0</sub><sup>a</sup> f(x)dx','Zero','&int;<sub>0</sub><sup>a</sup> f(x)dx','a&middot;f(a)'], a:0,
+ sol:'Even function symmetric hota hai, isliye dono taraf ka area barabar hota hai aur total double ho jata hai.'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Vector Algebra (round 2) ---------------- */
+{id:'vec-7', ch:'vectoralgebra', type:'num', lvl:'easy',
+ q:'|2&icirc; &minus; 3&jcirc; + 6k&#770;| kitna hai?',
+ ans:7, tol:0.01,
+ sol:'&radic;(4 + 9 + 36) = &radic;49 = 7.'},
+
+{id:'vec-8', ch:'vectoralgebra', type:'mcq', lvl:'easy',
+ q:'Vector a ki direction me unit vector kya hota hai?',
+ o:['a/|a|','a&middot;|a|','a &times; |a|','|a|/a'], a:0,
+ sol:'Unit vector = vector / uski magnitude, isliye a/|a|. Iski magnitude 1 hoti hai.'},
+
+{id:'vec-9', ch:'vectoralgebra', type:'num', lvl:'easy',
+ q:'a = &icirc; + &jcirc; aur b = &icirc; &minus; &jcirc;. a&middot;b kitna hai?',
+ ans:0, tol:0.01,
+ sol:'(1)(1) + (1)(&minus;1) = 0. Matlab dono perpendicular hain.'},
+
+{id:'vec-10', ch:'vectoralgebra', type:'mcq', lvl:'easy',
+ q:'a &times; a kitna hota hai?',
+ o:['Zero vector','a<sup>2</sup>','2a','Unit vector'], a:0,
+ sol:'Same vector ka cross product zero hota hai, kyunki unke beech angle 0 aur sin 0 = 0.'},
+
+{id:'vec-11', ch:'vectoralgebra', type:'num', lvl:'medium',
+ q:'Vector a = 3&icirc; + 4&jcirc; ka x-axis ke along component kitna hai?',
+ ans:3, tol:0.01,
+ sol:'x-component seedha coefficient hai: 3.'},
+
+{id:'vec-12', ch:'vectoralgebra', type:'mcq', lvl:'medium',
+ q:'Do vectors parallel kab hote hain?',
+ o:['Jab ek doosre ka scalar multiple ho','Jab unka dot product zero ho','Jab unki magnitude barabar ho','Jab unka cross product maximum ho'], a:0,
+ sol:'a = &lambda;b (&lambda; &ne; 0) matlab parallel. Dot product zero hone ka matlab perpendicular hota hai.'},
+
+/* ---------------- Trigonometric Ratios (round 2) ---------------- */
+{id:'tr-7', ch:'trigratios', type:'num', lvl:'easy',
+ q:'cos 60&deg; ka value kya hai? (decimal)',
+ ans:0.5, tol:0.01,
+ sol:'cos 60&deg; = 1/2 = 0.5.'},
+
+{id:'tr-8', ch:'trigratios', type:'mcq', lvl:'medium',
+ q:'sin(A + B) ka formula kaunsa hai?',
+ o:['sinA cosB + cosA sinB','sinA cosB &minus; cosA sinB','cosA cosB &minus; sinA sinB','sinA sinB + cosA cosB'], a:0,
+ sol:'sin(A+B) = sinA cosB + cosA sinB. Minus wala sin(A&minus;B) ke liye hota hai.'},
+
+{id:'tr-9', ch:'trigratios', type:'num', lvl:'easy',
+ q:'tan 30&deg; ka value kya hai? (2 decimal)',
+ ans:0.58, tol:0.02,
+ sol:'tan 30&deg; = 1/&radic;3 = 0.577 &asymp; 0.58.'},
+
+{id:'tr-10', ch:'trigratios', type:'mcq', lvl:'easy',
+ q:'sin 2&theta; kis ke barabar hai?',
+ o:['2 sin&theta; cos&theta;','2 sin&theta;','sin<sup>2</sup>&theta;','1 &minus; 2cos<sup>2</sup>&theta;'], a:0,
+ sol:'sin2&theta; = 2 sin&theta; cos&theta;. (1 &minus; 2cos<sup>2</sup>&theta; = &minus;cos2&theta; hota hai.)'},
+
+{id:'tr-11', ch:'trigratios', type:'num', lvl:'easy',
+ q:'sin 90&deg; + cos 0&deg; kitna hai?',
+ ans:2, tol:0.01,
+ sol:'1 + 1 = 2.'},
+
+{id:'tr-12', ch:'trigratios', type:'mcq', lvl:'medium',
+ q:'cos(90&deg; + &theta;) kis ke barabar hai?',
+ o:['&minus;sin&theta;','sin&theta;','cos&theta;','&minus;cos&theta;'], a:0,
+ sol:'Doosre quadrant me cos negative hota hai: cos(90&deg;+&theta;) = &minus;sin&theta;.'},
+
+/* ---------------- Trigonometric Equations (round 2) ---------------- */
+{id:'te-7', ch:'trigeq', type:'num', lvl:'medium',
+ q:'cos x = 1/2 ke [0, 2&pi;] me kitne solutions hain?',
+ ans:2, tol:0.01,
+ sol:'x = &pi;/3 aur 5&pi;/3. Do solutions.'},
+
+{id:'te-8', ch:'trigeq', type:'mcq', lvl:'easy',
+ q:'tan x = 0 ka general solution kya hai?',
+ o:['x = n&pi;','x = n&pi;/2','x = (2n+1)&pi;/2','x = 2n&pi;'], a:0,
+ sol:'tan x zero hota hai x = 0, &pi;, 2&pi; ... par, matlab x = n&pi;.'},
+
+{id:'te-9', ch:'trigeq', type:'num', lvl:'easy',
+ q:'sin x = 1 ka [0, 2&pi;] me solution kitna hai? (radian me, 2 decimal)',
+ ans:1.57, tol:0.02,
+ sol:'sin x = 1 sirf x = &pi;/2 par. &pi;/2 = 1.5708 &asymp; 1.57.'},
+
+{id:'te-10', ch:'trigeq', type:'mcq', lvl:'easy',
+ q:'sin x = 2 ka kya solution hai?',
+ o:['Koi real solution nahi','x = &pi;/2','x = 0','x = &pi;'], a:0,
+ sol:'sin x ki range [&minus;1, 1] hai, isliye 2 kabhi nahi mil sakta. Real solution nahi.'},
+
+{id:'te-11', ch:'trigeq', type:'num', lvl:'medium',
+ q:'tan x = 1 ke [0, 2&pi;) me kitne solutions hain?',
+ ans:2, tol:0.01,
+ sol:'x = &pi;/4 aur 5&pi;/4. Do solutions.'},
+
+{id:'te-12', ch:'trigeq', type:'mcq', lvl:'medium',
+ q:'sin 2x = 0 ka general solution kya hai?',
+ o:['x = n&pi;/2','x = n&pi;','x = 2n&pi;','x = (2n+1)&pi;/4'], a:0,
+ sol:'2x = n&pi; &rArr; x = n&pi;/2.'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
 /* ---------------- Matrices ---------------- */
 {id:'mat-1', ch:'matrices', type:'mcq', lvl:'easy',
  q:'A ka order 3&times;2 hai aur B ka order 2&times;4 hai. AB ka order kya hoga?',
