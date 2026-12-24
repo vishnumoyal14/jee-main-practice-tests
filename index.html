@@ -1506,7 +1506,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
           return '<div class="' + cls + '"><span class="key">' + 'ABCD'[j] + '</span><span>' + op + '</span></div>';
         }).join('') + '</div>';
       }
-      h += '<div class="ansline">Tumhara answer: <b>' + U.esc(String(your)) + '</b> &nbsp;&middot;&nbsp; Sahi answer: <b class="ok">' + U.esc(String(right)) + '</b></div>' +
+      h += '<div class="ansline">Tumhara answer: <b>' + String(your) + '</b> &nbsp;&middot;&nbsp; Sahi answer: <b class="ok">' + String(right) + '</b></div>' +
         '<div class="sol"><b>Solution:</b> ' + q.sol + '</div>' +
         '<div class="small" style="margin-top:6px">Time: ' + U.fmt(row.timeMs / 1000) + '</div></div>';
     });
