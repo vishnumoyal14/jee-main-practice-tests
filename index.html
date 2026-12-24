@@ -79,7 +79,8 @@ p{margin:0 0 10px}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{
   display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;
-  padding:12px 14px;cursor:pointer;background:#fff;font-size:16px;
+  padding:12px 14px;cursor:pointer;background:#fff;font-size:16px;font-family:inherit;
+  color:var(--ink);text-align:left;width:100%;line-height:1.45;min-height:48px;
 }
 .opt:active{background:#f7f9fd}
 .opt.sel{border-color:var(--blue);background:var(--blue-soft)}
@@ -1302,8 +1303,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     h += '<div class="qtext">' + q.q + '</div>';
     if (q.type === 'mcq') {
       h += '<div class="opts">' + q.o.map(function (op, i) {
-        return '<div class="opt' + (it.answer === i ? ' sel' : '') + '" data-act="opt" data-i="' + i + '">' +
-          '<span class="key">' + 'ABCD'[i] + '</span><span>' + op + '</span></div>';
+        return '<button class="opt' + (it.answer === i ? ' sel' : '') + '" data-act="opt" data-i="' + i + '">' +
+          '<span class="key">' + 'ABCD'[i] + '</span><span>' + op + '</span></button>';
       }).join('') + '</div>';
     } else {
       h += '<div class="numwrap"><input id="numans" type="text" inputmode="decimal" placeholder="Answer" value="' +
@@ -1599,6 +1600,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     else if (S.view === 'review') h = U.renderReview(null, S.rfilter);
     else if (S.view === 'history') h = U.renderHistory();
     el.innerHTML = h;
+    var tbar = document.getElementById('timer');
+    if (tbar) tbar.style.display = (S.view === 'test' && S.test) ? 'block' : 'none';
     if (S.view === 'test' && S.test) {
       var el2 = document.getElementById('timer');
       if (el2) {
