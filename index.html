@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Mera Test Platform</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#16213c; --muted:#5b6478; --line:#dde2ec; --bg:#f2f5fa; --card:#fff;
+  --blue:#1a56db; --blue-soft:#e8effd; --green:#0f8a4f; --green-soft:#e6f5ec;
+  --red:#c92a1f; --red-soft:#fdeceb; --amber:#a86b00; --amber-soft:#fff4d6;
+  --purple:#6b3fa0; --purple-soft:#f0e9fa; --radius:14px;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.5;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:700}
+p{margin:0 0 10px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 64px}
+.topbar{
+  position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;
+}
+.topbar .brand{font-weight:800;letter-spacing:-.2px;font-size:17px}
+.topbar .brand span{color:var(--blue)}
+.topbar .spacer{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin-bottom:2px}
+.card .hint{color:var(--muted);font-size:13.5px;margin:2px 0 12px}
+.btn{
+  appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 16px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;
+  font-family:inherit;min-height:44px;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary[disabled]{background:#b9c6e4;border-color:#b9c6e4;cursor:not-allowed}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 11px;min-height:34px;font-size:13.5px}
+.btn.danger{color:var(--red);border-color:#f0c7c3}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.subj{margin-bottom:14px}
+.subj h3{font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;
+  font-size:14.5px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px;min-height:42px;
+}
+.chip .n{color:var(--muted);font-size:12.5px}
+.chip.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue);font-weight:600}
+.chip.on .n{color:var(--blue)}
+.seg{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{
+  flex:1;border:0;background:#fff;padding:10px 8px;font-size:14.5px;font-family:inherit;
+  cursor:pointer;color:var(--muted);font-weight:600;min-height:44px;
+}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--blue-soft);color:var(--blue)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.note{font-size:13px;color:var(--muted);background:#f7f9fd;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.note b{color:var(--ink)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.badge.num{background:var(--amber-soft);color:var(--amber)}
+.badge.written{background:#eef1f6;color:var(--muted);font-weight:600}
+
+/* test */
+.testgrid{display:grid;grid-template-columns:1fr 236px;gap:16px;align-items:start}
+@media(max-width:820px){.testgrid{grid-template-columns:1fr}}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qtext{font-size:17px;line-height:1.6;margin:0 0 16px}
+.qtext .sub{font-size:15px;color:var(--muted);margin-top:8px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;cursor:pointer;background:#fff;font-size:16px;
+}
+.opt:active{background:#f7f9fd}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt .key{
+  flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--line);display:flex;
+  align-items:center;justify-content:center;font-size:13.5px;font-weight:700;background:#fff;
+}
+.opt.sel .key{background:var(--blue);border-color:var(--blue);color:#fff}
+.numwrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.numwrap input{
+  font-family:inherit;font-size:19px;padding:11px 14px;border:1px solid var(--line);
+  border-radius:10px;width:180px;font-weight:600;
+}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.toolbar .spacer{flex:1}
+.palette{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:64px}
+.palette h4{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pbtn{
+  aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:#eef1f6;color:#4a5468;
+  font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.pbtn.ans{background:var(--green);border-color:var(--green);color:#fff}
+.pbtn.mark{background:var(--purple);border-color:var(--purple);color:#fff}
+.pbtn.markans{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:inset 0 -4px 0 var(--green)}
+.pbtn.visited{background:var(--red-soft);border-color:#f0c7c3;color:var(--red)}
+.pbtn.cur{outline:2px solid var(--blue);outline-offset:2px}
+.legend{margin-top:12px;font-size:12px;color:var(--muted);display:grid;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.timer{
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:var(--blue-soft);
+  color:var(--blue);padding:7px 13px;border-radius:10px;
+}
+.timer.low{background:var(--red-soft);color:var(--red)}
+@media(max-width:820px){
+  .palette{position:static}
+  .pgrid{grid-template-columns:repeat(8,1fr)}
+  .pgrid .pbtn{font-size:12px}
+}
+
+/* result */
+.scorecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:8px 0 4px}
+.stat{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700}
+.stat .v{font-size:22px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--green);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+.skip{color:var(--muted);font-weight:700}
+.qrev{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
+.qrev .ansline{font-size:14.5px;margin-top:8px}
+.sol{background:#f7f9fd;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:10px 12px;margin-top:10px;font-size:14.5px;color:#33405c}
+.empty{text-align:center;color:var(--muted);padding:36px 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.footnote{font-size:12.5px;color:var(--muted);margin-top:10px}
+.banner{background:var(--amber-soft);border:1px solid #f2dda0;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14.5px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal .box{background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%}
+.modal h3{margin-bottom:10px;font-size:18px}
+.mlist{font-size:14.5px;margin:10px 0 16px;display:grid;gap:6px}
+.hbar{height:6px;border-radius:4px;background:#e6ebf5;overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--blue)}
+.small{font-size:13px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Mera <span>Test</span> Platform</div>
+  <div class="spacer"></div>
+  <div id="timer" class="timer" style="display:none">--:--</div>
+</div>
+<div class="wrap"><div id="app"></div></div>
+<script>
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Mole Concept ---------------- */
+{id:'mole-1', ch:'mole', type:'mcq', lvl:'easy',
+ q:'22 g CO<sub>2</sub> me kitne mole hain? (C = 12, O = 16)',
+ o:['0.25','0.5','1','2'], a:1,
+ sol:'Molar mass = 44 g/mol. n = 22/44 = 0.5 mol.'},
+
+{id:'mole-2', ch:'mole', type:'num', lvl:'medium',
+ q:'0.5 mole H<sub>2</sub>SO<sub>4</sub> me oxygen ke kitne atoms honge? (10<sup>23</sup> me answer, 1 decimal tak, jaise 12.0)',
+ ans:12.0, tol:0.2,
+ sol:'Ek molecule me 4 O atoms. Atoms = 0.5 &times; 4 &times; 6.022&times;10<sup>23</sup> = 12.04&times;10<sup>23</sup>.'},
+
+{id:'mole-3', ch:'mole', type:'num', lvl:'easy',
+ q:'STP par 2.24 L O<sub>2</sub> gas ka mass kitna hoga? (gram me)',
+ ans:3.2, tol:0.01,
+ sol:'22.4 L = 1 mol, to 2.24 L = 0.1 mol. Mass = 0.1 &times; 32 = 3.2 g.'},
+
+{id:'mole-4', ch:'mole', type:'mcq', lvl:'medium',
+ q:'Ek compound me 40% C, 6.7% H aur 53.3% O hai. Uska molar mass 60 g/mol hai. Molecular formula?',
+ o:['CH<sub>2</sub>O','C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>','C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>','C<sub>2</sub>H<sub>6</sub>O'], a:1,
+ sol:'Moles: C 40/12 = 3.33, H 6.7/1 = 6.7, O 53.3/16 = 3.33. Ratio 1:2:1, empirical CH<sub>2</sub>O (30). n = 60/30 = 2, to C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>.'},
+
+{id:'mole-5', ch:'mole', type:'num', lvl:'easy',
+ q:'500 mL 0.1 M solution me solute ke kitne mole hain?',
+ ans:0.05, tol:0.001,
+ sol:'n = M &times; V(L) = 0.1 &times; 0.5 = 0.05 mol.'},
+
+{id:'mole-6', ch:'mole', type:'mcq', lvl:'medium',
+ q:'Limiting reagent ka matlab kya hai?',
+ o:['Jo pehle khatam ho jaye aur product ki matra decide kare','Jo zyada matra me ho','Jo sabse bhaari ho','Jo catalyst ho'], a:0,
+ sol:'Jo reactant pehle poori tarah consume ho jata hai, reaction wahin ruk jati hai. Wahi product ki maximum matra decide karta hai.'},
+
+/* ---------------- Periodic Table ---------------- */
+{id:'per-1', ch:'periodic', type:'mcq', lvl:'easy',
+ q:'Ek period me left se right jate hue atomic radius kya hota hai?',
+ o:['Badhta hai','Ghatta hai','Same rehta hai','Pehle badhta phir ghatta'], a:1,
+ sol:'Nuclear charge badhta hai aur n same rehta hai, isliye electrons andar khinche aate hain aur radius ghatta hai.'},
+
+{id:'per-2', ch:'periodic', type:'mcq', lvl:'medium',
+ q:'Li, Be, B, C ke first ionization enthalpy ka sahi order kaunsa hai?',
+ o:['C > Be > B > Li','Be > C > B > Li','Li > Be > B > C','B > Be > C > Li'], a:0,
+ sol:'Actual values (kJ/mol): C 1086 > Be 899 > B 801 > Li 520. Be ka 2s<sup>2</sup> full hone se wo B se zyada hai, isliye order seedha left-to-right nahi chalta.'},
+
+{id:'per-3', ch:'periodic', type:'mcq', lvl:'medium',
+ q:'Inme se kiski electron affinity sabse zyada hai?',
+ o:['F','Cl','Br','I'], a:1,
+ sol:'Cl ki electron affinity F se zyada hai, kyunki F me 2p orbital chhota hone se electron repulsion zyada hota hai.'},
+
+{id:'per-4', ch:'periodic', type:'num', lvl:'easy',
+ q:'Atomic number 17 wala element periodic table ke kis group me hai?',
+ ans:17, tol:0.01,
+ sol:'Z = 17 &rArr; electronic configuration [Ne]3s<sup>2</sup>3p<sup>5</sup>. Ye halogen hai, group 17 (VIIA).'},
+
+{id:'per-5', ch:'periodic', type:'mcq', lvl:'medium',
+ q:'Na<sup>+</sup>, Mg<sup>2+</sup>, Al<sup>3+</sup> ke ionic radii ka sahi order kya hai?',
+ o:['Na<sup>+</sup> > Mg<sup>2+</sup> > Al<sup>3+</sup>','Al<sup>3+</sup> > Mg<sup>2+</sup> > Na<sup>+</sup>','Mg<sup>2+</sup> > Na<sup>+</sup> > Al<sup>3+</sup>','Teeno barabar'], a:0,
+ sol:'Teeno isoelectronic hain (10 electrons). Zyada nuclear charge &rArr; zyada attraction &rArr; chhota size. Isliye Na<sup>+</sup> sabse bada, Al<sup>3+</sup> sabse chhota.'},
+
+{id:'per-6', ch:'periodic', type:'mcq', lvl:'easy',
+ q:'Period me left se right jane par effective nuclear charge (Z<sub>eff</sub>) kya hota hai?',
+ o:['Badhta hai','Ghatta hai','Constant rehta hai','Zero ho jata hai'], a:0,
+ sol:'Protons badhte hain par shielding lagbhag same rehti hai, isliye Z<sub>eff</sub> badhta hai.'},
+
+/* ---------------- Atomic Structure ---------------- */
+{id:'atom-1', ch:'atomic', type:'num', lvl:'easy',
+ q:'n = 3 shell me total kitne orbitals hote hain?',
+ ans:9, tol:0.01,
+ sol:'n = 3 me 3s (1) + 3p (3) + 3d (5) = 9 orbitals.'},
+
+{id:'atom-2', ch:'atomic', type:'mcq', lvl:'easy',
+ q:'4d orbital ke liye azimuthal quantum number (l) kya hai?',
+ o:['0','1','2','3'], a:2,
+ sol:'d orbital ke liye l = 2 (s = 0, p = 1, d = 2, f = 3).'},
+
+{id:'atom-3', ch:'atomic', type:'num', lvl:'medium',
+ q:'Fe (Z = 26) me kitne unpaired electrons hain?',
+ ans:4, tol:0.01,
+ sol:'[Ar]3d<sup>6</sup>4s<sup>2</sup>. 3d<sup>6</sup> me 5 orbitals me 6 electrons: ek pair + 4 single. Unpaired = 4.'},
+
+{id:'atom-4', ch:'atomic', type:'num', lvl:'medium',
+ q:'Ek particle ka momentum 1&times;10<sup>-24</sup> kg m/s hai. Uska de Broglie wavelength kitna hoga? (&Aring; me, 1 decimal)',
+ ans:6.6, tol:0.1,
+ sol:'&lambda; = h/p = 6.626&times;10<sup>-34</sup>/1&times;10<sup>-24</sup> = 6.626&times;10<sup>-10</sup> m = 6.6 &Aring;.'},
+
+{id:'atom-5', ch:'atomic', type:'mcq', lvl:'easy',
+ q:'Hydrogen atom me n = 2 level ki energy kitni hai?',
+ o:['&minus;13.6 eV','&minus;3.4 eV','&minus;1.51 eV','+3.4 eV'], a:1,
+ sol:'E<sub>n</sub> = &minus;13.6/n<sup>2</sup> eV = &minus;13.6/4 = &minus;3.4 eV.'},
+
+{id:'atom-6', ch:'atomic', type:'mcq', lvl:'medium',
+ q:'Photoelectric effect me kinetic energy badhane ka sabse seedha tarika kya hai?',
+ o:['Incident light ki frequency badhana','Intensity badhana','Wavelength badhana','Distance kam karna'], a:0,
+ sol:'KE<sub>max</sub> = h&nu; &minus; h&nu;<sub>0</sub>. Frequency badhane se KE badhti hai. Intensity sirf electrons ki sankhya badhati hai.'},
+
+/* ---------------- Chemical Bonding ---------------- */
+{id:'bond-1', ch:'bonding', type:'mcq', lvl:'easy',
+ q:'NH<sub>3</sub> ka shape kya hai?',
+ o:['Trigonal planar','Trigonal pyramidal','Tetrahedral','Bent'], a:1,
+ sol:'N par 3 bond pair + 1 lone pair, sp<sup>3</sup>. Lone pair ke karan shape trigonal pyramidal (109.5&deg; se thoda kam, 107&deg;).'},
+
+{id:'bond-2', ch:'bonding', type:'mcq', lvl:'easy',
+ q:'Ethyne (C<sub>2</sub>H<sub>2</sub>) me carbon ki hybridisation kya hai?',
+ o:['sp<sup>3</sup>','sp<sup>2</sup>','sp','sp<sup>3</sup>d'], a:2,
+ sol:'Triple bond me ek sigma + do pi. Do sigma bond banane ke liye sp hybridisation.'},
+
+{id:'bond-3', ch:'bonding', type:'num', lvl:'medium',
+ q:'O<sub>2</sub><sup>&minus;</sup> (superoxide) ka bond order kitna hai? (1 decimal)',
+ ans:1.5, tol:0.01,
+ sol:'O<sub>2</sub><sup>&minus;</sup> me 17 electrons. Bonding 10, antibonding 7. Bond order = (10 &minus; 7)/2 = 1.5.'},
+
+{id:'bond-4', ch:'bonding', type:'mcq', lvl:'easy',
+ q:'Inme se kaunsa molecule polar hai?',
+ o:['CO<sub>2</sub>','CH<sub>4</sub>','H<sub>2</sub>O','BF<sub>3</sub>'], a:2,
+ sol:'H<sub>2</sub>O bent hai (lone pairs ki wajah se), isliye dipole cancel nahi hote. Baaki teen symmetric hain, net dipole zero.'},
+
+{id:'bond-5', ch:'bonding', type:'num', lvl:'easy',
+ q:'N<sub>2</sub> ka bond order kitna hai?',
+ ans:3, tol:0.01,
+ sol:'N<sub>2</sub> me 14 electrons: bonding 10, antibonding 4. (10 &minus; 4)/2 = 3. Triple bond.'},
+
+{id:'bond-6', ch:'bonding', type:'mcq', lvl:'medium',
+ q:'SF<sub>6</sub> me S ki hybridisation aur shape kya hai?',
+ o:['sp<sup>3</sup>d, trigonal bipyramidal','sp<sup>3</sup>d<sup>2</sup>, octahedral','sp<sup>3</sup>, tetrahedral','sp<sup>2</sup>, planar'], a:1,
+ sol:'6 bond pairs, koi lone pair nahi. sp<sup>3</sup>d<sup>2</sup> hybridisation, octahedral shape.'},
+
+/* ---------------- Coordination Compounds ---------------- */
+{id:'coord-1', ch:'coordination', type:'num', lvl:'medium',
+ q:'K<sub>4</sub>[Fe(CN)<sub>6</sub>] me Fe ka oxidation state kya hai? (+2 ke liye 2 likho)',
+ ans:2, tol:0.01,
+ sol:'4(+1) + x + 6(&minus;1) = 0 &rArr; x = +2.'},
+
+{id:'coord-2', ch:'coordination', type:'num', lvl:'easy',
+ q:'[Co(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup> me Co ka coordination number kitna hai?',
+ ans:6, tol:0.01,
+ sol:'6 NH<sub>3</sub> ligands, har ek monodentate. Coordination number 6.'},
+
+{id:'coord-3', ch:'coordination', type:'mcq', lvl:'medium',
+ q:'[Ni(CN)<sub>4</sub>]<sup>2&minus;</sup> ki geometry kya hai?',
+ o:['Tetrahedral','Square planar','Octahedral','Linear'], a:1,
+ sol:'CN<sup>&minus;</sup> strong field ligand hai, Ni<sup>2+</sup> (d<sup>8</sup>) ke electrons pair ho jate hain, dsp<sup>2</sup> hybridisation &rArr; square planar.'},
+
+{id:'coord-4', ch:'coordination', type:'num', lvl:'hard',
+ q:'[Fe(CN)<sub>6</sub>]<sup>3&minus;</sup> me kitne unpaired electrons hain?',
+ ans:1, tol:0.01,
+ sol:'Fe<sup>3+</sup> = d<sup>5</sup>. CN<sup>&minus;</sup> strong field, low spin: t<sub>2g</sub><sup>5</sup> e<sub>g</sub><sup>0</sup>, to 1 unpaired electron.'},
+
+{id:'coord-5', ch:'coordination', type:'mcq', lvl:'medium',
+ q:'[Co(NH<sub>3</sub>)<sub>5</sub>Cl]Cl<sub>2</sub> ka IUPAC naam kya hai?',
+ o:['Pentaamminechloridocobalt(III) chloride','Pentaamminechlorocobalt(II) chloride','Chloridopentaamminecobalt(III) chloride','Pentaamminecobalt(III) chloride'], a:0,
+ sol:'Ligands alphabetically: ammine pehle, phir chlorido. Co ka charge: x + 0 + (&minus;1) = +2 &rArr; x = +3. Naam: pentaamminechloridocobalt(III) chloride.'},
+
+{id:'coord-6', ch:'coordination', type:'mcq', lvl:'easy',
+ q:'Chelate effect kya hai?',
+ o:['Polydentate ligands ke complexes zyada stable hote hain','Ek dentate ligands zyada stable banate hain','Complex ka colour badalna','Complex ka tootna'], a:0,
+ sol:'Polydentate (chelating) ligand ek se zyada donor atom se judta hai, entropy badhti hai, complex zyada stable ho jata hai.'},
+
+/* ---------------- Chemical Kinetics ---------------- */
+{id:'kinet-1', ch:'kinetics', type:'mcq', lvl:'easy',
+ q:'First order reaction ke rate constant ki unit kya hai?',
+ o:['mol L<sup>-1</sup> s<sup>-1</sup>','s<sup>-1</sup>','L mol<sup>-1</sup> s<sup>-1</sup>','L<sup>2</sup> mol<sup>-2</sup> s<sup>-1</sup>'], a:1,
+ sol:'First order me rate = k[A], to k ki unit s<sup>-1</sup> hoti hai.'},
+
+{id:'kinet-2', ch:'kinetics', type:'num', lvl:'easy',
+ q:'Ek first order reaction ka k = 0.693 min<sup>-1</sup> hai. Half life kitni hai? (minute me)',
+ ans:1, tol:0.01,
+ sol:'t<sub>1/2</sub> = 0.693/k = 0.693/0.693 = 1 min.'},
+
+{id:'kinet-3', ch:'kinetics', type:'num', lvl:'medium',
+ q:'First order reaction 60 minute me 75% complete hoti hai. Uska half life kitna hai? (minute me)',
+ ans:30, tol:0.01,
+ sol:'75% complete = 2 half lives (100 &rarr; 50 &rarr; 25). To t<sub>1/2</sub> = 60/2 = 30 min.'},
+
+{id:'kinet-4', ch:'kinetics', type:'mcq', lvl:'easy',
+ q:'Temperature badhane par reaction rate kyun badhti hai?',
+ o:['Activation energy kam ho jati hai','Effective collisions ki fraction badh jati hai','Concentration badh jati hai','Order badh jata hai'], a:1,
+ sol:'Arrhenius ke hisaab se zyada molecules ke paas E<sub>a</sub> se zyada energy hoti hai, isliye effective collisions badhte hain. (E<sub>a</sub> khud usually nahi badalta.)'},
+
+{id:'kinet-5', ch:'kinetics', type:'mcq', lvl:'medium',
+ q:'Kisi reaction ka rate concentration double karne par double ho jata hai. Reaction ka order kya hai?',
+ o:['Zero','First','Second','Third'], a:1,
+ sol:'rate &prop; [A]<sup>n</sup>. Concentration 2&times; karne par rate 2&times; &rArr; 2<sup>n</sup> = 2 &rArr; n = 1.'},
+
+{id:'kinet-6', ch:'kinetics', type:'mcq', lvl:'easy',
+ q:'Order aur molecularity ke baare me kya sahi hai?',
+ o:['Order experiment se milta hai, molecularity reaction ke mechanism se','Dono same cheez hain','Molecularity fractional ho sakti hai','Order hamesha integer hota hai'], a:0,
+ sol:'Order experimentally determined hota hai (fractional ya zero bhi ho sakta hai). Molecularity ek elementary step ke liye theoretical hai, hamesha positive integer.'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Matrices ---------------- */
+{id:'mat-1', ch:'matrices', type:'mcq', lvl:'easy',
+ q:'A ka order 3&times;2 hai aur B ka order 2&times;4 hai. AB ka order kya hoga?',
+ o:['3&times;4','2&times;2','4&times;3','Define nahi hai'], a:0,
+ sol:'(3&times;2)(2&times;4) &rArr; andar ke 2 match karte hain, product ka order 3&times;4.'},
+
+{id:'mat-2', ch:'matrices', type:'mcq', lvl:'easy',
+ q:'Ek square matrix A symmetric kab hoti hai?',
+ o:['A<sup>T</sup> = A','A<sup>T</sup> = &minus;A','A<sup>2</sup> = A','A<sup>2</sup> = I'], a:0,
+ sol:'Symmetric matrix me a<sub>ij</sub> = a<sub>ji</sub>, matlab A<sup>T</sup> = A. (A<sup>T</sup> = &minus;A wali skew-symmetric hoti hai.)'},
+
+{id:'mat-3', ch:'matrices', type:'num', lvl:'easy',
+ q:'Matrix A = [[1, 2], [3, 4]] ka trace kya hai?',
+ ans:5, tol:0.01,
+ sol:'Trace = diagonal elements ka sum = 1 + 4 = 5.'},
+
+{id:'mat-4', ch:'matrices', type:'num', lvl:'medium',
+ q:'A ek 2&times;2 matrix hai jiska determinant 5 hai. |2A| kitna hoga?',
+ ans:20, tol:0.01,
+ sol:'|kA| = k<sup>n</sup>|A|, yahan n = 2. |2A| = 4 &times; 5 = 20.'},
+
+{id:'mat-5', ch:'matrices', type:'mcq', lvl:'medium',
+ q:'Agar A<sup>2</sup> = A ho to A ko kya kehte hain?',
+ o:['Idempotent','Nilpotent','Involutory','Orthogonal'], a:0,
+ sol:'A<sup>2</sup> = A wali matrix idempotent hoti hai (jaise projection matrix). Nilpotent: A<sup>k</sup> = O, involutory: A<sup>2</sup> = I.'},
+
+{id:'mat-6', ch:'matrices', type:'num', lvl:'medium',
+ q:'A = [[2, 0], [0, 3]]. A<sup>2</sup> ka trace kitna hai?',
+ ans:13, tol:0.01,
+ sol:'Diagonal matrix ka square diagonal hi rehta hai: [[4,0],[0,9]]. Trace = 4 + 9 = 13.'},
+
+/* ---------------- Determinants ---------------- */
+{id:'det-1', ch:'determinants', type:'num', lvl:'easy',
+ q:'|1 2; 3 4| ka value kya hai?',
+ ans:-2, tol:0.01,
+ sol:'(1)(4) &minus; (2)(3) = 4 &minus; 6 = &minus;2.'},
+
+{id:'det-2', ch:'determinants', type:'mcq', lvl:'easy',
+ q:'Kisi determinant me do rows bilkul same hon to uski value kya hoti hai?',
+ o:['Zero','1','Row ke elements ka sum','Depend karta hai'], a:0,
+ sol:'Do identical rows (ya columns) ho to determinant zero. Ye determinant ki standard property hai.'},
+
+{id:'det-3', ch:'determinants', type:'num', lvl:'medium',
+ q:'A ek 3&times;3 matrix hai aur |A| = 4 hai. |adj A| kitna hoga?',
+ ans:16, tol:0.01,
+ sol:'|adj A| = |A|<sup>n&minus;1</sup> = 4<sup>2</sup> = 16.'},
+
+{id:'det-4', ch:'determinants', type:'num', lvl:'easy',
+ q:'|2 1; 4 3| ka value kitna hai?',
+ ans:2, tol:0.01,
+ sol:'(2)(3) &minus; (1)(4) = 6 &minus; 4 = 2.'},
+
+{id:'det-5', ch:'determinants', type:'mcq', lvl:'medium',
+ q:'Linear equations ke system me agar coefficient matrix ka determinant zero hai aur (adj A)&middot;B bhi zero hai, to system?',
+ o:['Unique solution','Infinitely many solutions','Koi solution nahi','Sirf trivial solution'], a:1,
+ sol:'|A| = 0 aur (adj A)B = O &rArr; infinitely many solutions (consistent). Agar (adj A)B &ne; O hota to no solution.'},
+
+{id:'det-6', ch:'determinants', type:'mcq', lvl:'easy',
+ q:'3&times;3 matrix A ke liye |kA| kitna hota hai?',
+ o:['k|A|','k<sup>2</sup>|A|','k<sup>3</sup>|A|','|A|/k'], a:2,
+ sol:'n&times;n matrix me har row se k common nikalta hai, isliye |kA| = k<sup>n</sup>|A| = k<sup>3</sup>|A|.'},
+
+/* ---------------- Permutations & Combinations ---------------- */
+{id:'pc-1', ch:'pc', type:'num', lvl:'medium',
+ q:'"LEVEL" ke letters se kitne different arrangements ban sakte hain?',
+ ans:30, tol:0.01,
+ sol:'5 letters, L do baar aur E do baar. 5!/(2!&times;2!) = 120/4 = 30.'},
+
+{id:'pc-2', ch:'pc', type:'mcq', lvl:'easy',
+ q:'<sup>n</sup>C<sub>r</sub> kis ke barabar hota hai?',
+ o:['<sup>n</sup>C<sub>n&minus;r</sub>','<sup>n</sup>P<sub>r</sub>','r! &times; <sup>n</sup>P<sub>r</sub>','<sup>n</sup>P<sub>n&minus;r</sub>'], a:0,
+ sol:'<sup>n</sup>C<sub>r</sub> = <sup>n</sup>C<sub>n&minus;r</sub>, kyunki r chunna aur n&minus;r chhodna ek hi baat hai.'},
+
+{id:'pc-3', ch:'pc', type:'num', lvl:'easy',
+ q:'1, 2, 3, 4, 5 se kitne 3-digit numbers banenge bina repetition ke?',
+ ans:60, tol:0.01,
+ sol:'<sup>5</sup>P<sub>3</sub> = 5 &times; 4 &times; 3 = 60.'},
+
+{id:'pc-4', ch:'pc', type:'num', lvl:'medium',
+ q:'5 log ek gol mez ke around kitne tarike se baith sakte hain?',
+ ans:24, tol:0.01,
+ sol:'Circular arrangement = (n&minus;1)! = 4! = 24.'},
+
+{id:'pc-5', ch:'pc', type:'num', lvl:'easy',
+ q:'<sup>7</sup>C<sub>3</sub> ka value kya hai?',
+ ans:35, tol:0.01,
+ sol:'7!/(3!4!) = (7&times;6&times;5)/(3&times;2&times;1) = 35.'},
+
+{id:'pc-6', ch:'pc', type:'mcq', lvl:'medium',
+ q:'Ek regular octagon me kitne diagonals hote hain?',
+ o:['16','20','28','8'], a:1,
+ sol:'Har do vertices ko jodne wali lines <sup>8</sup>C<sub>2</sub> = 28, inme 8 sides hain. Diagonals = 28 &minus; 8 = 20.'},
+
+/* ---------------- Sets ---------------- */
+{id:'set-1', ch:'sets', type:'mcq', lvl:'easy',
+ q:'n(A &cup; B) ka formula kya hai?',
+ o:['n(A) + n(B) &minus; n(A &cap; B)','n(A) + n(B)','n(A) + n(B) + n(A &cap; B)','n(A) &minus; n(B)'], a:0,
+ sol:'Union me overlap do baar count ho jata hai, isliye intersection ek baar ghata dete hain.'},
+
+{id:'set-2', ch:'sets', type:'num', lvl:'easy',
+ q:'n(A) = 20, n(B) = 15, n(A &cap; B) = 5. n(A &cup; B) kitna hai?',
+ ans:30, tol:0.01,
+ sol:'20 + 15 &minus; 5 = 30.'},
+
+{id:'set-3', ch:'sets', type:'num', lvl:'easy',
+ q:'4 elements wale set ke power set me kitne elements hote hain?',
+ ans:16, tol:0.01,
+ sol:'Power set me 2<sup>n</sup> subsets hote hain = 2<sup>4</sup> = 16.'},
+
+{id:'set-4', ch:'sets', type:'mcq', lvl:'medium',
+ q:'A &cap; (B &cup; C) kis ke barabar hai?',
+ o:['(A &cap; B) &cup; (A &cap; C)','(A &cup; B) &cap; (A &cup; C)','(A &cap; B) &cap; C','A &cup; (B &cap; C)'], a:0,
+ sol:'Intersection, union par distribute karta hai: A &cap; (B &cup; C) = (A &cap; B) &cup; (A &cap; C).'},
+
+{id:'set-5', ch:'sets', type:'num', lvl:'medium',
+ q:'3 elements wale set ke kitne proper subsets hote hain?',
+ ans:7, tol:0.01,
+ sol:'Total subsets 2<sup>3</sup> = 8. Proper subsets me set khud nahi ginta, to 8 &minus; 1 = 7.'},
+
+{id:'set-6', ch:'sets', type:'mcq', lvl:'easy',
+ q:'De Morgan ka law kya kehta hai?',
+ o:['(A &cup; B)<sup>c</sup> = A<sup>c</sup> &cap; B<sup>c</sup>','(A &cup; B)<sup>c</sup> = A<sup>c</sup> &cup; B<sup>c</sup>','(A &cap; B)<sup>c</sup> = A<sup>c</sup> &cap; B<sup>c</sup>','A &cup; A<sup>c</sup> = A'], a:0,
+ sol:'Complement union ko intersection me badal deta hai: (A &cup; B)<sup>c</sup> = A<sup>c</sup> &cap; B<sup>c</sup>, aur (A &cap; B)<sup>c</sup> = A<sup>c</sup> &cup; B<sup>c</sup>.'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Statistics ---------------- */
+{id:'stat-1', ch:'statistics', type:'num', lvl:'easy',
+ q:'Pehle 10 natural numbers ka mean kitna hai? (1 decimal)',
+ ans:5.5, tol:0.01,
+ sol:'Sum = 55, n = 10, mean = 5.5. (Formula (n+1)/2 bhi yahi deta hai.)'},
+
+{id:'stat-2', ch:'statistics', type:'num', lvl:'medium',
+ q:'Data 2, 4, 6, 8, 10 ka variance kitna hai?',
+ ans:8, tol:0.01,
+ sol:'Mean = 6. Deviations &minus;4, &minus;2, 0, 2, 4. Squares ka sum = 16+4+0+4+16 = 40. Variance = 40/5 = 8.'},
+
+{id:'stat-3', ch:'statistics', type:'num', lvl:'easy',
+ q:'Data 3, 5, 7, 9, 11 ka median kitna hai?',
+ ans:7, tol:0.01,
+ sol:'5 values, beech wali value 7.'},
+
+{id:'stat-4', ch:'statistics', type:'mcq', lvl:'easy',
+ q:'Standard deviation aur variance ka relation kya hai?',
+ o:['SD = variance<sup>2</sup>','SD = &radic;variance','SD = variance/2','Koi relation nahi'], a:1,
+ sol:'Variance, SD ka square hota hai. Isliye SD = &radic;variance.'},
+
+{id:'stat-5', ch:'statistics', type:'num', lvl:'medium',
+ q:'5 numbers ka mean 20 hai. Ek number hatane par baaki 4 ka mean 18 ho jata hai. Hataya gaya number kya hai?',
+ ans:28, tol:0.01,
+ sol:'Total = 100. Baaki 4 ka total = 72. Hataya number = 100 &minus; 72 = 28.'},
+
+{id:'stat-6', ch:'statistics', type:'mcq', lvl:'easy',
+ q:'Mode kya hota hai?',
+ o:['Sabse zyada baar aane wali value','Beech wali value','Average','Sabse badi value'], a:0,
+ sol:'Mode wo observation hai jo sabse zyada baar aata hai.'},
+
+/* ---------------- Sequence & Series ---------------- */
+{id:'seq-1', ch:'sequence', type:'num', lvl:'easy',
+ q:'Ek AP ka pehla term 3 aur common difference 4 hai. 10th term kya hai?',
+ ans:39, tol:0.01,
+ sol:'a<sub>n</sub> = a + (n&minus;1)d = 3 + 9(4) = 39.'},
+
+{id:'seq-2', ch:'sequence', type:'num', lvl:'medium',
+ q:'GP 2, 1, 1/2, 1/4, ... ka sum to infinity kitna hai?',
+ ans:4, tol:0.01,
+ sol:'S<sub>&infin;</sub> = a/(1&minus;r) = 2/(1&minus;1/2) = 4.'},
+
+{id:'seq-3', ch:'sequence', type:'num', lvl:'easy',
+ q:'Pehle 20 natural numbers ka sum kitna hai?',
+ ans:210, tol:0.01,
+ sol:'S = n(n+1)/2 = 20&times;21/2 = 210.'},
+
+{id:'seq-4', ch:'sequence', type:'mcq', lvl:'easy',
+ q:'Kisi bhi positive numbers ke liye AM aur GM ke beech kya relation hota hai?',
+ o:['AM &ge; GM','AM &le; GM','AM = GM hamesha','Koi relation nahi'], a:0,
+ sol:'AM &ge; GM, aur equality sirf tab jab saare numbers barabar hon.'},
+
+{id:'seq-5', ch:'sequence', type:'num', lvl:'medium',
+ q:'AP me a = 5, d = 3 hai. Pehle 10 terms ka sum kitna hai?',
+ ans:185, tol:0.01,
+ sol:'S<sub>n</sub> = n/2[2a + (n&minus;1)d] = 5[10 + 27] = 185.'},
+
+{id:'seq-6', ch:'sequence', type:'num', lvl:'medium',
+ q:'GP 3, 6, 12, 24, ... ka 6th term kya hai?',
+ ans:96, tol:0.01,
+ sol:'a<sub>n</sub> = a r<sup>n&minus;1</sup> = 3 &times; 2<sup>5</sup> = 96.'},
+
+/* ---------------- Quadratic Equations ---------------- */
+{id:'quad-1', ch:'quadratic', type:'mcq', lvl:'easy',
+ q:'x<sup>2</sup> &minus; 5x + 6 = 0 ke roots kya hain?',
+ o:['2 aur 3','&minus;2 aur &minus;3','1 aur 6','&minus;1 aur 6'], a:0,
+ sol:'(x&minus;2)(x&minus;3) = 0, to x = 2, 3. Check: sum 5, product 6.'},
+
+{id:'quad-2', ch:'quadratic', type:'mcq', lvl:'easy',
+ q:'ax<sup>2</sup> + bx + c = 0 ke roots &alpha;, &beta; ke liye &alpha; + &beta; kitna hota hai?',
+ o:['&minus;b/a','b/a','c/a','&minus;c/a'], a:0,
+ sol:'Sum of roots = &minus;b/a, product = c/a.'},
+
+{id:'quad-3', ch:'quadratic', type:'num', lvl:'easy',
+ q:'Agar roots 2 aur 3 hain, to equation x<sup>2</sup> &minus; 5x + 6 = 0 me roots ka sum kitna hai?',
+ ans:5, tol:0.01,
+ sol:'Sum = 2 + 3 = 5, jo &minus;b/a = 5 se match karta hai.'},
+
+{id:'quad-4', ch:'quadratic', type:'mcq', lvl:'easy',
+ q:'Real aur distinct roots ke liye discriminant (D) ki condition kya hai?',
+ o:['D > 0','D = 0','D < 0','D &ge; 0'], a:0,
+ sol:'D = b<sup>2</sup> &minus; 4ac. D > 0 &rArr; real distinct, D = 0 &rArr; real equal, D < 0 &rArr; imaginary.'},
+
+{id:'quad-5', ch:'quadratic', type:'num', lvl:'medium',
+ q:'x<sup>2</sup> &minus; 4x + 4 = 0 ka root kya hai?',
+ ans:2, tol:0.01,
+ sol:'D = 16 &minus; 16 = 0, to equal roots: x = 4/2 = 2.'},
+
+{id:'quad-6', ch:'quadratic', type:'num', lvl:'medium',
+ q:'Agar &alpha;, &beta; equation x<sup>2</sup> &minus; 7x + 12 = 0 ke roots hain, to &alpha;<sup>2</sup> + &beta;<sup>2</sup> kitna hai?',
+ ans:25, tol:0.01,
+ sol:'&alpha;+&beta; = 7, &alpha;&beta; = 12. &alpha;<sup>2</sup>+&beta;<sup>2</sup> = 7<sup>2</sup> &minus; 2(12) = 49 &minus; 24 = 25.'},
+
+/* ---------------- Three Dimensional Geometry ---------------- */
+{id:'td-1', ch:'threeD', type:'num', lvl:'easy',
+ q:'Points (1, 2, 3) aur (4, 6, 3) ke beech ki doori kitni hai?',
+ ans:5, tol:0.01,
+ sol:'&radic;(3<sup>2</sup> + 4<sup>2</sup> + 0) = &radic;25 = 5.'},
+
+{id:'td-2', ch:'threeD', type:'mcq', lvl:'easy',
+ q:'z-axis ke along line ke direction cosines kya honge?',
+ o:['(1, 0, 0)','(0, 1, 0)','(0, 0, 1)','(1, 1, 1)'], a:2,
+ sol:'z-axis ki direction (0, 0, 1) hai, isliye DCs (0, 0, 1).'},
+
+{id:'td-3', ch:'threeD', type:'num', lvl:'easy',
+ q:'Point (1, 2, 2) ki origin se doori kitni hai?',
+ ans:3, tol:0.01,
+ sol:'&radic;(1 + 4 + 4) = 3.'},
+
+{id:'td-4', ch:'threeD', type:'mcq', lvl:'easy',
+ q:'Plane z = 0 kya hai?',
+ o:['xy-plane','yz-plane','xz-plane','z-axis'], a:0,
+ sol:'z = 0 par saare points ka z-coordinate zero hai, matlab xy-plane.'},
+
+{id:'td-5', ch:'threeD', type:'num', lvl:'easy',
+ q:'(1, 2, 3) aur (3, 4, 5) ke midpoint ke coordinates ka sum kitna hai?',
+ ans:9, tol:0.01,
+ sol:'Midpoint = (2, 3, 4). Sum = 9.'},
+
+{id:'td-6', ch:'threeD', type:'mcq', lvl:'medium',
+ q:'Do planes ke normals ka dot product zero ho to planes kaisi hoti hain?',
+ o:['Perpendicular','Parallel','Coincident','Intersect karti hain par 45&deg; par'], a:0,
+ sol:'Dot product zero &rArr; normals perpendicular &rArr; planes bhi perpendicular.'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Definite Integration ---------------- */
+{id:'def-1', ch:'definite', type:'num', lvl:'easy',
+ q:'&int;<sub>0</sub><sup>1</sup> x dx ka value kya hai? (decimal me)',
+ ans:0.5, tol:0.01,
+ sol:'[x<sup>2</sup>/2] 0 se 1 = 1/2 = 0.5.'},
+
+{id:'def-2', ch:'definite', type:'num', lvl:'easy',
+ q:'&int;<sub>0</sub><sup>&pi;/2</sup> sin x dx kitna hai?',
+ ans:1, tol:0.01,
+ sol:'[&minus;cos x] 0 se &pi;/2 = &minus;(0) + 1 = 1.'},
+
+{id:'def-3', ch:'definite', type:'mcq', lvl:'easy',
+ q:'&int;<sub>a</sub><sup>a</sup> f(x) dx kitna hota hai?',
+ o:['Zero','f(a)','2f(a)','a'], a:0,
+ sol:'Upper aur lower limit same ho to integral zero, chahe f kuch bhi ho.'},
+
+{id:'def-4', ch:'definite', type:'num', lvl:'easy',
+ q:'&int;<sub>0</sub><sup>1</sup> x<sup>2</sup> dx ka value kitna hai? (decimal, 2 jagah)',
+ ans:0.33, tol:0.01,
+ sol:'[x<sup>3</sup>/3] 0 se 1 = 1/3 &asymp; 0.33.'},
+
+{id:'def-5', ch:'definite', type:'mcq', lvl:'medium',
+ q:'Kaunsi property sahi hai?',
+ o:['&int;<sub>0</sub><sup>a</sup> f(x)dx = &int;<sub>0</sub><sup>a</sup> f(a&minus;x)dx','&int;<sub>0</sub><sup>a</sup> f(x)dx = &int;<sub>0</sub><sup>a</sup> f(x+a)dx','&int;<sub>0</sub><sup>a</sup> f(x)dx = 2&int;<sub>0</sub><sup>a</sup> f(x)dx','&int;<sub>0</sub><sup>a</sup> f(x)dx = &minus;&int;<sub>0</sub><sup>a</sup> f(a&minus;x)dx'], a:0,
+ sol:'x ko a&minus;x se replace karne par definite integral ki value nahi badalti. Ye king property hai.'},
+
+{id:'def-6', ch:'definite', type:'num', lvl:'medium',
+ q:'&int;<sub>0</sub><sup>2</sup> (2x + 1) dx kitna hai?',
+ ans:6, tol:0.01,
+ sol:'[x<sup>2</sup> + x] 0 se 2 = 4 + 2 = 6.'},
+
+/* ---------------- Vector Algebra ---------------- */
+{id:'vec-1', ch:'vectoralgebra', type:'mcq', lvl:'easy',
+ q:'|&icirc; + &jcirc; + k&#770;| ka value kya hai?',
+ o:['1','&radic;2','&radic;3','3'], a:2,
+ sol:'Magnitude = &radic;(1+1+1) = &radic;3.'},
+
+{id:'vec-2', ch:'vectoralgebra', type:'mcq', lvl:'easy',
+ q:'Do non-zero vectors ke dot product zero hone ka matlab kya hai?',
+ o:['Wo perpendicular hain','Wo parallel hain','Wo equal hain','Ek zero vector hai'], a:0,
+ sol:'A&middot;B = |A||B|cos&theta;. Zero hone ke liye cos&theta; = 0, matlab &theta; = 90&deg;.'},
+
+{id:'vec-3', ch:'vectoralgebra', type:'num', lvl:'easy',
+ q:'a = 2&icirc; + 3&jcirc; aur b = &icirc; &minus; &jcirc;. a&middot;b kitna hai?',
+ ans:-1, tol:0.01,
+ sol:'(2)(1) + (3)(&minus;1) = 2 &minus; 3 = &minus;1.'},
+
+{id:'vec-4', ch:'vectoralgebra', type:'mcq', lvl:'easy',
+ q:'&icirc; &times; &jcirc; kis ke barabar hai?',
+ o:['k&#770;','&minus;k&#770;','0','&icirc;'], a:0,
+ sol:'Right hand rule se &icirc; &times; &jcirc; = k&#770;. (&jcirc; &times; &icirc; = &minus;k&#770;.)'},
+
+{id:'vec-5', ch:'vectoralgebra', type:'num', lvl:'easy',
+ q:'|3&icirc; + 4&jcirc;| kitna hai?',
+ ans:5, tol:0.01,
+ sol:'&radic;(9 + 16) = 5.'},
+
+{id:'vec-6', ch:'vectoralgebra', type:'mcq', lvl:'medium',
+ q:'Teen vectors coplanar hote hain jab unka scalar triple product?',
+ o:['Zero ho','1 ho','Positive ho','Infinite ho'], a:0,
+ sol:'[a b c] = 0 ka matlab teeno ek hi plane me hain (volume zero).'},
+
+/* ---------------- Trigonometric Ratios ---------------- */
+{id:'tr-1', ch:'trigratios', type:'mcq', lvl:'easy',
+ q:'sin 30&deg; ka value kya hai?',
+ o:['1/2','&radic;3/2','1/&radic;2','1'], a:0,
+ sol:'sin 30&deg; = 1/2. (sin 45&deg; = 1/&radic;2, sin 60&deg; = &radic;3/2.)'},
+
+{id:'tr-2', ch:'trigratios', type:'mcq', lvl:'easy',
+ q:'sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta; kitna hota hai?',
+ o:['1','0','2','tan<sup>2</sup>&theta;'], a:0,
+ sol:'Ye fundamental identity hai, har &theta; ke liye 1.'},
+
+{id:'tr-3', ch:'trigratios', type:'num', lvl:'easy',
+ q:'tan 45&deg; ka value kya hai?',
+ ans:1, tol:0.01,
+ sol:'tan 45&deg; = sin45/cos45 = 1.'},
+
+{id:'tr-4', ch:'trigratios', type:'mcq', lvl:'easy',
+ q:'sin(90&deg; &minus; &theta;) kis ke barabar hai?',
+ o:['cos &theta;','sin &theta;','&minus;cos &theta;','tan &theta;'], a:0,
+ sol:'Complementary angle: sin(90&deg;&minus;&theta;) = cos&theta;.'},
+
+{id:'tr-5', ch:'trigratios', type:'num', lvl:'medium',
+ q:'sin 15&deg; cos 15&deg; ka value kitna hai? (decimal)',
+ ans:0.25, tol:0.01,
+ sol:'2 sin&theta; cos&theta; = sin2&theta; &rArr; sin15 cos15 = &frac12; sin30&deg; = &frac12; &times; &frac12; = 0.25.'},
+
+{id:'tr-6', ch:'trigratios', type:'mcq', lvl:'medium',
+ q:'cos 2&theta; ka formula kaunsa sahi hai?',
+ o:['1 &minus; 2sin<sup>2</sup>&theta;','2sin<sup>2</sup>&theta; &minus; 1','1 + 2sin<sup>2</sup>&theta;','2cos<sup>2</sup>&theta; + 1'], a:0,
+ sol:'cos2&theta; = 1 &minus; 2sin<sup>2</sup>&theta; = 2cos<sup>2</sup>&theta; &minus; 1 = cos<sup>2</sup>&theta; &minus; sin<sup>2</sup>&theta;.'},
+
+/* ---------------- Trigonometric Equations ---------------- */
+{id:'te-1', ch:'trigeq', type:'mcq', lvl:'easy',
+ q:'sin x = 0 ka general solution kya hai?',
+ o:['x = n&pi;','x = 2n&pi;','x = (2n+1)&pi;/2','x = n&pi;/2'], a:0,
+ sol:'sin x zero hota hai x = 0, &pi;, 2&pi;, ... par, matlab x = n&pi;, n &isin; Z.'},
+
+{id:'te-2', ch:'trigeq', type:'num', lvl:'medium',
+ q:'2 sin x = 1 ke [0, 2&pi;) me kitne solutions hain?',
+ ans:2, tol:0.01,
+ sol:'sin x = 1/2 &rArr; x = &pi;/6 aur 5&pi;/6. Do solutions.'},
+
+{id:'te-3', ch:'trigeq', type:'mcq', lvl:'easy',
+ q:'cos x = 0 ka general solution kya hai?',
+ o:['x = (2n+1)&pi;/2','x = n&pi;','x = 2n&pi;','x = n&pi;/4'], a:0,
+ sol:'cos x zero hota hai &pi;/2, 3&pi;/2, ... par, matlab x = (2n+1)&pi;/2.'},
+
+{id:'te-4', ch:'trigeq', type:'mcq', lvl:'medium',
+ q:'tan x = 1 ka general solution kya hai?',
+ o:['x = n&pi; + &pi;/4','x = 2n&pi; + &pi;/4','x = n&pi; &minus; &pi;/4','x = n&pi;/2 + &pi;/4'], a:0,
+ sol:'tan ka period &pi; hai, isliye x = n&pi; + &pi;/4.'},
+
+{id:'te-5', ch:'trigeq', type:'num', lvl:'medium',
+ q:'sin<sup>2</sup>x = 1 ke [0, 2&pi;] me kitne solutions hain?',
+ ans:2, tol:0.01,
+ sol:'sin x = &plusmn;1 &rArr; x = &pi;/2 aur 3&pi;/2. Do solutions.'},
+
+{id:'te-6', ch:'trigeq', type:'mcq', lvl:'medium',
+ q:'sin x = cos x ka [0, 2&pi;) me solution kaunsa hai?',
+ o:['&pi;/4 aur 5&pi;/4','&pi;/6 aur 5&pi;/6','&pi;/3 aur 4&pi;/3','Sirf &pi;/4'], a:0,
+ sol:'tan x = 1 &rArr; x = &pi;/4 aur &pi;/4 + &pi; = 5&pi;/4.'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Units & Dimensions ---------------- */
+{id:'units-1', ch:'units', type:'mcq', lvl:'easy',
+ q:'Surface tension ka dimensional formula kya hai?',
+ o:['[M L T<sup>-2</sup>]','[M T<sup>-2</sup>]','[M L<sup>-1</sup> T<sup>-2</sup>]','[M L<sup>2</sup> T<sup>-2</sup>]'], a:1,
+ sol:'Surface tension = force / length = [M L T<sup>-2</sup>] / [L] = [M T<sup>-2</sup>]. (Surface energy per area bhi yahi deta hai: energy/area = M L<sup>2</sup>T<sup>-2</sup> / L<sup>2</sup>.)'},
+
+{id:'units-2', ch:'units', type:'mcq', lvl:'medium',
+ q:'Agar force (F), velocity (v) aur time (T) ko fundamental quantities maan lein, to mass ka dimensional formula kya hoga?',
+ o:['[F T v<sup>-1</sup>]','[F T v]','[F T<sup>-1</sup> v]','[F v<sup>-1</sup> T<sup>-1</sup>]'], a:0,
+ sol:'F = m a = m (v/T) &rArr; m = F T / v. Isliye mass ka formula [F T v<sup>-1</sup>].'},
+
+{id:'units-3', ch:'units', type:'mcq', lvl:'easy',
+ q:'Planck constant ke dimensions kis quantity ke dimensions ke barabar hain?',
+ o:['Energy','Power','Angular momentum','Pressure'], a:2,
+ sol:'h ki unit J&middot;s = [M L<sup>2</sup> T<sup>-1</sup>]. Angular momentum L = m v r = [M L<sup>2</sup> T<sup>-1</sup>]. Dono same.'},
+
+{id:'units-4', ch:'units', type:'mcq', lvl:'medium',
+ q:'Ek quantity P = a<sup>3</sup>b<sup>2</sup> / (c&radic;d). a, b, c, d ke measurement me errors 1%, 2%, 3%, 4% hain. P me maximum percentage error kitna hoga?',
+ o:['10%','12%','14%','6%'], a:1,
+ sol:'Errors add hote hain powers ke saath: 3(1) + 2(2) + 1(3) + (1/2)(4) = 3 + 4 + 3 + 2 = 12%.'},
+
+{id:'units-5', ch:'units', type:'mcq', lvl:'easy',
+ q:'Coefficient of viscosity ka dimensional formula kya hai?',
+ o:['[M L<sup>-1</sup> T<sup>-1</sup>]','[M L T<sup>-1</sup>]','[M L<sup>-1</sup> T<sup>-2</sup>]','[M L<sup>2</sup> T<sup>-1</sup>]'], a:0,
+ sol:'F = &eta;A(dv/dx) &rArr; &eta; = F/(A &middot; velocity gradient) = [M L T<sup>-2</sup>] / ([L<sup>2</sup>][T<sup>-1</sup>]) = [M L<sup>-1</sup> T<sup>-1</sup>].'},
+
+{id:'units-6', ch:'units', type:'num', lvl:'medium',
+ q:'Kisi material ki density SI me 128 kg/m<sup>3</sup> hai. Ek aise system me jisme length ka unit 25 cm aur mass ka unit 50 g hai, density ka numerical value kitna hoga? (integer)',
+ ans:40, tol:0.01,
+ sol:'128 kg/m<sup>3</sup> = 0.128 g/cm<sup>3</sup>. Naya volume unit = 25<sup>3</sup> = 15625 cm<sup>3</sup>, to ek naye volume unit me mass = 0.128 &times; 15625 = 2000 g. Naye mass unit (50 g) me = 2000/50 = 40.'},
+
+/* ---------------- Kinematics ---------------- */
+{id:'kin-1', ch:'kinematics', type:'mcq', lvl:'easy',
+ q:'Ek ball ko 20 m/s se seedha upar phenka jata hai (g = 10 m/s<sup>2</sup>). Wapas haath me aane me kitna time lagega?',
+ o:['2 s','3 s','4 s','5 s'], a:2,
+ sol:'Upar jaane ka time = u/g = 2 s. Aane ka bhi 2 s. Total 4 s.'},
+
+{id:'kin-2', ch:'kinematics', type:'num', lvl:'medium',
+ q:'Ek body rest se 4 m/s<sup>2</sup> ke constant acceleration se chalti hai. Teesre second (3rd second) me kitni doori tay karegi? (metre me, integer)',
+ ans:10, tol:0.01,
+ sol:'s<sub>n</sub> = u + (a/2)(2n &minus; 1) = 0 + 2(5) = 10 m. (Ya: 3 s me 18 m, 2 s me 8 m, difference 10 m.)'},
+
+{id:'kin-3', ch:'kinematics', type:'mcq', lvl:'easy',
+ q:'Kisi particle ka velocity-time graph time axis ke parallel seedhi line hai. To acceleration kya hai?',
+ o:['Increasing','Zero','Constant par non-zero','Non-uniform'], a:1,
+ sol:'v constant hai, isliye dv/dt = 0. Acceleration zero.'},
+
+{id:'kin-4', ch:'kinematics', type:'num', lvl:'easy',
+ q:'Ek car 20 m/s se uniform deceleration se 5 s me ruk jati hai. Is dauran tay ki gayi doori? (metre me)',
+ ans:50, tol:0.01,
+ sol:'Average velocity = (20 + 0)/2 = 10 m/s, time 5 s, doori = 50 m. (Ya a = 4 m/s<sup>2</sup>, s = u<sup>2</sup>/2a = 400/8.)'},
+
+{id:'kin-5', ch:'kinematics', type:'mcq', lvl:'hard',
+ q:'Ek particle ka n-ve second me displacement s<sub>n</sub> = (2n + 3) metre hai. Uska acceleration kya hai?',
+ o:['2 m/s<sup>2</sup>','3 m/s<sup>2</sup>','4 m/s<sup>2</sup>','6 m/s<sup>2</sup>'], a:0,
+ sol:'s<sub>n</sub> = u + (a/2)(2n &minus; 1) = (u &minus; a/2) + a n. Isko 2n + 3 se compare karo: a = 2 m/s<sup>2</sup>, aur u = 4 m/s.'},
+
+{id:'kin-6', ch:'kinematics', type:'mcq', lvl:'medium',
+ q:'Ek projectile ki maximum height uske range ki 1/4 hai. Projection angle kya hai?',
+ o:['30&deg;','45&deg;','60&deg;','tan<sup>-1</sup>(2)'], a:1,
+ sol:'H/R = tan&theta;/4. H = R/4 &rArr; tan&theta; = 1 &rArr; &theta; = 45&deg;.'},
+
+/* ---------------- Newton's Laws of Motion ---------------- */
+{id:'nlm-1', ch:'nlm', type:'mcq', lvl:'easy',
+ q:'Frictionless horizontal surface par rakhe 10 kg block par 20 N ka horizontal force lagta hai. Acceleration?',
+ o:['0.5 m/s<sup>2</sup>','2 m/s<sup>2</sup>','20 m/s<sup>2</sup>','10 m/s<sup>2</sup>'], a:1,
+ sol:'a = F/m = 20/10 = 2 m/s<sup>2</sup>.'},
+
+{id:'nlm-2', ch:'nlm', type:'num', lvl:'medium',
+ q:'60 kg ka aadmi lift me khada hai. Lift 5 m/s<sup>2</sup> se neeche accelerate kar rahi hai (g = 10 m/s<sup>2</sup>). Uska apparent weight? (N me)',
+ ans:300, tol:0.01,
+ sol:'N = m(g &minus; a) = 60(10 &minus; 5) = 300 N.'},
+
+{id:'nlm-3', ch:'nlm', type:'mcq', lvl:'easy',
+ q:'Newton ke third law ke action-reaction pair ke baare me kya sahi hai?',
+ o:['Wo ek hi body par lagte hain','Wo alag-alag bodies par lagte hain aur same nature ke hote hain','Wo alag bodies par lagte hain par alag nature ke ho sakte hain','Wo ek doosre ko cancel kar dete hain isliye motion possible nahi'], a:1,
+ sol:'Action aur reaction do alag bodies par lagte hain, same type ke (dono force), magnitude barabar, direction ulti. Isliye wo cancel nahi hote.'},
+
+{id:'nlm-4', ch:'nlm', type:'num', lvl:'medium',
+ q:'3 kg aur 2 kg ke do blocks ek frictionless pulley ke upar string se latke hain (g = 10 m/s<sup>2</sup>). String me tension kitni hai? (N me)',
+ ans:24, tol:0.01,
+ sol:'a = (m<sub>1</sub> &minus; m<sub>2</sub>)g/(m<sub>1</sub>+m<sub>2</sub>) = (1)(10)/5 = 2 m/s<sup>2</sup>. T = m<sub>2</sub>(g + a) = 2(12) = 24 N.'},
+
+{id:'nlm-5', ch:'nlm', type:'num', lvl:'hard',
+ q:'2 kg ki body rest se chalti hai aur uspar F = 4t (N) force 3 s tak lagta hai. 3 s baad speed? (m/s me)',
+ ans:9, tol:0.01,
+ sol:'Impulse = &int;4t dt (0 se 3) = 2t<sup>2</sup> = 18 N&middot;s. v = 18/2 = 9 m/s.'},
+
+{id:'nlm-6', ch:'nlm', type:'mcq', lvl:'medium',
+ q:'Ek spring balance 5 kg ki body ko latka kar dikha raha hai. Lift 2 m/s<sup>2</sup> se upar accelerate kare to reading kya hogi (g = 10 m/s<sup>2</sup>)?',
+ o:['50 N','60 N','40 N','Zero'], a:1,
+ sol:'T = m(g + a) = 5(12) = 60 N. Upward acceleration me apparent weight badh jata hai.'},
+
+/* ---------------- Friction ---------------- */
+{id:'fric-1', ch:'friction', type:'mcq', lvl:'medium',
+ q:'Kisi surface par angle of repose 30&deg; hai. Coefficient of static friction kitna hai?',
+ o:['0.5','0.577','0.866','1'], a:1,
+ sol:'&mu;<sub>s</sub> = tan&theta; = tan 30&deg; = 1/&radic;3 &asymp; 0.577.'},
+
+{id:'fric-2', ch:'friction', type:'num', lvl:'medium',
+ q:'5 kg ka block horizontal floor par rakha hai, &mu;<sub>s</sub> = 0.4. Us par 15 N ka horizontal force lagaya jata hai (g = 10 m/s<sup>2</sup>). Friction force kitni hai? (N me)',
+ ans:15, tol:0.01,
+ sol:'Maximum static friction = 0.4 &times; 50 = 20 N. Applied 15 N < 20 N, isliye block nahi hilta aur friction applied force ke barabar = 15 N (self-adjusting).'},
+
+{id:'fric-3', ch:'friction', type:'num', lvl:'medium',
+ q:'10 m/s se fisalta hua block rough floor par &mu; = 0.5 ke saath rukta hai (g = 10 m/s<sup>2</sup>). Rukne se pehle doori? (metre me)',
+ ans:10, tol:0.01,
+ sol:'a = &mu;g = 5 m/s<sup>2</sup>. s = u<sup>2</sup>/(2a) = 100/10 = 10 m.'},
+
+{id:'fric-4', ch:'friction', type:'mcq', lvl:'easy',
+ q:'Friction ke teen type ki magnitude ka sahi order kya hai?',
+ o:['Rolling > sliding > static','Static > sliding > rolling','Sliding > static > rolling','Rolling > static > sliding'], a:1,
+ sol:'Static friction sabse bada (tode bina), phir sliding, sabse kam rolling. Isliye rolling friction sabse kam hota hai.'},
+
+{id:'fric-5', ch:'friction', type:'mcq', lvl:'easy',
+ q:'Angle of friction aur angle of repose ke baare me kya sahi hai?',
+ o:['Dono barabar hote hain','Angle of friction hamesha bada hota hai','Angle of repose hamesha bada hota hai','Dono ka koi relation nahi'], a:0,
+ sol:'Dono ke liye tan&theta; = &mu;<sub>s</sub>, isliye dono barabar hote hain.'},
+
+{id:'fric-6', ch:'friction', type:'num', lvl:'medium',
+ q:'2 kg ka block rough horizontal surface par hai, &mu;<sub>k</sub> = 0.5. Us par 20 N ka horizontal force lagta hai (g = 10 m/s<sup>2</sup>). Acceleration? (m/s<sup>2</sup> me)',
+ ans:5, tol:0.01,
+ sol:'Friction = 0.5 &times; 20 = 10 N. Net force = 20 &minus; 10 = 10 N. a = 10/2 = 5 m/s<sup>2</sup>.'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Geometrical Optics ---------------- */
+{id:'opt-1', ch:'optics', type:'mcq', lvl:'easy',
+ q:'Concave mirror ke saamne object centre of curvature (C) par rakha hai. Image kaisi banegi?',
+ o:['C par, real, inverted, same size','Focus par, real, chhoti','C par, virtual, seedhi','Anant par, real'], a:0,
+ sol:'Object C par ho to image bhi C par banti hai, real, inverted aur same size ki.'},
+
+{id:'opt-2', ch:'optics', type:'num', lvl:'hard',
+ q:'Ek convex lens ki focal length hawa me 20 cm hai (glass ka n = 1.5). Pani me (n = 4/3) iski focal length kitni hogi? (cm me)',
+ ans:80, tol:0.01,
+ sol:'1/f = (n<sub>rel</sub> &minus; 1)(1/R<sub>1</sub> &minus; 1/R<sub>2</sub>). f<sub>water</sub>/f<sub>air</sub> = (1.5 &minus; 1)/((1.5)/(4/3) &minus; 1) = 0.5/0.125 = 4. To f = 80 cm.'},
+
+{id:'opt-3', ch:'optics', type:'mcq', lvl:'easy',
+ q:'Total internal reflection kab hota hai?',
+ o:['Denser se rarer medium me, angle of incidence critical angle se bada ho','Rarer se denser me, kisi bhi angle par','Denser se rarer me, critical angle se chhota ho','Sirf mirror me'], a:0,
+ sol:'Light denser se rarer me jate waqt, agar incidence angle critical angle se bada ho to refraction nahi hota, poori light wapas aa jati hai.'},
+
+{id:'opt-4', ch:'optics', type:'num', lvl:'medium',
+ q:'Convex lens (f = 15 cm) ke saamne object 10 cm door rakha hai. Image lens se kitni door banti hai? (cm me, magnitude)',
+ ans:30, tol:0.01,
+ sol:'1/v &minus; 1/u = 1/f, u = &minus;10: 1/v = 1/15 &minus; 1/10 = &minus;1/30, to v = &minus;30 cm. Image 30 cm door, usi side, virtual aur seedhi.'},
+
+{id:'opt-5', ch:'optics', type:'mcq', lvl:'easy',
+ q:'Convex mirror hamesha kaisi image banata hai (real object ke liye)?',
+ o:['Real aur inverted','Virtual, seedhi aur chhoti','Real aur same size','Virtual aur badi'], a:1,
+ sol:'Convex mirror ka focus peeche hota hai, isliye image hamesha virtual, erect aur diminished banti hai. Isi liye vehicle me rear-view mirror ke roop me lagta hai.'},
+
+{id:'opt-6', ch:'optics', type:'num', lvl:'medium',
+ q:'Ek medium ka refractive index &radic;2 hai. Critical angle kitna hoga? (degrees me)',
+ ans:45, tol:0.01,
+ sol:'sin C = 1/n = 1/&radic;2 &rArr; C = 45&deg;.'},
+
+/* ---------------- Electrostatics ---------------- */
+{id:'elec-1', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Do point charges ke beech force F hai. Agar unke beech ki doori double kar di jaye to force kya hoga?',
+ o:['2F','F/2','F/4','4F'], a:2,
+ sol:'F &prop; 1/r<sup>2</sup>. Doori double &rArr; force chauthai (F/4).'},
+
+{id:'elec-2', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Electrostatic equilibrium me conductor ke andar electric field kitna hota hai?',
+ o:['Zero','Surface se centre tak badhta hai','Uniform non-zero','Charge par depend karta hai'], a:0,
+ sol:'Conductor ke andar free electrons aise arrange hote hain ki andar net field zero ho jaye. Charge sirf surface par rukta hai.'},
+
+{id:'elec-3', ch:'electrostatics', type:'num', lvl:'medium',
+ q:'2 &mu;C aur 3 &mu;C ke do charges 30 cm door vacuum me rakhe hain. Unke beech force kitna hai? (N me)',
+ ans:0.6, tol:0.01,
+ sol:'F = kq<sub>1</sub>q<sub>2</sub>/r<sup>2</sup> = 9&times;10<sup>9</sup> &times; (6&times;10<sup>-12</sup>)/(0.3)<sup>2</sup> = 0.054/0.09 = 0.6 N.'},
+
+{id:'elec-4', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Parallel plate capacitor ki capacitance C hai. Plates ke beech ki doori double kar dein to capacitance?',
+ o:['2C','C/2','4C','Wahi rahegi'], a:1,
+ sol:'C = &epsilon;<sub>0</sub>A/d, to d double &rArr; C aadha.'},
+
+{id:'elec-5', ch:'electrostatics', type:'num', lvl:'medium',
+ q:'2 &mu;F ka capacitor 100 V tak charge kiya gaya hai. Usme stored energy kitni hai? (mJ me)',
+ ans:10, tol:0.01,
+ sol:'U = &frac12;CV<sup>2</sup> = 0.5 &times; 2&times;10<sup>-6</sup> &times; 10<sup>4</sup> = 0.01 J = 10 mJ.'},
+
+{id:'elec-6', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Gauss law ke hisaab se kisi closed surface se nikalne wala total electric flux kis par depend karta hai?',
+ o:['Surface ke andar enclosed total charge par','Surface ke shape par','Bahar ke charges par bhi','Surface ke area par'], a:0,
+ sol:'&phi; = q<sub>enclosed</sub>/&epsilon;<sub>0</sub>. Shape aur bahar ke charges se flux nahi badalta.'},
+
+/* ---------------- Current Electricity ---------------- */
+{id:'curr-1', ch:'current', type:'mcq', lvl:'easy',
+ q:'6 &Omega; aur 3 &Omega; ke do resistors parallel me jode gaye hain. Equivalent resistance?',
+ o:['9 &Omega;','4.5 &Omega;','2 &Omega;','3 &Omega;'], a:2,
+ sol:'1/R = 1/6 + 1/3 = 1/2 &rArr; R = 2 &Omega;.'},
+
+{id:'curr-2', ch:'current', type:'mcq', lvl:'easy',
+ q:'Drift velocity aur current ka relation kya hai?',
+ o:['I = neAv<sub>d</sub>','I = neA/v<sub>d</sub>','I = nA/v<sub>d</sub>','I = ne/v<sub>d</sub>'], a:0,
+ sol:'Current = charge density &times; area &times; drift velocity: I = n e A v<sub>d</sub>.'},
+
+{id:'curr-3', ch:'current', type:'num', lvl:'medium',
+ q:'Ek wire ka resistance 10 &Omega; hai. Ise kheench kar lambai double kar di jati hai (volume same). Naya resistance? (&Omega; me)',
+ ans:40, tol:0.01,
+ sol:'L double &rArr; A aadha. R = &rho;L/A &rArr; R naya = 4 &times; purana = 40 &Omega;.'},
+
+{id:'curr-4', ch:'current', type:'num', lvl:'medium',
+ q:'12 V ki battery (internal resistance 1 &Omega;) 5 &Omega; ke external resistor se judi hai. Circuit me current kitna hai? (A me)',
+ ans:2, tol:0.01,
+ sol:'I = E/(R + r) = 12/6 = 2 A. (Terminal voltage = 12 &minus; 2 = 10 V.)'},
+
+{id:'curr-5', ch:'current', type:'mcq', lvl:'easy',
+ q:'Kirchhoff ka junction rule kis conservation par based hai?',
+ o:['Charge conservation','Energy conservation','Momentum conservation','Mass conservation'], a:0,
+ sol:'Junction par aane wala current jaane wale current ke barabar hota hai, kyunki charge na banta hai na nasht hota hai.'},
+
+{id:'curr-6', ch:'current', type:'mcq', lvl:'medium',
+ q:'Wheatstone bridge ke balance ki condition kya hai?',
+ o:['P/Q = R/S','P&middot;Q = R&middot;S','P/S = Q/R','P + Q = R + S'], a:0,
+ sol:'Balance par galvanometer me current zero hota hai aur P/Q = R/S.'},
+
+/* ---------------- Rotational Motion ---------------- */
+{id:'rot-1', ch:'rotation', type:'mcq', lvl:'easy',
+ q:'Ek uniform disc ka mass M aur radius R hai. Uske centre se jane wali axis ke about moment of inertia?',
+ o:['MR<sup>2</sup>','MR<sup>2</sup>/2','MR<sup>2</sup>/4','2MR<sup>2</sup>/5'], a:1,
+ sol:'Disc ke liye I = MR<sup>2</sup>/2. Diameter ke about MR<sup>2</sup>/4 hota hai.'},
+
+{id:'rot-2', ch:'rotation', type:'num', lvl:'medium',
+ q:'2 kg m<sup>2</sup> ke moment of inertia wali body par 10 N&middot;m ka torque lagta hai. Angular acceleration? (rad/s<sup>2</sup> me)',
+ ans:5, tol:0.01,
+ sol:'&tau; = I&alpha; &rArr; &alpha; = 10/2 = 5 rad/s<sup>2</sup>.'},
+
+{id:'rot-3', ch:'rotation', type:'mcq', lvl:'easy',
+ q:'Angular momentum kab conserved rehta hai?',
+ o:['Jab net torque zero ho','Jab net force zero ho','Jab angular velocity constant ho','Hamesha'], a:0,
+ sol:'dL/dt = &tau;<sub>net</sub>. Net torque zero ho to L constant. (Isliye ice skater haath andar karke spin tez karta hai.)'},
+
+{id:'rot-4', ch:'rotation', type:'num', lvl:'easy',
+ q:'2 kg mass aur 0.5 m radius wali uniform disc ka centre se jane wali axis ke about moment of inertia? (kg m<sup>2</sup> me)',
+ ans:0.25, tol:0.001,
+ sol:'I = MR<sup>2</sup>/2 = 2 &times; 0.25 / 2 = 0.25 kg m<sup>2</sup>.'},
+
+{id:'rot-5', ch:'rotation', type:'mcq', lvl:'easy',
+ q:'Rolling without slipping ki condition kya hai?',
+ o:['v = &omega;R','v = &omega;/R','v = &omega;R<sup>2</sup>','&omega; = vR'], a:0,
+ sol:'Contact point ka velocity zero hone ke liye v = &omega;R.'},
+
+{id:'rot-6', ch:'rotation', type:'mcq', lvl:'medium',
+ q:'Ek solid sphere aur ek hollow sphere same incline par bina slip ke roll karte hain. Kaun pehle neeche pahunchega?',
+ o:['Solid sphere','Hollow sphere','Dono ek saath','Data kaafi nahi'], a:0,
+ sol:'a = g sin&theta;/(1 + I/MR<sup>2</sup>). Solid sphere ka I/MR<sup>2</sup> = 2/5, hollow ka 2/3. Chhota ratio zyada acceleration deta hai, isliye solid sphere pehle.'}
+]);
+
+
+</script>
+<script>
+/* Core: chapters, storage, test building, scoring. No DOM. */
+(function (root) {
+  'use strict';
+
+  var CHAPTERS = [
+    // Physics
+    { id: 'units',        name: 'Units & Dimensions',        subj: 'Physics' },
+    { id: 'kinematics',   name: 'Kinematics',                subj: 'Physics' },
+    { id: 'nlm',          name: 'Newton\u2019s Laws of Motion', subj: 'Physics' },
+    { id: 'friction',     name: 'Friction',                  subj: 'Physics' },
+    { id: 'optics',       name: 'Geometrical Optics',        subj: 'Physics' },
+    { id: 'electrostatics', name: 'Electrostatics',          subj: 'Physics' },
+    { id: 'current',      name: 'Current Electricity',       subj: 'Physics' },
+    { id: 'rotation',     name: 'Rotational Motion',         subj: 'Physics' },
+    // Chemistry
+    { id: 'mole',         name: 'Mole Concept',              subj: 'Chemistry' },
+    { id: 'periodic',     name: 'Periodic Table',            subj: 'Chemistry' },
+    { id: 'atomic',       name: 'Atomic Structure',          subj: 'Chemistry' },
+    { id: 'bonding',      name: 'Chemical Bonding',          subj: 'Chemistry' },
+    { id: 'coordination', name: 'Coordination Compounds',    subj: 'Chemistry' },
+    { id: 'kinetics',     name: 'Chemical Kinetics',         subj: 'Chemistry' },
+    // Maths
+    { id: 'matrices',     name: 'Matrices',                  subj: 'Maths' },
+    { id: 'determinants', name: 'Determinants',              subj: 'Maths' },
+    { id: 'pc',           name: 'Permutations & Combinations', subj: 'Maths' },
+    { id: 'sets',         name: 'Sets',                      subj: 'Maths' },
+    { id: 'statistics',   name: 'Statistics',                subj: 'Maths' },
+    { id: 'sequence',     name: 'Sequence & Series',         subj: 'Maths' },
+    { id: 'quadratic',    name: 'Quadratic Equations',       subj: 'Maths' },
+    { id: 'threeD',       name: 'Three Dimensional Geometry', subj: 'Maths' },
+    { id: 'definite',     name: 'Definite Integration',      subj: 'Maths' },
+    { id: 'vectoralgebra', name: 'Vector Algebra',           subj: 'Maths' },
+    { id: 'trigratios',   name: 'Trigonometric Ratios',      subj: 'Maths' },
+    { id: 'trigeq',       name: 'Trigonometric Equations',   subj: 'Maths' }
+  ];
+
+  var MARK_CORRECT = 4, MARK_WRONG = -1;
+  var STORE_KEY = 'jeeTestPlatform.v1';
+
+  function blank() {
+    return { attempts: [], seen: {}, inProgress: null };
+  }
+
+  function load() {
+    try {
+      var raw = root.localStorage.getItem(STORE_KEY);
+      if (!raw) return blank();
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return blank();
+      if (!Array.isArray(d.attempts)) d.attempts = [];
+      if (!d.seen || typeof d.seen !== 'object') d.seen = {};
+      if (!('inProgress' in d)) d.inProgress = null;
+      return d;
+    } catch (e) { return blank(); }
+  }
+
+  function save(db) {
+    try { root.localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch (e) {}
+  }
+
+  function chapterById(id) {
+    for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i];
+    return null;
+  }
+
+  function shuffle(a) {
+    var arr = a.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  // Pick questions: round-robin across chosen chapters, least-recently-seen first.
+  // JEE Main me numericals ~20% hote hain, isliye mix mode me utne hi rakhte hain.
+  function pickQuestions(bank, chapterIds, count, types, seen) {
+    if (types.length === 2 && count >= 5) {
+      var nNum = Math.max(1, Math.round(count * 0.2));
+      var nums = pickQuestions(bank, chapterIds, nNum, ['num'], seen);
+      var mcqCount = count - nums.length;
+      var mcqs = pickQuestions(bank, chapterIds, mcqCount, ['mcq'], seen);
+      var out = mcqs.concat(nums);
+      return shuffle(out).slice(0, count);
+    }
+    var pool = bank.filter(function (q) {
+      return chapterIds.indexOf(q.ch) !== -1 && types.indexOf(q.type) !== -1;
+    });
+    if (!pool.length) return [];
+    var byCh = {};
+    pool.forEach(function (q) { (byCh[q.ch] = byCh[q.ch] || []).push(q); });
+    Object.keys(byCh).forEach(function (k) {
+      byCh[k].sort(function (a, b) { return (seen[a.id] || 0) - (seen[b.id] || 0); });
+      byCh[k] = shuffle(byCh[k].slice(0, Math.max(4, byCh[k].length)));
+    });
+    var order = shuffle(Object.keys(byCh));
+    var out = [], i = 0, guard = 0;
+    while (out.length < count && guard < 500) {
+      var progressed = false;
+      for (var k = 0; k < order.length && out.length < count; k++) {
+        var list = byCh[order[k]];
+        if (i < list.length) { out.push(list[i]); progressed = true; }
+      }
+      i++; guard++;
+      if (!progressed) break;
+    }
+    return out;
+  }
+
+  function availableCount(bank, chapterIds, types) {
+    return bank.filter(function (q) {
+      return chapterIds.indexOf(q.ch) !== -1 && types.indexOf(q.type) !== -1;
+    }).length;
+  }
+
+  // Kitne sawal actually milenge (mix mode me numericals 20% tak).
+  function planCount(bank, chapterIds, count, types) {
+    if (types.length === 2 && count >= 5) {
+      var nNum = Math.max(1, Math.round(count * 0.2));
+      var numAvail = availableCount(bank, chapterIds, ['num']);
+      var mcqAvail = availableCount(bank, chapterIds, ['mcq']);
+      var nums = Math.min(nNum, numAvail);
+      return Math.min(count, nums + Math.min(count - nums, mcqAvail));
+    }
+    return Math.min(count, availableCount(bank, chapterIds, types));
+  }
+
+  function isCorrect(q, answer) {
+    if (answer === null || answer === undefined || answer === '') return false;
+    if (q.type === 'mcq') return Number(answer) === q.a;
+    var v = Number(answer);
+    if (!isFinite(v)) return false;
+    var tol = q.tol === undefined ? 0.01 : q.tol;
+    return Math.abs(v - q.ans) <= tol;
+  }
+
+  function scoreTest(test) {
+    var correct = 0, wrong = 0, skipped = 0, marks = 0;
+    var rows = test.questions.map(function (item) {
+      var q = item.q, ans = item.answer;
+      var attempted = !(ans === null || ans === undefined || ans === '');
+      var ok = attempted && isCorrect(q, ans);
+      if (!attempted) skipped++;
+      else if (ok) { correct++; marks += MARK_CORRECT; }
+      else { wrong++; marks += MARK_WRONG; }
+      return { qid: q.id, ch: q.ch, type: q.type, answer: ans, attempted: attempted, correct: ok, timeMs: item.timeMs || 0 };
+    });
+    var byCh = {};
+    rows.forEach(function (r) {
+      var c = byCh[r.ch] || (byCh[r.ch] = { ch: r.ch, total: 0, attempted: 0, correct: 0, wrong: 0, skipped: 0, marks: 0, timeMs: 0 });
+      c.total++; c.timeMs += r.timeMs;
+      if (!r.attempted) c.skipped++;
+      else if (r.correct) { c.correct++; c.marks += MARK_CORRECT; }
+      else { c.wrong++; c.marks += MARK_WRONG; }
+    });
+    return {
+      correct: correct, wrong: wrong, skipped: skipped, marks: marks,
+      max: test.questions.length * MARK_CORRECT,
+      accuracy: (correct + wrong) ? Math.round((correct / (correct + wrong)) * 1000) / 10 : 0,
+      rows: rows, byChapter: byCh
+    };
+  }
+
+  function aggregate(db) {
+    var byCh = {};
+    db.attempts.forEach(function (a) {
+      (a.result ? a.result.rows : []).forEach(function (r) {
+        var c = byCh[r.ch] || (byCh[r.ch] = { ch: r.ch, total: 0, correct: 0, wrong: 0, skipped: 0, timeMs: 0 });
+        c.total++; c.timeMs += r.timeMs || 0;
+        if (r.correct) c.correct++; else if (r.attempted) c.wrong++; else c.skipped++;
+      });
+    });
+    return byCh;
+  }
+
+  root.Core = {
+    CHAPTERS: CHAPTERS,
+    MARK_CORRECT: MARK_CORRECT,
+    MARK_WRONG: MARK_WRONG,
+    STORE_KEY: STORE_KEY,
+    load: load, save: save, blank: blank,
+    chapterById: chapterById, shuffle: shuffle,
+    pickQuestions: pickQuestions, availableCount: availableCount, planCount: planCount,
+    isCorrect: isCorrect, scoreTest: scoreTest, aggregate: aggregate
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* UI part 1: setup screen + test screen */
+(function (root) {
+  'use strict';
+  var C = root.Core;
+  var Q = root.QUESTIONS || [];
+  var U = root.UI = root.UI || {};
+
+  var S = U.S = {
+    db: C.load(),
+    view: 'setup',
+    setup: { chapters: [], count: 20, minsPerQ: 2, types: ['mcq', 'num'] },
+    test: null,
+    result: null,
+    review: null,
+    timer: null
+  };
+
+  U.fmt = function (sec) {
+    sec = Math.max(0, Math.round(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var mm = (m < 10 ? '0' : '') + m, ss = (s < 10 ? '0' : '') + s;
+    return h ? h + ':' + mm + ':' + ss : mm + ':' + ss;
+  };
+  U.chName = function (id) { var c = C.chapterById(id); return c ? c.name : id; };
+  U.esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  U.pct = function (a, b) { return b ? Math.round((a / b) * 1000) / 10 : 0; };
+
+  /* ---------- setup ---------- */
+  U.renderSetup = function () {
+    var st = S.setup, db = S.db;
+    var html = '';
+    if (db.inProgress) {
+      html += '<div class="banner"><div><b>Ek test adhoora hai.</b> ' +
+        db.inProgress.questions.length + ' questions, ' + U.fmt(Math.max(0, (db.inProgress.endsAt - Date.now()) / 1000)) + ' bacha hai.</div>' +
+        '<div class="row"><button class="btn primary small" data-act="resume">Resume</button>' +
+        '<button class="btn small ghost" data-act="discard">Discard</button></div></div>';
+    }
+    html += '<div class="card"><h2>Apna test banao</h2>' +
+      '<p class="hint">Chapters chuno, sawal aur time set karo. Test usi waqt banega.</p>';
+
+    ['Physics', 'Chemistry', 'Maths'].forEach(function (subj) {
+      html += '<div class="subj"><h3>' + subj + '</h3><div class="chips">';
+      C.CHAPTERS.filter(function (c) { return c.subj === subj; }).forEach(function (c) {
+        var n = Q.filter(function (q) { return q.ch === c.id; }).length;
+        var on = st.chapters.indexOf(c.id) !== -1;
+        html += '<button class="chip' + (on ? ' on' : '') + '" data-act="toggle" data-ch="' + c.id + '">' +
+          (on ? '&#10003; ' : '') + c.name + ' <span class="n">' + n + '</span></button>';
+      });
+      html += '</div></div>';
+    });
+    html += '<div class="row" style="margin-top:6px">' +
+      '<button class="btn small ghost" data-act="allch">All</button>' +
+      '<button class="btn small ghost" data-act="nonech">None</button>' +
+      '<span class="small">' + st.chapters.length + ' chapters chune hain</span></div></div>';
+
+    html += '<div class="card"><div class="field"><label>Sawal kitne</label><div class="seg" data-seg="count">' +
+      [10, 15, 20, 30].map(function (n) {
+        return '<button class="' + (st.count === n ? 'on' : '') + '" data-act="count" data-v="' + n + '">' + n + '</button>';
+      }).join('') + '</div></div>';
+
+    html += '<div class="field"><label>Har sawal ka time</label><div class="seg" data-seg="mpq">' +
+      [1.5, 2, 2.5].map(function (n) {
+        return '<button class="' + (st.minsPerQ === n ? 'on' : '') + '" data-act="mpq" data-v="' + n + '">' + n + ' min</button>';
+      }).join('') + '</div></div>';
+
+    var typesBoth = st.types.length === 2;
+    html += '<div class="field"><label>Sawal ka type</label><div class="seg">' +
+      '<button class="' + (typesBoth ? 'on' : '') + '" data-act="types" data-v="both">MCQ + Numerical</button>' +
+      '<button class="' + (!typesBoth ? 'on' : '') + '" data-act="types" data-v="mcq">Sirf MCQ</button>' +
+      '</div></div>';
+
+    var willUse = C.planCount(Q, st.chapters, st.count, st.types);
+    var mins = Math.round(willUse * st.minsPerQ);
+    html += '<div class="note">' +
+      '<b>' + willUse + ' questions</b>, <b>' + mins + ' min</b>. Numerical sawal total ke 20% tak rahenge (JEE Main jaisa pattern). ' +
+      'Marking: MCQ +4 / &minus;1. Numerical +4 / &minus;1 (JEE Main 2025 se aisa hi hai). ' +
+      'Agar chune hue chapters me itne sawal nahi hain, jitne hain utne aayenge.' +
+      '</div>';
+    html += '<div class="row" style="margin-top:14px">' +
+      '<button class="btn primary" data-act="start"' + (willUse < 5 ? ' disabled' : '') + '>Test shuru karo</button>' +
+      '<button class="btn ghost" data-act="view-history">Meri history</button></div>';
+    if (willUse < 5) html += '<p class="small" style="margin-top:8px">Kam se kam 5 sawal chahiye. Aur chapters chuno.</p>';
+    html += '<p class="footnote">Saare sawal maine khud likhe hain aur har answer khud solve karke check kiya hai. Ye PYQ nahi hain aur coaching material nahi hain. Jahan galti mile, batao, turant theek karunga.</p>';
+    html += '</div>';
+    return html;
+  };
+
+  U.startTest = function () {
+    var st = S.setup;
+    var qs = C.pickQuestions(Q, st.chapters, st.count, st.types, S.db.seen);
+    if (qs.length < 5) { alert('Itne sawal nahi hain. Aur chapters chuno.'); return; }
+    var dur = Math.round(qs.length * st.minsPerQ * 60);
+    S.test = {
+      questions: qs.map(function (q) { return { q: q, answer: null, timeMs: 0, visited: false, marked: false }; }),
+      idx: 0, startedAt: Date.now(), endsAt: Date.now() + dur * 1000,
+      durationSec: dur, chapterIds: st.chapters.slice(), lastTick: Date.now()
+    };
+    S.db.inProgress = S.test;
+    C.save(S.db);
+    U.go('test');
+  };
+
+  /* ---------- test ---------- */
+  function tickTime() {
+    var t = S.test; if (!t) return;
+    var now = Date.now();
+    t.questions[t.idx].timeMs += Math.min(5000, now - t.lastTick);
+    t.lastTick = now;
+  }
+  U.tickTime = tickTime;
+
+  U.testStatus = function (i) {
+    var it = S.test.questions[i];
+    if (it.marked && it.answer !== null) return 'markans';
+    if (it.marked) return 'mark';
+    if (it.answer !== null) return 'ans';
+    if (it.visited) return 'visited';
+    return '';
+  };
+
+  U.renderTest = function () {
+    var t = S.test;
+    if (!t) { U.go('setup'); return ''; }
+    var it = t.questions[t.idx], q = it.q;
+    var h = '<div class="testgrid"><div>';
+    h += '<div class="qcard">';
+    h += '<div class="qhead"><span class="badge">' + U.esc(U.chName(q.ch)) + '</span>' +
+      (q.type === 'num' ? '<span class="badge num">Numerical</span>' : '<span class="badge">MCQ</span>') +
+      '<span class="badge written">written &amp; checked</span>' +
+      '<span class="small" style="margin-left:auto">Q ' + (t.idx + 1) + ' / ' + t.questions.length + '</span></div>';
+    h += '<div class="qtext">' + q.q + '</div>';
+    if (q.type === 'mcq') {
+      h += '<div class="opts">' + q.o.map(function (op, i) {
+        return '<div class="opt' + (it.answer === i ? ' sel' : '') + '" data-act="opt" data-i="' + i + '">' +
+          '<span class="key">' + 'ABCD'[i] + '</span><span>' + op + '</span></div>';
+      }).join('') + '</div>';
+    } else {
+      h += '<div class="numwrap"><input id="numans" type="text" inputmode="decimal" placeholder="Answer" value="' +
+        (it.answer === null ? '' : it.answer) + '"><span class="small">Number likho. JEE me integer aata hai.</span></div>';
+    }
+    h += '<div class="toolbar">' +
+      '<button class="btn" data-act="prev"' + (t.idx === 0 ? ' disabled' : '') + '>Previous</button>' +
+      '<button class="btn ghost" data-act="clear">Clear</button>' +
+      '<span class="spacer"></span>' +
+      '<button class="btn ghost" data-act="mark">Mark &amp; Next</button>' +
+      '<button class="btn primary" data-act="next">' + (t.idx === t.questions.length - 1 ? 'Save' : 'Save &amp; Next') + '</button>' +
+      '</div></div></div>';
+
+    h += '<div class="palette"><h4>Question palette</h4><div class="pgrid">' +
+      t.questions.map(function (_, i) {
+        return '<button class="pbtn ' + U.testStatus(i) + (i === t.idx ? ' cur' : '') + '" data-act="jump" data-i="' + i + '">' + (i + 1) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="legend">' +
+      '<div><i style="background:#0f8a4f"></i>Answered</div>' +
+      '<div><i style="background:#6b3fa0"></i>Marked</div>' +
+      '<div><i style="background:#fdeceb;border:1px solid #f0c7c3"></i>Dekha, answer nahi</div>' +
+      '<div><i style="background:#eef1f6"></i>Nahi dekha</div>' +
+      '</div>' +
+      '<button class="btn primary small" style="width:100%;margin-top:14px" data-act="submit">Submit test</button>' +
+      '</div></div>';
+    return h;
+  };
+
+  U.go = function (view) {
+    S.view = view;
+    if (view !== 'test') { stopTimer(); }
+    render();
+    if (view === 'test') startTimer();
+    window.scrollTo(0, 0);
+  };
+
+  function startTimer() {
+    stopTimer();
+    S.test.lastTick = Date.now();
+    S.timer = setInterval(function () {
+      var t = S.test; if (!t) return;
+      tickTime();
+      var left = Math.max(0, (t.endsAt - Date.now()) / 1000);
+      var el = document.getElementById('timer');
+      if (el) {
+        el.textContent = U.fmt(left);
+        el.className = 'timer' + (left < 300 ? ' low' : '');
+      }
+      if (left <= 0) { stopTimer(); U.submitTest(true); }
+    }, 1000);
+  }
+  function stopTimer() { if (S.timer) { clearInterval(S.timer); S.timer = null; } }
+  U.stopTimer = stopTimer;
+
+  U.answer = function (val) {
+    var t = S.test; if (!t) return;
+    t.questions[t.idx].answer = val;
+    t.questions[t.idx].visited = true;
+    C.save(S.db);
+  };
+
+  U.jump = function (i) {
+    var t = S.test; tickTime();
+    t.idx = Math.max(0, Math.min(t.questions.length - 1, i));
+    t.questions[t.idx].visited = true;
+    C.save(S.db);
+    render();
+  };
+
+  U.next = function (marked) {
+    var t = S.test;
+    if (marked) t.questions[t.idx].marked = true;
+    if (t.idx === t.questions.length - 1) { if (marked) { render(); return; } U.askSubmit(); return; }
+    U.jump(t.idx + 1);
+  };
+
+  U.askSubmit = function () {
+    var t = S.test;
+    var ans = 0, marked = 0, left = 0;
+    t.questions.forEach(function (it) {
+      if (it.answer !== null) ans++;
+      if (it.marked) marked++;
+      if (it.answer === null) left++;
+    });
+    var box = document.createElement('div');
+    box.className = 'modal';
+    box.id = 'submitmodal';
+    box.innerHTML = '<div class="box"><h3>Test submit karna hai?</h3>' +
+      '<div class="mlist">' +
+      '<div>Answered: <b>' + ans + '</b></div>' +
+      '<div>Answer nahi diya: <b>' + left + '</b></div>' +
+      '<div>Marked for review: <b>' + marked + '</b></div>' +
+      '<div class="small">Blank chhodne pe 0 milta hai, &minus;1 nahi. Par JEE me attempt karna hi skill hai.</div>' +
+      '</div><div class="row"><button class="btn" data-act="closemodal">Wapas</button>' +
+      '<button class="btn primary" data-act="dosubmit">Submit</button></div></div>';
+    document.body.appendChild(box);
+  };
+})(window);
+
+</script>
+<script>
+/* UI part 2: result, review, history, events, boot */
+(function (root) {
+  'use strict';
+  var C = root.Core, U = root.UI, S = U.S;
+  var Q = root.QUESTIONS || [];
+  function bankQ(id) { for (var i = 0; i < Q.length; i++) if (Q[i].id === id) return Q[i]; return null; }
+
+  U.submitTest = function (auto) {
+    var t = S.test; if (!t) return;
+    U.tickTime(); U.stopTimer();
+    var res = C.scoreTest(t);
+    var used = Math.round((Date.now() - t.startedAt) / 1000);
+    var attempt = {
+      id: 'a' + Date.now(),
+      at: new Date().toISOString(),
+      chapterIds: t.chapterIds.slice(),
+      count: t.questions.length,
+      durationSec: t.durationSec,
+      usedSec: Math.min(used, t.durationSec),
+      auto: !!auto,
+      result: res
+    };
+    S.db.attempts.unshift(attempt);
+    S.db.inProgress = null;
+    var now = Date.now();
+    res.rows.forEach(function (r) { S.db.seen[r.qid] = now; });
+    C.save(S.db);
+    S.test = null;
+    S.result = attempt;
+    U.go('result');
+  };
+
+  U.renderResult = function () {
+    var a = S.result; if (!a) { U.go('setup'); return ''; }
+    var r = a.result;
+    var h = '<div class="card"><h2>Result</h2><p class="hint">' +
+      new Date(a.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) +
+      ' &middot; ' + a.chapterIds.map(U.chName).join(', ') + '</p>';
+    h += '<div class="scorecard">' +
+      '<div class="stat"><div class="k">Score</div><div class="v">' + r.marks + ' / ' + r.max + '</div></div>' +
+      '<div class="stat"><div class="k">Correct</div><div class="v ok">' + r.correct + '</div></div>' +
+      '<div class="stat"><div class="k">Wrong</div><div class="v bad">' + r.wrong + '</div></div>' +
+      '<div class="stat"><div class="k">Skipped</div><div class="v skip">' + r.skipped + '</div></div>' +
+      '<div class="stat"><div class="k">Accuracy</div><div class="v">' + r.accuracy + '%</div></div>' +
+      '<div class="stat"><div class="k">Time used</div><div class="v">' + U.fmt(a.usedSec) + '</div></div>' +
+      '</div></div>';
+
+    h += '<div class="card"><h2>Chapter wise</h2><table><thead><tr><th>Chapter</th><th class="n">Qs</th><th class="n">Sahi</th><th class="n">Galat</th><th class="n">Marks</th><th class="n">Time</th></tr></thead><tbody>';
+    Object.keys(r.byChapter).forEach(function (k) {
+      var c = r.byChapter[k];
+      h += '<tr><td>' + U.esc(U.chName(k)) + '</td><td class="n">' + c.total + '</td><td class="n ok">' + c.correct +
+        '</td><td class="n bad">' + c.wrong + '</td><td class="n">' + c.marks + '</td><td class="n">' + U.fmt(c.timeMs / 1000) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    h += '<div class="card"><h2>Time per question</h2><table><thead><tr><th class="n">Q</th><th>Chapter</th><th class="n">Time</th><th>Result</th></tr></thead><tbody>';
+    r.rows.forEach(function (row, i) {
+      h += '<tr><td class="n">' + (i + 1) + '</td><td>' + U.esc(U.chName(row.ch)) + '</td><td class="n">' + U.fmt(row.timeMs / 1000) +
+        '</td><td class="' + (row.correct ? 'ok' : (row.attempted ? 'bad' : 'skip')) + '">' +
+        (row.correct ? 'Sahi' : (row.attempted ? 'Galat' : 'Chhoda')) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    h += '<div class="row"><button class="btn primary" data-act="review" data-id="' + a.id + '">Solutions dekho</button>' +
+      '<button class="btn" data-act="view-history">History</button>' +
+      '<button class="btn ghost" data-act="newtest">Naya test</button></div>';
+    return h;
+  };
+
+  U.renderReview = function (attemptId, filter) {
+    var a = attemptId ? (S.review || S.db.attempts.filter(function (x) { return x.id === attemptId; })[0]) : S.result;
+    if (!a) { U.go('setup'); return ''; }
+    S.review = a;
+    filter = filter || 'all';
+    var rows = a.result.rows;
+    var h = '<div class="card"><h2>Solutions</h2><p class="hint">' + a.chapterIds.map(U.chName).join(', ') + '</p><div class="tabs">' +
+      [['all', 'Sab'], ['wrong', 'Galat'], ['right', 'Sahi'], ['skip', 'Chhode']].map(function (f) {
+        return '<button class="' + (filter === f[0] ? 'on' : '') + '" data-act="rfilter" data-v="' + f[0] + '">' + f[1] + '</button>';
+      }).join('') + '</div>';
+
+    rows.forEach(function (row, i) {
+      if (filter === 'wrong' && !(row.attempted && !row.correct)) return;
+      if (filter === 'right' && !row.correct) return;
+      if (filter === 'skip' && row.attempted) return;
+      var q = bankQ(row.qid); if (!q) return;
+      var your = q.type === 'mcq'
+        ? (row.attempted ? 'ABCD'[row.answer] + '. ' + q.o[row.answer] : 'Nahi diya')
+        : (row.attempted ? row.answer : 'Nahi diya');
+      var right = q.type === 'mcq' ? 'ABCD'[q.a] + '. ' + q.o[q.a] : q.ans;
+      h += '<div class="qrev"><div class="qhead"><span class="badge">Q ' + (i + 1) + '</span>' +
+        '<span class="badge">' + U.esc(U.chName(q.ch)) + '</span>' +
+        '<span class="' + (row.correct ? 'ok' : (row.attempted ? 'bad' : 'skip')) + '" style="margin-left:auto">' +
+        (row.correct ? 'Sahi' : (row.attempted ? 'Galat' : 'Chhoda')) + '</span></div>' +
+        '<div class="qtext">' + q.q + '</div>';
+      if (q.type === 'mcq') {
+        h += '<div class="opts">' + q.o.map(function (op, j) {
+          var cls = j === q.a ? 'opt sel' : 'opt';
+          return '<div class="' + cls + '"><span class="key">' + 'ABCD'[j] + '</span><span>' + op + '</span></div>';
+        }).join('') + '</div>';
+      }
+      h += '<div class="ansline">Tumhara answer: <b>' + U.esc(String(your)) + '</b> &nbsp;&middot;&nbsp; Sahi answer: <b class="ok">' + U.esc(String(right)) + '</b></div>' +
+        '<div class="sol"><b>Solution:</b> ' + q.sol + '</div>' +
+        '<div class="small" style="margin-top:6px">Time: ' + U.fmt(row.timeMs / 1000) + '</div></div>';
+    });
+    h += '<div class="row"><button class="btn" data-act="backresult">Result</button>' +
+      '<button class="btn" data-act="view-history">History</button>' +
+      '<button class="btn ghost" data-act="newtest">Naya test</button></div></div>';
+    return h;
+  };
+
+  function chart(attempts) {
+    var pts = attempts.slice(0, 12).reverse();
+    if (pts.length < 2) return '<p class="small">Do test dene ke baad trend dikhega.</p>';
+    var w = 640, hgt = 180, pad = 28;
+    var xs = pts.map(function (_, i) { return pad + (i * (w - 2 * pad)) / (pts.length - 1); });
+    var ys = pts.map(function (a) { var p = a.result.max ? a.result.marks / a.result.max : 0; return hgt - pad - p * (hgt - 2 * pad); });
+    var path = xs.map(function (x, i) { return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + ys[i].toFixed(1); }).join(' ');
+    var dots = xs.map(function (x, i) {
+      var p = pts[i].result.max ? Math.round((pts[i].result.marks / pts[i].result.max) * 100) : 0;
+      return '<circle cx="' + x.toFixed(1) + '" cy="' + ys[i].toFixed(1) + '" r="4" fill="#1a56db"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (ys[i] - 10).toFixed(1) + '" font-size="11" fill="#5b6478" text-anchor="middle">' + p + '%</text>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + w + ' ' + hgt + '" style="width:100%;height:auto">' +
+      '<line x1="' + pad + '" y1="' + (hgt - pad) + '" x2="' + (w - pad) + '" y2="' + (hgt - pad) + '" stroke="#dde2ec"/>' +
+      '<line x1="' + pad + '" y1="' + pad + '" x2="' + (w - pad) + '" y2="' + pad + '" stroke="#f0f3f9"/>' +
+      '<path d="' + path + '" fill="none" stroke="#1a56db" stroke-width="2.5"/>' + dots + '</svg>';
+  }
+
+  U.renderHistory = function () {
+    var db = S.db, h = '';
+    if (!db.attempts.length) {
+      return '<div class="card"><div class="empty"><h2>Abhi koi test nahi diya</h2><p class="hint">Pehla test dene ke baad yahan score, trend aur chapter-wise kamzori dikhegi.</p>' +
+        '<button class="btn primary" data-act="newtest">Test banao</button></div></div>';
+    }
+    var total = db.attempts.length;
+    var best = 0, accSum = 0, timeSum = 0;
+    db.attempts.forEach(function (a) {
+      var p = a.result.max ? (a.result.marks / a.result.max) * 100 : 0;
+      if (p > best) best = p;
+      accSum += a.result.accuracy; timeSum += a.usedSec;
+    });
+    h += '<div class="card"><h2>Meri history</h2><div class="scorecard">' +
+      '<div class="stat"><div class="k">Tests</div><div class="v">' + total + '</div></div>' +
+      '<div class="stat"><div class="k">Best</div><div class="v">' + Math.round(best) + '%</div></div>' +
+      '<div class="stat"><div class="k">Avg accuracy</div><div class="v">' + Math.round(accSum / total) + '%</div></div>' +
+      '<div class="stat"><div class="k">Total time</div><div class="v">' + U.fmt(timeSum) + '</div></div>' +
+      '</div><h3 style="font-size:14px;margin:14px 0 6px">Score trend</h3>' + chart(db.attempts) + '</div>';
+
+    var agg = C.aggregate(db);
+    var keys = Object.keys(agg).sort(function (a, b) {
+      var ra = agg[a].correct / (agg[a].correct + agg[a].wrong || 1);
+      var rb = agg[b].correct / (agg[b].correct + agg[b].wrong || 1);
+      return ra - rb;
+    });
+    h += '<div class="card"><h2>Chapter wise (sab tests mila ke)</h2>' +
+      '<p class="hint">Sabse upar wahi chapter hai jahan accuracy sabse kam hai.</p><table><thead><tr>' +
+      '<th>Chapter</th><th class="n">Qs</th><th class="n">Sahi</th><th class="n">Galat</th><th class="n">Chhode</th><th class="n">Accuracy</th></tr></thead><tbody>';
+    keys.forEach(function (k) {
+      var c = agg[k], att = c.correct + c.wrong;
+      var acc = att ? Math.round((c.correct / att) * 100) : 0;
+      h += '<tr><td>' + U.esc(U.chName(k)) + '</td><td class="n">' + c.total + '</td><td class="n ok">' + c.correct +
+        '</td><td class="n bad">' + c.wrong + '</td><td class="n skip">' + c.skipped + '</td><td class="n"><b>' + (att ? acc + '%' : '\u2014') + '</b></td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    h += '<div class="card"><h2>Saare attempts</h2><table><thead><tr><th>Kab</th><th>Chapters</th><th class="n">Score</th><th class="n">Acc</th><th class="n">Time</th><th></th></tr></thead><tbody>';
+    db.attempts.forEach(function (a) {
+      h += '<tr><td>' + new Date(a.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + '</td>' +
+        '<td class="small">' + a.chapterIds.map(U.chName).join(', ') + '</td>' +
+        '<td class="n">' + a.result.marks + '/' + a.result.max + '</td>' +
+        '<td class="n">' + a.result.accuracy + '%</td>' +
+        '<td class="n">' + U.fmt(a.usedSec) + '</td>' +
+        '<td class="n"><button class="btn small ghost" data-act="review" data-id="' + a.id + '">Dekho</button></td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    h += '<div class="card"><h2>Backup</h2><p class="hint">History sirf is tablet ke browser me save hoti hai. Browser data clear karne se chali jayegi. Isliye kabhi kabhi export kar lo.</p>' +
+      '<div class="row"><button class="btn small" data-act="export">Export file</button>' +
+      '<button class="btn small" data-act="import">Import file</button>' +
+      '<button class="btn small danger" data-act="wipe">History mitado</button>' +
+      '<button class="btn small ghost" data-act="newtest">Naya test</button></div>' +
+      '<input type="file" id="impfile" accept="application/json" style="display:none"></div>';
+    return h;
+  };
+
+  window.render = function () {
+    var el = document.getElementById('app');
+    var h = '';
+    if (S.view === 'setup') h = U.renderSetup();
+    else if (S.view === 'test') h = U.renderTest();
+    else if (S.view === 'result') h = U.renderResult();
+    else if (S.view === 'review') h = U.renderReview(null, S.rfilter);
+    else if (S.view === 'history') h = U.renderHistory();
+    el.innerHTML = h;
+    if (S.view === 'test' && S.test) {
+      var el2 = document.getElementById('timer');
+      if (el2) {
+        var left = Math.max(0, (S.test.endsAt - Date.now()) / 1000);
+        el2.textContent = U.fmt(left);
+        el2.className = 'timer' + (left < 300 ? ' low' : '');
+      }
+    }
+  };
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act'), st = S.setup;
+    if (act === 'toggle') {
+      var id = t.getAttribute('data-ch'), i = st.chapters.indexOf(id);
+      if (i === -1) st.chapters.push(id); else st.chapters.splice(i, 1);
+      render();
+    } else if (act === 'allch') { st.chapters = C.CHAPTERS.map(function (c) { return c.id; }); render(); }
+    else if (act === 'nonech') { st.chapters = []; render(); }
+    else if (act === 'count') { st.count = Number(t.getAttribute('data-v')); render(); }
+    else if (act === 'mpq') { st.minsPerQ = Number(t.getAttribute('data-v')); render(); }
+    else if (act === 'types') { st.types = t.getAttribute('data-v') === 'both' ? ['mcq', 'num'] : ['mcq']; render(); }
+    else if (act === 'start') { U.startTest(); }
+    else if (act === 'resume') { S.test = S.db.inProgress; S.test.lastTick = Date.now(); U.go('test'); }
+    else if (act === 'discard') { S.db.inProgress = null; C.save(S.db); render(); }
+    else if (act === 'opt') { U.answer(Number(t.getAttribute('data-i'))); render(); }
+    else if (act === 'prev') { U.jump(S.test.idx - 1); }
+    else if (act === 'clear') { U.answer(null); render(); }
+    else if (act === 'mark') { U.next(true); }
+    else if (act === 'next') { U.next(false); }
+    else if (act === 'jump') { U.jump(Number(t.getAttribute('data-i'))); }
+    else if (act === 'submit') { U.askSubmit(); }
+    else if (act === 'closemodal') { var m = document.getElementById('submitmodal'); if (m) m.remove(); }
+    else if (act === 'dosubmit') { var m2 = document.getElementById('submitmodal'); if (m2) m2.remove(); U.submitTest(false); }
+    else if (act === 'review') { var aid = t.getAttribute('data-id'); S.review = S.db.attempts.filter(function (x) { return x.id === aid; })[0] || S.result; S.rfilter = 'all'; U.go('review'); }
+    else if (act === 'rfilter') { S.rfilter = t.getAttribute('data-v'); render(); }
+    else if (act === 'backresult') { U.go('result'); }
+    else if (act === 'view-history') { U.go('history'); }
+    else if (act === 'newtest') { U.go('setup'); }
+    else if (act === 'export') {
+      var blob = new Blob([JSON.stringify(S.db, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'jee-test-history-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+    } else if (act === 'import') { document.getElementById('impfile').click(); }
+    else if (act === 'wipe') {
+      if (confirm('Poori history mit jayegi. Pakka?')) { S.db = C.blank(); C.save(S.db); render(); }
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'numans') {
+      var v = e.target.value.trim();
+      U.answer(v === '' ? null : v);
+      var pal = document.querySelectorAll('.pbtn');
+      if (pal.length && S.test) {
+        var i = S.test.idx;
+        pal[i].className = 'pbtn ' + U.testStatus(i) + ' cur';
+      }
+    }
+  });
+
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'impfile' && e.target.files && e.target.files[0]) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var d = JSON.parse(fr.result);
+          if (!d.attempts) throw new Error('bad file');
+          S.db = d; C.save(S.db); alert('Import ho gaya.'); render();
+        } catch (err) { alert('Ye file padh nahi paya.'); }
+      };
+      fr.readAsText(e.target.files[0]);
+    }
+  });
+
+  window.addEventListener('beforeunload', function (e) {
+    if (S.view === 'test') { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  render();
+})(window);
+
+</script>
+</body>
+</html>
