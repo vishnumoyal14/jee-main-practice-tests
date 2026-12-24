@@ -149,6 +149,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .hbar{height:6px;border-radius:4px;background:#e6ebf5;overflow:hidden}
 .hbar i{display:block;height:100%;background:var(--blue)}
 .small{font-size:13px;color:var(--muted)}
+select,input[type=date],input[type=number],input[type=text]{
+  font-family:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;background:#fff;color:var(--ink);min-height:44px;width:100%;max-width:320px;
+}
+.badge.manual{background:var(--amber-soft);color:var(--amber)}
+.badge.auto{background:var(--green-soft);color:var(--green)}
 
 </style>
 </head>
@@ -1973,10 +1979,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   function aggregate(db) {
     var byCh = {};
     db.attempts.forEach(function (a) {
-      (a.result ? a.result.rows : []).forEach(function (r) {
-        var c = byCh[r.ch] || (byCh[r.ch] = { ch: r.ch, total: 0, correct: 0, wrong: 0, skipped: 0, timeMs: 0 });
-        c.total++; c.timeMs += r.timeMs || 0;
-        if (r.correct) c.correct++; else if (r.attempted) c.wrong++; else c.skipped++;
+      var bc = (a.result && a.result.byChapter) ? a.result.byChapter : {};
+      Object.keys(bc).forEach(function (k) {
+        var src = bc[k];
+        var c = byCh[k] || (byCh[k] = { ch: k, total: 0, correct: 0, wrong: 0, skipped: 0, timeMs: 0 });
+        c.total += src.total || 0;
+        c.correct += src.correct || 0;
+        c.wrong += src.wrong || 0;
+        c.skipped += src.skipped || 0;
+        c.timeMs += src.timeMs || 0;
       });
     });
     return byCh;
@@ -2078,6 +2089,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       '<button class="btn primary" data-act="start"' + (willUse < 5 ? ' disabled' : '') + '>Test shuru karo</button>' +
       '<button class="btn ghost" data-act="view-history">Meri history</button></div>';
     if (willUse < 5) html += '<p class="small" style="margin-top:8px">Kam se kam 5 sawal chahiye. Aur chapters chuno.</p>';
+    html += '<div class="row" style="margin-top:10px">' +
+      '<a class="btn ghost" href="https://examprepkaro.nta.gov.in/" target="_blank" rel="noopener">NTA ka chapter test do (ExamPrepKaro) &#8599;</a>' +
+      '<button class="btn ghost" data-act="manual">NTA test ka score add karo</button></div>' +
+      '<p class="small" style="margin-top:6px">NTA ke app me test dene ke baad uska score yahan daal do. Wahi history, trend aur chapter-wise accuracy me judega.</p>';
     html += '<p class="footnote">Saare sawal maine khud likhe hain aur har answer khud solve karke check kiya hai. Ye PYQ nahi hain aur coaching material nahi hain. Jahan galti mile, batao, turant theek karunga.</p>';
     html += '</div>';
     return html;
@@ -2267,7 +2282,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   U.renderResult = function () {
     var a = S.result; if (!a) { U.go('setup'); return ''; }
     var r = a.result;
-    var h = '<div class="card"><h2>Result</h2><p class="hint">' +
+    var h = '<div class="card"><h2>Result ' + (a.manual
+      ? '<span class="badge manual">NTA app, haath se daala</span>'
+      : '<span class="badge auto">is app me diya</span>') + '</h2><p class="hint">' +
       new Date(a.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) +
       ' &middot; ' + a.chapterIds.map(U.chName).join(', ') + '</p>';
     h += '<div class="scorecard">' +
@@ -2287,15 +2304,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     });
     h += '</tbody></table></div>';
 
-    h += '<div class="card"><h2>Time per question</h2><table><thead><tr><th class="n">Q</th><th>Chapter</th><th class="n">Time</th><th>Result</th></tr></thead><tbody>';
-    r.rows.forEach(function (row, i) {
-      h += '<tr><td class="n">' + (i + 1) + '</td><td>' + U.esc(U.chName(row.ch)) + '</td><td class="n">' + U.fmt(row.timeMs / 1000) +
-        '</td><td class="' + (row.correct ? 'ok' : (row.attempted ? 'bad' : 'skip')) + '">' +
-        (row.correct ? 'Sahi' : (row.attempted ? 'Galat' : 'Chhoda')) + '</td></tr>';
-    });
-    h += '</tbody></table></div>';
+    if (r.rows && r.rows.length) {
+      h += '<div class="card"><h2>Time per question</h2><table><thead><tr><th class="n">Q</th><th>Chapter</th><th class="n">Time</th><th>Result</th></tr></thead><tbody>';
+      r.rows.forEach(function (row, i) {
+        h += '<tr><td class="n">' + (i + 1) + '</td><td>' + U.esc(U.chName(row.ch)) + '</td><td class="n">' + U.fmt(row.timeMs / 1000) +
+          '</td><td class="' + (row.correct ? 'ok' : (row.attempted ? 'bad' : 'skip')) + '">' +
+          (row.correct ? 'Sahi' : (row.attempted ? 'Galat' : 'Chhoda')) + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    } else {
+      h += '<div class="card"><p class="small">Ye test NTA ke app me diya gaya tha, isliye per-question time aur solutions yahan nahi hain. Sirf score, chapter aur accuracy record hui hai.</p></div>';
+    }
 
-    h += '<div class="row"><button class="btn primary" data-act="review" data-id="' + a.id + '">Solutions dekho</button>' +
+    h += '<div class="row">' +
+      (a.manual ? '' : '<button class="btn primary" data-act="review" data-id="' + a.id + '">Solutions dekho</button>') +
       '<button class="btn" data-act="view-history">History</button>' +
       '<button class="btn ghost" data-act="newtest">Naya test</button></div>';
     return h;
@@ -2400,7 +2422,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     h += '<div class="card"><h2>Saare attempts</h2><table><thead><tr><th>Kab</th><th>Chapters</th><th class="n">Score</th><th class="n">Acc</th><th class="n">Time</th><th></th></tr></thead><tbody>';
     db.attempts.forEach(function (a) {
       h += '<tr><td>' + new Date(a.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + '</td>' +
-        '<td class="small">' + a.chapterIds.map(U.chName).join(', ') + '</td>' +
+        '<td class="small">' + (a.manual ? '<span class="badge manual">NTA</span> ' : '') + a.chapterIds.map(U.chName).join(', ') + '</td>' +
         '<td class="n">' + a.result.marks + '/' + a.result.max + '</td>' +
         '<td class="n">' + a.result.accuracy + '%</td>' +
         '<td class="n">' + U.fmt(a.usedSec) + '</td>' +
@@ -2412,9 +2434,58 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       '<div class="row"><button class="btn small" data-act="export">Export file</button>' +
       '<button class="btn small" data-act="import">Import file</button>' +
       '<button class="btn small danger" data-act="wipe">History mitado</button>' +
-      '<button class="btn small ghost" data-act="newtest">Naya test</button></div>' +
+      '<button class="btn small ghost" data-act="newtest">Naya test</button>' +
+      '<button class="btn small ghost" data-act="manual">NTA test add karo</button></div>' +
       '<input type="file" id="impfile" accept="application/json" style="display:none"></div>';
     return h;
+  };
+
+  U.renderManual = function () {
+    var today = new Date().toISOString().slice(0, 10);
+    var opts = '';
+    ['Physics', 'Chemistry', 'Maths'].forEach(function (subj) {
+      opts += '<optgroup label="' + subj + '">';
+      C.CHAPTERS.filter(function (c) { return c.subj === subj; }).forEach(function (c) {
+        opts += '<option value="' + c.id + '">' + c.name + '</option>';
+      });
+      opts += '</optgroup>';
+    });
+    var h = '<div class="card"><h2>NTA app ka test add karo</h2>' +
+      '<p class="hint">ExamPrepKaro par chapter test dene ke baad uska score yahan daal do. Ye wahi history, score trend aur chapter-wise accuracy me judega, par "haath se daala" mark ke saath, taaki app ke test se mix na ho.</p>' +
+      '<div class="field"><label>Chapter</label><select id="mch">' + opts + '</select></div>' +
+      '<div class="field"><label>Date</label><input id="mdate" type="date" value="' + today + '"></div>' +
+      '<div class="field"><label>Kitne sawal attempt kiye</label><input id="matt" type="number" min="1" inputmode="numeric" placeholder="25"></div>' +
+      '<div class="field"><label>Sahi</label><input id="mcor" type="number" min="0" inputmode="numeric" placeholder="18"></div>' +
+      '<div class="field"><label>Galat</label><input id="mwrg" type="number" min="0" inputmode="numeric" placeholder="7"></div>' +
+      '<div class="field"><label>Time (minute)</label><input id="mtime" type="number" min="0" inputmode="numeric" placeholder="45"></div>' +
+      '<div class="row"><button class="btn primary" data-act="savemanual">Save karo</button>' +
+      '<button class="btn ghost" data-act="newtest">Cancel</button></div>' +
+      '<p class="small" id="mmsg"></p>' +
+      '<p class="footnote">Marks usi marking se lagenge: +4 sahi, &minus;1 galat. Percent trend me attempt kiye hue sawalon ke hisaab se dikhega.</p>' +
+      '</div>';
+    return h;
+  };
+
+  U.saveManual = function (ch, dateStr, att, cor, wrg, tmin) {
+    var skipped = Math.max(0, att - cor - wrg);
+    var marks = cor * C.MARK_CORRECT + wrg * C.MARK_WRONG;
+    var bc = {};
+    bc[ch] = { ch: ch, total: att, attempted: att, correct: cor, wrong: wrg, skipped: skipped, marks: marks, timeMs: Math.round(tmin * 60000) };
+    var at = (dateStr || new Date().toISOString().slice(0, 10)) + 'T12:00:00';
+    var attempt = {
+      id: 'm' + Date.now(), at: at, manual: true, chapterIds: [ch], count: att,
+      durationSec: Math.round(tmin * 60), usedSec: Math.round(tmin * 60), auto: false,
+      result: {
+        correct: cor, wrong: wrg, skipped: skipped, marks: marks, max: att * C.MARK_CORRECT,
+        accuracy: (cor + wrg) ? Math.round((cor / (cor + wrg)) * 1000) / 10 : 0,
+        rows: [], byChapter: bc
+      }
+    };
+    S.db.attempts.push(attempt);
+    S.db.attempts.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+    C.save(S.db);
+    S.result = attempt;
+    U.go('result');
   };
 
   window.render = function () {
@@ -2425,6 +2496,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     else if (S.view === 'result') h = U.renderResult();
     else if (S.view === 'review') h = U.renderReview(null, S.rfilter);
     else if (S.view === 'history') h = U.renderHistory();
+    else if (S.view === 'manual') h = U.renderManual();
     el.innerHTML = h;
     var tbar = document.getElementById('timer');
     if (tbar) tbar.style.display = (S.view === 'test' && S.test) ? 'block' : 'none';
@@ -2467,6 +2539,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     else if (act === 'rfilter') { S.rfilter = t.getAttribute('data-v'); render(); }
     else if (act === 'backresult') { U.go('result'); }
     else if (act === 'view-history') { U.go('history'); }
+    else if (act === 'manual') { U.go('manual'); }
+    else if (act === 'savemanual') {
+      var g = function (id) { var e = document.getElementById(id); return e ? e.value : ''; };
+      var ch = g('mch'), dateStr = g('mdate');
+      var att = parseInt(g('matt'), 10), cor = parseInt(g('mcor'), 10), wrg = parseInt(g('mwrg'), 10);
+      var tmin = parseFloat(g('mtime'));
+      var msg = document.getElementById('mmsg');
+      if (!ch) { if (msg) msg.textContent = 'Chapter chuno.'; return; }
+      if (!(att > 0)) { if (msg) msg.textContent = 'Attempted sawal kitne the? 0 se bada number daalo.'; return; }
+      if (!(cor >= 0) || !(wrg >= 0)) { if (msg) msg.textContent = 'Sahi aur galat 0 ya usse zyada hone chahiye.'; return; }
+      if (cor + wrg > att) { if (msg) msg.textContent = 'Sahi + galat, attempted se zyada nahi ho sakte.'; return; }
+      if (!isFinite(tmin) || tmin < 0) tmin = 0;
+      U.saveManual(ch, dateStr, att, cor, wrg, tmin);
+    }
     else if (act === 'newtest') { U.go('setup'); }
     else if (act === 'export') {
       var blob = new Blob([JSON.stringify(S.db, null, 1)], { type: 'application/json' });
