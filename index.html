@@ -537,6 +537,225 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
 ]);
 
 window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Permutations & Combinations (round 2) ---------------- */
+{id:'pc-7', ch:'pc', type:'num', lvl:'medium',
+ q:'5 boys aur 3 girls ek line me kitne tarike se khade ho sakte hain agar saari girls saath rahein?',
+ ans:4320, tol:0.01,
+ sol:'Girls ko ek block maano: 6 units (5 boys + 1 block) = 6! tarike, aur block ke andar 3! tarike. 720 &times; 6 = 4320.'},
+
+{id:'pc-8', ch:'pc', type:'mcq', lvl:'easy',
+ q:'<sup>n</sup>P<sub>r</sub> kis ke barabar hai?',
+ o:['n!/(n&minus;r)!','n!/r!','n!/(r!(n&minus;r)!)','n<sup>r</sup>'], a:0,
+ sol:'Permutation me order matter karta hai: <sup>n</sup>P<sub>r</sub> = n!/(n&minus;r)!. Combination me r! se divide karte hain.'},
+
+{id:'pc-9', ch:'pc', type:'num', lvl:'easy',
+ q:'Ek 4-letter word ke letters se kitne arrangements banenge agar saare letters different hon?',
+ ans:24, tol:0.01,
+ sol:'4! = 24.'},
+
+{id:'pc-10', ch:'pc', type:'mcq', lvl:'medium',
+ q:'Ek 5-question true/false test ke kitne different answer patterns possible hain?',
+ o:['2<sup>5</sup>','5<sup>2</sup>','5!','2&times;5'], a:0,
+ sol:'Har question ke 2 options, 5 questions: 2<sup>5</sup> = 32.'},
+
+{id:'pc-11', ch:'pc', type:'num', lvl:'medium',
+ q:'Ek committee me 6 logon me se 2 chunne hain. Kitne tarike?',
+ ans:15, tol:0.01,
+ sol:'<sup>6</sup>C<sub>2</sub> = 15.'},
+
+{id:'pc-12', ch:'pc', type:'mcq', lvl:'medium',
+ q:'Ek bag me 5 red aur 4 blue balls hain. 1 red aur 1 blue nikalne ke kitne tarike hain?',
+ o:['20','9','45','5'], a:0,
+ sol:'5 &times; 4 = 20 (independent choices, isliye multiply).'},
+
+/* ---------------- Units & Dimensions (round 2) ---------------- */
+{id:'units-7', ch:'units', type:'mcq', lvl:'easy',
+ q:'Impulse ka dimensional formula kya hai?',
+ o:['[M L T<sup>-1</sup>]','[M L T<sup>-2</sup>]','[M L<sup>2</sup> T<sup>-1</sup>]','[M T<sup>-1</sup>]'], a:0,
+ sol:'Impulse = force &times; time = [M L T<sup>-2</sup>][T] = [M L T<sup>-1</sup>], jo momentum ke barabar hai.'},
+
+{id:'units-8', ch:'units', type:'num', lvl:'medium',
+ q:'Ek cube ka side 2.0 cm hai. Uska volume SI (m<sup>3</sup>) me kitna hai? (10<sup>-6</sup> m<sup>3</sup> me answer)',
+ ans:8, tol:0.01,
+ sol:'Volume = (0.02 m)<sup>3</sup> = 8&times;10<sup>-6</sup> m<sup>3</sup>.'},
+
+{id:'units-9', ch:'units', type:'mcq', lvl:'easy',
+ q:'Dimensionless quantity kaunsi hai?',
+ o:['Strain','Force','Pressure','Momentum'], a:0,
+ sol:'Strain = change in length / original length, dono length, to ratio dimensionless hai.'},
+
+{id:'units-10', ch:'units', type:'mcq', lvl:'medium',
+ q:'Kisi measurement me systematic error ka kya effect hota hai?',
+ o:['Result ek hi taraf shift ho jata hai','Errors random tarike se failte hain','Error zero ho jata hai','Sirf precision ghatti hai'], a:0,
+ sol:'Systematic error (kharab instrument, zero error) hamesha ek hi direction me hota hai. Random error idhar-udhar hota hai aur average se kam hota hai.'},
+
+{id:'units-11', ch:'units', type:'num', lvl:'medium',
+ q:'Ek rod ki length 5 measurements se 2.01, 2.02, 2.00, 2.03, 2.04 cm mili. Mean length kitni hai? (cm, 2 decimal)',
+ ans:2.02, tol:0.01,
+ sol:'Sum = 10.10 cm, mean = 10.10/5 = 2.02 cm.'},
+
+{id:'units-12', ch:'units', type:'mcq', lvl:'easy',
+ q:'1 N kis ke barabar hai?',
+ o:['1 kg m/s<sup>2</sup>','1 kg m/s','1 kg m<sup>2</sup>/s<sup>2</sup>','1 g cm/s<sup>2</sup>'], a:0,
+ sol:'F = ma, isliye 1 N = 1 kg &times; 1 m/s<sup>2</sup>.'},
+
+/* ---------------- Kinematics (round 2) ---------------- */
+{id:'kin-7', ch:'kinematics', type:'num', lvl:'medium',
+ q:'Ek car 0 se 20 m/s tak 4 s me uniformly accelerate karti hai. Acceleration kitna hai? (m/s<sup>2</sup>)',
+ ans:5, tol:0.01,
+ sol:'a = (v &minus; u)/t = 20/4 = 5 m/s<sup>2</sup>.'},
+
+{id:'kin-8', ch:'kinematics', type:'mcq', lvl:'medium',
+ q:'Kisi particle ke liye displacement-time graph ek parabola hai. Uska acceleration kaisa hai?',
+ o:['Constant','Zero','Badhta hua','Ghatta hua'], a:0,
+ sol:'s = ut + &frac12;at<sup>2</sup> parabola deta hai jab a constant ho. Isliye uniform acceleration.'},
+
+{id:'kin-9', ch:'kinematics', type:'num', lvl:'medium',
+ q:'Ek stone 45 m unchi building se gira diya jata hai (g = 10 m/s<sup>2</sup>). Zameen par pahunchne me kitna time lagega? (s)',
+ ans:3, tol:0.01,
+ sol:'h = &frac12;gt<sup>2</sup> &rArr; 45 = 5t<sup>2</sup> &rArr; t = 3 s.'},
+
+{id:'kin-10', ch:'kinematics', type:'mcq', lvl:'medium',
+ q:'Projectile ke highest point par velocity ka kya hota hai?',
+ o:['Sirf horizontal component bachta hai','Zero ho jati hai','Sirf vertical component bachta hai','Dono components barabar hote hain'], a:0,
+ sol:'Highest point par vertical velocity zero ho jati hai, horizontal (u cos&theta;) bani rehti hai.'},
+
+{id:'kin-11', ch:'kinematics', type:'num', lvl:'medium',
+ q:'Ek body 10 m/s se chalti hai aur 2 m/s<sup>2</sup> se 3 s tak accelerate karti hai. Final velocity? (m/s)',
+ ans:16, tol:0.01,
+ sol:'v = u + at = 10 + 6 = 16 m/s.'},
+
+{id:'kin-12', ch:'kinematics', type:'mcq', lvl:'easy',
+ q:'Distance aur displacement ke baare me kya sahi hai?',
+ o:['Displacement ka magnitude distance se bada nahi ho sakta','Distance hamesha displacement se chhoti hoti hai','Dono hamesha barabar hote hain','Displacement scalar hai'], a:0,
+ sol:'Seedhi line ki doori (displacement ka magnitude) actual raaste (distance) se zyada nahi ho sakti. Displacement vector hai.'},
+
+/* ---------------- Newton's Laws of Motion (round 2) ---------------- */
+{id:'nlm-7', ch:'nlm', type:'num', lvl:'easy',
+ q:'5 kg ke block par 15 N ka net force lagta hai. Acceleration? (m/s<sup>2</sup>)',
+ ans:3, tol:0.01,
+ sol:'a = F/m = 15/5 = 3 m/s<sup>2</sup>.'},
+
+{id:'nlm-8', ch:'nlm', type:'mcq', lvl:'medium',
+ q:'Ek body constant velocity se chal rahi hai. Us par net force kya hai?',
+ o:['Zero','Constant non-zero','Badhta hua','Velocity ke opposite'], a:0,
+ sol:'Constant velocity &rArr; acceleration zero &rArr; net force zero. (Yehi Newton ka first law hai.)'},
+
+{id:'nlm-9', ch:'nlm', type:'num', lvl:'medium',
+ q:'2 kg aur 3 kg ke blocks ko 10 N se push kiya jata hai (frictionless, ek doosre se chipke hue). Common acceleration? (m/s<sup>2</sup>)',
+ ans:2, tol:0.01,
+ sol:'a = F/(m<sub>1</sub>+m<sub>2</sub>) = 10/5 = 2 m/s<sup>2</sup>.'},
+
+{id:'nlm-10', ch:'nlm', type:'mcq', lvl:'medium',
+ q:'Lift jab constant velocity se upar ja rahi ho to usme khade aadmi ka apparent weight kya hota hai?',
+ o:['Actual weight ke barabar','Actual se zyada','Actual se kam','Zero'], a:0,
+ sol:'Constant velocity &rArr; a = 0 &rArr; N = mg. Sirf acceleration se apparent weight badalta hai, velocity se nahi.'},
+
+{id:'nlm-11', ch:'nlm', type:'num', lvl:'hard',
+ q:'10 kg ke block ko 30&deg; ke frictionless incline par upar dhakelne ke liye kitna force chahiye (constant speed ke liye)? (N, g = 10, sin30 = 0.5)',
+ ans:50, tol:0.01,
+ sol:'Constant speed &rArr; net force zero. F = mg sin&theta; = 10 &times; 10 &times; 0.5 = 50 N.'},
+
+{id:'nlm-12', ch:'nlm', type:'mcq', lvl:'easy',
+ q:'Newton ka second law kya kehta hai?',
+ o:['F = dp/dt','F = ma sirf jab mass constant ho, aur F = dp/dt generally','Action = reaction','Body rest me rehti hai jab tak force na lage'], a:0,
+ sol:'Asli statement momentum ke rate of change ki hai: F = dp/dt. F = ma usi ka special case hai jab mass constant ho.'},
+
+/* ---------------- Friction (round 2) ---------------- */
+{id:'fric-7', ch:'friction', type:'num', lvl:'medium',
+ q:'10 kg ke block ko horizontal floor par constant speed se kheenchne ke liye 20 N chahiye (g = 10). &mu;<sub>k</sub> kitna hai? (decimal)',
+ ans:0.2, tol:0.01,
+ sol:'Constant speed &rArr; friction = applied = 20 N. &mu; = 20/(10&times;10) = 0.2.'},
+
+{id:'fric-8', ch:'friction', type:'mcq', lvl:'easy',
+ q:'Rolling friction sliding friction se chhota kyun hota hai?',
+ o:['Contact area kam hota hai aur deformation kam hoti hai','Weight kam ho jata hai','Normal force zero ho jata hai','Surface smooth ho jati hai'], a:0,
+ sol:'Rolling me contact point continuously badalta hai aur deformation bahut kam hoti hai, isliye energy loss kam. Isi liye wheels use hote hain.'},
+
+{id:'fric-9', ch:'friction', type:'num', lvl:'hard',
+ q:'Ek block 30&deg; incline par ruk kar fisalne lagta hai. &mu;<sub>s</sub> kitna hai? (2 decimal)',
+ ans:0.58, tol:0.02,
+ sol:'Angle of repose par &mu;<sub>s</sub> = tan&theta; = tan30&deg; = 0.577 &asymp; 0.58.'},
+
+{id:'fric-10', ch:'friction', type:'mcq', lvl:'medium',
+ q:'Static friction ki direction kya hoti hai?',
+ o:['Applied force ke opposite','Motion ke along','Hamesha neeche','Normal ke along'], a:0,
+ sol:'Static friction lagne wale force ko rokne ke liye uske opposite lagta hai, jitna zaroori ho utna hi (self-adjusting).'},
+
+{id:'fric-11', ch:'friction', type:'num', lvl:'medium',
+ q:'5 kg ka block 20 m/s se fisalta hai, &mu;<sub>k</sub> = 0.4 (g = 10). Rukne me kitna time lagega? (s)',
+ ans:5, tol:0.01,
+ sol:'a = &mu;g = 4 m/s<sup>2</sup>. t = u/a = 20/4 = 5 s.'},
+
+{id:'fric-12', ch:'friction', type:'mcq', lvl:'medium',
+ q:'Friction kis par depend karta hai?',
+ o:['Surface ki nature aur normal force par','Sirf contact area par','Sirf weight par','Sirf velocity par'], a:0,
+ sol:'f = &mu;N. &mu; surface ki nature par, N normal force par. Contact area par (usually) nahi.'},
+
+/* ---------------- Statistics (round 2) ---------------- */
+{id:'stat-7', ch:'statistics', type:'num', lvl:'easy',
+ q:'Data 4, 8, 6, 10, 12 ka mean kitna hai?',
+ ans:8, tol:0.01,
+ sol:'Sum = 40, n = 5, mean = 8.'},
+
+{id:'stat-8', ch:'statistics', type:'num', lvl:'medium',
+ q:'Data 1, 3, 5, 7, 9 ka standard deviation kitna hai? (2 decimal)',
+ ans:2.83, tol:0.02,
+ sol:'Mean = 5. Deviations ka square: 16, 4, 0, 4, 16 = 40. Variance = 8, SD = &radic;8 = 2.828 &asymp; 2.83.'},
+
+{id:'stat-9', ch:'statistics', type:'mcq', lvl:'easy',
+ q:'Median nikalne ke liye data ko kya karna padta hai?',
+ o:['Ascending ya descending order me arrange karna','Sirf average nikalna','Sabse badi value dekhna','Duplicate hatana'], a:0,
+ sol:'Median beech ki value hai, isliye pehle data ko order me lagana padta hai.'},
+
+{id:'stat-10', ch:'statistics', type:'mcq', lvl:'medium',
+ q:'Agar har observation me 5 add kar dein to mean par kya asar hoga?',
+ o:['Mean bhi 5 badh jayega','Mean same rahega','Mean 5 guna ho jayega','Mean 5 kam ho jayega'], a:0,
+ sol:'Mean shift hota hai: naya mean = purana mean + 5. (Standard deviation same rehta hai.)'},
+
+{id:'stat-11', ch:'statistics', type:'num', lvl:'medium',
+ q:'Data 2, 3, 3, 4, 4, 4, 5, 5 ka mode kitna hai?',
+ ans:4, tol:0.01,
+ sol:'4 sabse zyada baar (3 baar) aaya hai, isliye mode 4.'},
+
+{id:'stat-12', ch:'statistics', type:'mcq', lvl:'medium',
+ q:'Variance ki unit kya hoti hai?',
+ o:['Data ki unit ka square','Data ki unit','Koi unit nahi','Data ki unit ka square root'], a:0,
+ sol:'Variance deviations ke square ka average hai, isliye unit bhi square hoti hai. SD wapas original unit me hota hai.'},
+
+/* ---------------- Sets (round 2) ---------------- */
+{id:'set-7', ch:'sets', type:'num', lvl:'medium',
+ q:'Ek class me 40 students hain, 25 cricket khelte hain, 20 football, aur 10 dono. Kitne koi bhi khel nahi khelte?',
+ ans:5, tol:0.01,
+ sol:'Union = 25 + 20 &minus; 10 = 35. Koi nahi = 40 &minus; 35 = 5.'},
+
+{id:'set-8', ch:'sets', type:'mcq', lvl:'easy',
+ q:'A &cup; A<sup>c</sup> kis ke barabar hota hai?',
+ o:['Universal set','Empty set','A','A<sup>c</sup>'], a:0,
+ sol:'Koi bhi element ya to A me hai ya A me nahi, isliye union universal set hota hai.'},
+
+{id:'set-9', ch:'sets', type:'num', lvl:'medium',
+ q:'Set A me 3 elements aur B me 4 elements hain. A&times;B me kitne elements honge?',
+ ans:12, tol:0.01,
+ sol:'Cartesian product me n(A) &times; n(B) elements = 12 ordered pairs.'},
+
+{id:'set-10', ch:'sets', type:'mcq', lvl:'medium',
+ q:'A &sube; B hone ka matlab kya hai?',
+ o:['A ka har element B me hai','B ka har element A me hai','A aur B barabar hain','A aur B disjoint hain'], a:0,
+ sol:'Subset ka matlab: A ka har element B me bhi hai. Barabar hona zaroori nahi.'},
+
+{id:'set-11', ch:'sets', type:'num', lvl:'easy',
+ q:'n(A) = 10, n(B) = 8 aur A, B disjoint hain. n(A &cup; B) kitna hai?',
+ ans:18, tol:0.01,
+ sol:'Disjoint me intersection zero, isliye union = 10 + 8 = 18.'},
+
+{id:'set-12', ch:'sets', type:'mcq', lvl:'easy',
+ q:'Empty set ke kitne subsets hote hain?',
+ o:['1','0','2','Infinite'], a:0,
+ sol:'Empty set ka sirf ek subset hota hai: khud empty set. (Power set = {&phi;}, isliye 2<sup>0</sup> = 1.)'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
 /* ---------------- Matrices ---------------- */
 {id:'mat-1', ch:'matrices', type:'mcq', lvl:'easy',
  q:'A ka order 3&times;2 hai aur B ka order 2&times;4 hai. AB ka order kya hoga?',
