@@ -349,6 +349,194 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
 ]);
 
 window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Matrices (round 2) ---------------- */
+{id:'mat-7', ch:'matrices', type:'mcq', lvl:'medium',
+ q:'Ek 3&times;3 skew-symmetric matrix ka trace kya hota hai?',
+ o:['0','1','3','Matrix par depend karta hai'], a:0,
+ sol:'Skew-symmetric me a<sub>ii</sub> = &minus;a<sub>ii</sub>, to har diagonal element zero. Isliye trace 0.'},
+
+{id:'mat-8', ch:'matrices', type:'mcq', lvl:'easy',
+ q:'A = [[0, 1], [1, 0]]. A<sup>2</sup> kya hai?',
+ o:['A','I (identity)','Zero matrix','2A'], a:1,
+ sol:'A<sup>2</sup> = [[0+1, 0+0], [0+0, 1+0]] = [[1,0],[0,1]] = I.'},
+
+{id:'mat-9', ch:'matrices', type:'num', lvl:'medium',
+ q:'A = [[1, 2], [3, 4]]. adj A ka trace kitna hai?',
+ ans:5, tol:0.01,
+ sol:'adj [[1,2],[3,4]] = [[4, &minus;2], [&minus;3, 1]]. Trace = 4 + 1 = 5. (2&times;2 me adj ka trace hamesha A ke trace ke barabar hota hai.)'},
+
+{id:'mat-10', ch:'matrices', type:'mcq', lvl:'medium',
+ q:'Agar do non-zero matrices A aur B ke liye AB = O ho, to kya keh sakte hain?',
+ o:['A ya B me se koi ek zero hona hi chahiye','A aur B dono non-zero ho sakti hain','A = B','AB = BA hoga'], a:1,
+ sol:'Zero divisors exist karte hain: jaise A = [[1,0],[0,0]], B = [[0,0],[1,0]] ka product zero hai, dono non-zero hone ke bawajood.'},
+
+{id:'mat-11', ch:'matrices', type:'num', lvl:'medium',
+ q:'Matrix [[1, 2], [2, 4]] ka rank kitna hai?',
+ ans:1, tol:0.01,
+ sol:'Doosri row pehli ki 2 guna hai, to dono rows dependent hain. Sirf ek independent row bachi, rank = 1.'},
+
+{id:'mat-12', ch:'matrices', type:'mcq', lvl:'easy',
+ q:'(A + B)<sup>T</sup> kis ke barabar hai?',
+ o:['A<sup>T</sup> + B<sup>T</sup>','A<sup>T</sup> &minus; B<sup>T</sup>','A<sup>T</sup>B<sup>T</sup>','AB'], a:0,
+ sol:'Transpose sum par distribute karta hai: (A + B)<sup>T</sup> = A<sup>T</sup> + B<sup>T</sup>. (Product me order ulta hota hai: (AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup>.)'},
+
+/* ---------------- Determinants (round 2) ---------------- */
+{id:'det-7', ch:'determinants', type:'num', lvl:'medium',
+ q:'A ek 2&times;2 matrix hai jiska |A| = 5 hai. |A<sup>&minus;1</sup>| kitna hai? (decimal)',
+ ans:0.2, tol:0.01,
+ sol:'A A<sup>&minus;1</sup> = I &rArr; |A||A<sup>&minus;1</sup>| = 1 &rArr; |A<sup>&minus;1</sup>| = 1/5 = 0.2.'},
+
+{id:'det-8', ch:'determinants', type:'mcq', lvl:'easy',
+ q:'Upper triangular matrix ka determinant kis ke barabar hota hai?',
+ o:['Diagonal elements ka product','Diagonal elements ka sum','Zero','Trace ka square'], a:0,
+ sol:'Triangular matrix me sirf diagonal ka product bachta hai, baaki terms zero ho jate hain.'},
+
+{id:'det-9', ch:'determinants', type:'num', lvl:'easy',
+ q:'|2 3; 1 4| ka value kya hai?',
+ ans:5, tol:0.01,
+ sol:'(2)(4) &minus; (3)(1) = 8 &minus; 3 = 5.'},
+
+{id:'det-10', ch:'determinants', type:'mcq', lvl:'easy',
+ q:'Kisi determinant ki ek row ko 3 se multiply karein to determinant par kya asar hota hai?',
+ o:['Determinant 3 guna ho jata hai','Determinant 9 guna','Koi asar nahi','Determinant 1/3 ho jata hai'], a:0,
+ sol:'Ek row (ya column) ko k se multiply karne par determinant k guna hota hai. Isliye 3 guna.'},
+
+{id:'det-11', ch:'determinants', type:'num', lvl:'medium',
+ q:'Triangle ke vertices (0,0), (4,0), (0,3) hain. Uska area kitna hai?',
+ ans:6, tol:0.01,
+ sol:'Area = &frac12;|x<sub>1</sub>(y<sub>2</sub>&minus;y<sub>3</sub>) + x<sub>2</sub>(y<sub>3</sub>&minus;y<sub>1</sub>) + x<sub>3</sub>(y<sub>1</sub>&minus;y<sub>2</sub>)| = &frac12;|0 + 4(3) + 0| = 6.'},
+
+{id:'det-12', ch:'determinants', type:'mcq', lvl:'easy',
+ q:'Agar |A| = 0 ho to A kaisi matrix hai?',
+ o:['Singular, inverse exist nahi karta','Identity','Symmetric','Orthogonal'], a:0,
+ sol:'Determinant zero &rArr; singular &rArr; inverse nahi hota, kyunki A<sup>&minus;1</sup> = adj A/|A| me division by zero aata hai.'},
+
+/* ---------------- Sequence & Series (round 2) ---------------- */
+{id:'seq-7', ch:'sequence', type:'num', lvl:'medium',
+ q:'AP 3, 7, 11, ... ka kaunsa term 99 hai?',
+ ans:25, tol:0.01,
+ sol:'a<sub>n</sub> = 3 + (n&minus;1)4 = 99 &rArr; (n&minus;1) = 24 &rArr; n = 25.'},
+
+{id:'seq-8', ch:'sequence', type:'mcq', lvl:'easy',
+ q:'Pehle n odd numbers ka sum kis ke barabar hai?',
+ o:['n<sup>2</sup>','n(n+1)/2','2n','n<sup>3</sup>'], a:0,
+ sol:'1 + 3 + 5 + ... + (2n&minus;1) = n<sup>2</sup>.'},
+
+{id:'seq-9', ch:'sequence', type:'num', lvl:'medium',
+ q:'Ek GP ka teesra term 12 aur paanchva term 48 hai. Common ratio (positive) kitna hai?',
+ ans:2, tol:0.01,
+ sol:'ar<sup>2</sup> = 12, ar<sup>4</sup> = 48. Divide karo: r<sup>2</sup> = 4 &rArr; r = 2.'},
+
+{id:'seq-10', ch:'sequence', type:'num', lvl:'easy',
+ q:'1 + 1/2 + 1/4 + 1/8 + ... ka sum kitna hai?',
+ ans:2, tol:0.01,
+ sol:'a = 1, r = 1/2, S = a/(1&minus;r) = 1/(1/2) = 2.'},
+
+{id:'seq-11', ch:'sequence', type:'mcq', lvl:'easy',
+ q:'Agar a, b, c AP me hain to kya sahi hai?',
+ o:['2b = a + c','b<sup>2</sup> = ac','b = a + c','a + b + c = 0'], a:0,
+ sol:'AP me beech ka term dono ka average hota hai: b = (a+c)/2 &rArr; 2b = a + c. (b<sup>2</sup> = ac GP ki baat hai.)'},
+
+{id:'seq-12', ch:'sequence', type:'num', lvl:'medium',
+ q:'AP me a = 1, d = 2. Pehle 10 terms ka sum kitna hai?',
+ ans:100, tol:0.01,
+ sol:'S = 10/2[2(1) + 9(2)] = 5(2 + 18) = 100.'},
+
+/* ---------------- Mole Concept (round 2) ---------------- */
+{id:'mole-7', ch:'mole', type:'num', lvl:'medium',
+ q:'4.4 g CO<sub>2</sub> me kitne molecules honge? (10<sup>22</sup> me answer, 2 decimal tak)',
+ ans:6.02, tol:0.05,
+ sol:'4.4/44 = 0.1 mol. Molecules = 0.1 &times; 6.022&times;10<sup>23</sup> = 6.022&times;10<sup>22</sup>.'},
+
+{id:'mole-8', ch:'mole', type:'num', lvl:'easy',
+ q:'CaCO<sub>3</sub> ka molar mass kitna hai? (g/mol, Ca = 40, C = 12, O = 16)',
+ ans:100, tol:0.01,
+ sol:'40 + 12 + 3(16) = 100 g/mol.'},
+
+{id:'mole-9', ch:'mole', type:'mcq', lvl:'easy',
+ q:'STP par kisi bhi ideal gas ke 1 mole ka volume kitna hota hai?',
+ o:['22.4 L','11.2 L','24 L','1 L'], a:0,
+ sol:'STP (273 K, 1 bar/1 atm) par molar volume 22.4 L.'},
+
+{id:'mole-10', ch:'mole', type:'mcq', lvl:'medium',
+ q:'NH<sub>3</sub> me nitrogen ka mass percentage kitna hai? (N = 14, H = 1)',
+ o:['82.4%','17.6%','50%','75%'], a:0,
+ sol:'Molar mass 17. N ka hissa = 14/17 = 0.8235 = 82.4%.'},
+
+{id:'mole-11', ch:'mole', type:'num', lvl:'easy',
+ q:'250 mL 2 M HCl solution me kitne mole HCl hain? (decimal)',
+ ans:0.5, tol:0.01,
+ sol:'n = M &times; V(L) = 2 &times; 0.25 = 0.5 mol.'},
+
+{id:'mole-12', ch:'mole', type:'mcq', lvl:'medium',
+ q:'Inme se kis 1 g sample me atoms ki sankhya sabse zyada hai?',
+ o:['H<sub>2</sub>','O<sub>2</sub>','N<sub>2</sub>','CO<sub>2</sub>'], a:0,
+ sol:'1 g H<sub>2</sub> = 0.5 mol = 1 mol atoms. 1 g O<sub>2</sub> = 0.031 mol = 0.0625 mol atoms. Halka molecule zyada mole deta hai, isliye H<sub>2</sub>.'},
+
+/* ---------------- Periodic Table (round 2) ---------------- */
+{id:'per-7', ch:'periodic', type:'mcq', lvl:'easy',
+ q:'Li, Na, K, Rb me sabse bada atomic radius kiski hai?',
+ o:['Li','Na','K','Rb'], a:3,
+ sol:'Group me neeche jane par n badhta hai, isliye size badhta hai. Rb sabse bada.'},
+
+{id:'per-8', ch:'periodic', type:'num', lvl:'easy',
+ q:'Atomic number 20 wala element kis period me hai?',
+ ans:4, tol:0.01,
+ sol:'Z = 20 &rArr; [Ar]4s<sup>2</sup>. Sabse bahar 4s hai, isliye period 4 (aur group 2, calcium).'},
+
+{id:'per-9', ch:'periodic', type:'mcq', lvl:'easy',
+ q:'Periodic table me sabse electronegative element kaunsa hai?',
+ o:['O','F','Cl','N'], a:1,
+ sol:'Fluorine ki electronegativity 3.98 hai, sabse zyada.'},
+
+{id:'per-10', ch:'periodic', type:'mcq', lvl:'easy',
+ q:'Ek period me left se right jane par metallic character kya hota hai?',
+ o:['Ghatta hai','Badhta hai','Same rehta hai','Pehle badhta phir ghatta'], a:0,
+ sol:'Left me metals, right me non-metals. Isliye period me left se right metallic character ghatta hai.'},
+
+{id:'per-11', ch:'periodic', type:'num', lvl:'easy',
+ q:'Atomic number 10 wala element kis group me hai?',
+ ans:18, tol:0.01,
+ sol:'Z = 10 &rArr; 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>, neon. Noble gas, group 18.'},
+
+{id:'per-12', ch:'periodic', type:'mcq', lvl:'medium',
+ q:'Group me upar se neeche jane par ionization enthalpy kya hoti hai?',
+ o:['Ghatti hai','Badhti hai','Same rehti hai','Zero ho jati hai'], a:0,
+ sol:'Neeche jane par size badhta hai aur outer electron nucleus se door ho jata hai, isliye nikalna aasan hota hai: IE ghatti hai.'},
+
+/* ---------------- Geometrical Optics (round 2) ---------------- */
+{id:'opt-7', ch:'optics', type:'mcq', lvl:'easy',
+ q:'Plane mirror ka magnification kitna hota hai?',
+ o:['+1','&minus;1','0','2'], a:0,
+ sol:'Image size object ke barabar aur seedhi hoti hai, isliye m = +1.'},
+
+{id:'opt-8', ch:'optics', type:'num', lvl:'easy',
+ q:'20 cm focal length wale convex lens ki power kitni hai? (dioptre me)',
+ ans:5, tol:0.01,
+ sol:'P = 100/f(cm) = 100/20 = 5 D.'},
+
+{id:'opt-9', ch:'optics', type:'mcq', lvl:'easy',
+ q:'Light jab hawa se kaanch me jati hai to kya hoti hai?',
+ o:['Speed ghatti hai, wavelength ghatti hai','Speed badhti hai','Frequency badhti hai','Kuch nahi badalta'], a:0,
+ sol:'v = c/n, kaanch me n > 1 to speed ghatti hai. Frequency same rehti hai, isliye wavelength bhi ghatti hai.'},
+
+{id:'opt-10', ch:'optics', type:'mcq', lvl:'medium',
+ q:'+10 cm aur &minus;10 cm focal length ke do thin lenses contact me rakhe hain. Combination ki power kya hogi?',
+ o:['Zero','20 D','5 D','&minus;20 D'], a:0,
+ sol:'P = 100/10 + 100/(&minus;10) = 10 &minus; 10 = 0. Combination ki focal length infinite, matlab wo na converge karta hai na diverge.'},
+
+{id:'opt-11', ch:'optics', type:'num', lvl:'hard',
+ q:'Concave mirror ki focal length 10 cm hai. Object mirror se 15 cm door hai. Image mirror se kitni door banti hai? (cm me)',
+ ans:30, tol:0.01,
+ sol:'1/v + 1/u = 1/f, u = &minus;15, f = &minus;10: 1/v = &minus;1/10 + 1/15 = &minus;1/30 &rArr; v = &minus;30 cm. Image 30 cm saamne, real aur inverted.'},
+
+{id:'opt-12', ch:'optics', type:'mcq', lvl:'medium',
+ q:'Concave lens se bani image hamesha kaisi hoti hai (real object ke liye)?',
+ o:['Virtual, seedhi aur chhoti','Real aur inverted','Real aur badi','Virtual aur badi'], a:0,
+ sol:'Concave lens diverge karta hai, isliye image hamesha virtual, erect aur diminished banti hai.'}
+]);
+
+window.QUESTIONS = (window.QUESTIONS || []).concat([
 /* ---------------- Matrices ---------------- */
 {id:'mat-1', ch:'matrices', type:'mcq', lvl:'easy',
  q:'A ka order 3&times;2 hai aur B ka order 2&times;4 hai. AB ka order kya hoga?',
