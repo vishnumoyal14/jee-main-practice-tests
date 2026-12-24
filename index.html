@@ -1877,9 +1877,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     if (types.length === 2 && count >= 5) {
       var nNum = Math.max(1, Math.round(count * 0.2));
       var nums = pickQuestions(bank, chapterIds, nNum, ['num'], seen);
-      var mcqCount = count - nums.length;
-      var mcqs = pickQuestions(bank, chapterIds, mcqCount, ['mcq'], seen);
+      var mcqs = pickQuestions(bank, chapterIds, count - nums.length, ['mcq'], seen);
       var out = mcqs.concat(nums);
+      if (out.length < count) {
+        // MCQ kam pad gaye to baaki numericals se bharo, warna test chhota reh jata hai
+        var used = {};
+        out.forEach(function (q) { used[q.id] = 1; });
+        pickQuestions(bank, chapterIds, count - out.length + 6, ['num'], seen).forEach(function (q) {
+          if (out.length < count && !used[q.id]) { used[q.id] = 1; out.push(q); }
+        });
+      }
       return shuffle(out).slice(0, count);
     }
     var pool = bank.filter(function (q) {
@@ -1919,7 +1926,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       var numAvail = availableCount(bank, chapterIds, ['num']);
       var mcqAvail = availableCount(bank, chapterIds, ['mcq']);
       var nums = Math.min(nNum, numAvail);
-      return Math.min(count, nums + Math.min(count - nums, mcqAvail));
+      var mcqs = Math.min(count - nums, mcqAvail);
+      var total = nums + mcqs;
+      if (total < count) total += Math.min(count - total, numAvail - nums);
+      return Math.min(count, total);
     }
     return Math.min(count, availableCount(bank, chapterIds, types));
   }
