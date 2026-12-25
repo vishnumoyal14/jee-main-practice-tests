@@ -3,17 +3,26 @@
 Live: https://vishnumoyal14.github.io/jee-main-practice-tests/
 Repo: https://github.com/vishnumoyal14/jee-main-practice-tests (public, GitHub Pages, main / root)
 
-## Files
-- `src/index.html` — shell with placeholders /*CSS*/ /*QUESTIONS*/ /*CORE*/ /*UI1*/ /*UI2*/
-- `src/style.css`, `src/core.js` (chapters, storage, selection, scoring — no DOM), `src/ui1.js` (setup + test screen), `src/ui2.js` (result, review, history, events)
-- `src/questions_*.js` — question bank, each file does `window.QUESTIONS = (window.QUESTIONS||[]).concat([...])`
-- `build.py` — inlines everything into `dist/index.html` (single file, no external requests)
-- `verify.js` — schema check + recomputes every numeric answer independently; exits non-zero on any mismatch
+## Files (flat, repo root)
+- `shell.html` — page shell with the placeholders /*CSS*/ /*QUESTIONS*/ /*CORE*/ /*UI1*/ /*UI2*/ /*UI3*/
+- `style.css` — all styles, including the NTA-style CBT screen
+- `core.js` — chapters, storage, question selection, scoring (no DOM)
+- `ui1.js` — setup screen and test creation
+- `ui2.js` — result, solutions, history, manual NTA entries, event wiring, boot
+- `ui3.js` — NTA-style CBT screen, instructions page, question paper, submit summary
+- `questions.js` — the whole question bank (312 questions), appended per block
+- `build.py` — inlines everything into `index.html` (single file, no external requests)
+- `verify.js` — schema check plus independent recomputation of every numerical answer
+- `index.html` — the built page; this is what GitHub Pages serves
 
 ## Rebuild and check
-    python3 build.py && node verify.js && node --check src/ui1.js
+    python3 build.py && node verify.js
 
-Deploy = upload `dist/index.html` to the repo's upload page and commit; Pages rebuilds in about a minute.
+No dependencies beyond python3 and node. A fresh clone rebuilds byte-identically.
+
+## Deploy
+Edit the source files, run `python3 build.py`, then upload the regenerated `index.html` to the repo's
+upload page and commit. GitHub Pages rebuilds in about a minute.
 
 ## Question schema
     {id, ch, type:'mcq'|'num', lvl, q, o:[4 options], a:index, sol}          // mcq
