@@ -211,6 +211,256 @@ select,input[type=date],input[type=number],input[type=text]{
 <div class="wrap"><div id="app"></div></div>
 <script>
 window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Units & Dimensions ---------------- */
+{id:'units-1', ch:'units', type:'mcq', lvl:'easy',
+ q:'Surface tension ka dimensional formula kya hai?',
+ o:['[M L T<sup>-2</sup>]','[M T<sup>-2</sup>]','[M L<sup>-1</sup> T<sup>-2</sup>]','[M L<sup>2</sup> T<sup>-2</sup>]'], a:1,
+ sol:'Surface tension = force / length = [M L T<sup>-2</sup>] / [L] = [M T<sup>-2</sup>]. (Surface energy per area bhi yahi deta hai: energy/area = M L<sup>2</sup>T<sup>-2</sup> / L<sup>2</sup>.)'},
+
+{id:'units-2', ch:'units', type:'mcq', lvl:'medium',
+ q:'Agar force (F), velocity (v) aur time (T) ko fundamental quantities maan lein, to mass ka dimensional formula kya hoga?',
+ o:['[F T v<sup>-1</sup>]','[F T v]','[F T<sup>-1</sup> v]','[F v<sup>-1</sup> T<sup>-1</sup>]'], a:0,
+ sol:'F = m a = m (v/T) &rArr; m = F T / v. Isliye mass ka formula [F T v<sup>-1</sup>].'},
+
+{id:'units-3', ch:'units', type:'mcq', lvl:'easy',
+ q:'Planck constant ke dimensions kis quantity ke dimensions ke barabar hain?',
+ o:['Energy','Power','Angular momentum','Pressure'], a:2,
+ sol:'h ki unit J&middot;s = [M L<sup>2</sup> T<sup>-1</sup>]. Angular momentum L = m v r = [M L<sup>2</sup> T<sup>-1</sup>]. Dono same.'},
+
+{id:'units-4', ch:'units', type:'mcq', lvl:'medium',
+ q:'Ek quantity P = a<sup>3</sup>b<sup>2</sup> / (c&radic;d). a, b, c, d ke measurement me errors 1%, 2%, 3%, 4% hain. P me maximum percentage error kitna hoga?',
+ o:['10%','12%','14%','6%'], a:1,
+ sol:'Errors add hote hain powers ke saath: 3(1) + 2(2) + 1(3) + (1/2)(4) = 3 + 4 + 3 + 2 = 12%.'},
+
+{id:'units-5', ch:'units', type:'mcq', lvl:'easy',
+ q:'Coefficient of viscosity ka dimensional formula kya hai?',
+ o:['[M L<sup>-1</sup> T<sup>-1</sup>]','[M L T<sup>-1</sup>]','[M L<sup>-1</sup> T<sup>-2</sup>]','[M L<sup>2</sup> T<sup>-1</sup>]'], a:0,
+ sol:'F = &eta;A(dv/dx) &rArr; &eta; = F/(A &middot; velocity gradient) = [M L T<sup>-2</sup>] / ([L<sup>2</sup>][T<sup>-1</sup>]) = [M L<sup>-1</sup> T<sup>-1</sup>].'},
+
+{id:'units-6', ch:'units', type:'num', lvl:'medium',
+ q:'Kisi material ki density SI me 128 kg/m<sup>3</sup> hai. Ek aise system me jisme length ka unit 25 cm aur mass ka unit 50 g hai, density ka numerical value kitna hoga? (integer)',
+ ans:40, tol:0.01,
+ sol:'128 kg/m<sup>3</sup> = 0.128 g/cm<sup>3</sup>. Naya volume unit = 25<sup>3</sup> = 15625 cm<sup>3</sup>, to ek naye volume unit me mass = 0.128 &times; 15625 = 2000 g. Naye mass unit (50 g) me = 2000/50 = 40.'},
+
+/* ---------------- Kinematics ---------------- */
+{id:'kin-1', ch:'kinematics', type:'mcq', lvl:'easy',
+ q:'Ek ball ko 20 m/s se seedha upar phenka jata hai (g = 10 m/s<sup>2</sup>). Wapas haath me aane me kitna time lagega?',
+ o:['2 s','3 s','4 s','5 s'], a:2,
+ sol:'Upar jaane ka time = u/g = 2 s. Aane ka bhi 2 s. Total 4 s.'},
+
+{id:'kin-2', ch:'kinematics', type:'num', lvl:'medium',
+ q:'Ek body rest se 4 m/s<sup>2</sup> ke constant acceleration se chalti hai. Teesre second (3rd second) me kitni doori tay karegi? (metre me, integer)',
+ ans:10, tol:0.01,
+ sol:'s<sub>n</sub> = u + (a/2)(2n &minus; 1) = 0 + 2(5) = 10 m. (Ya: 3 s me 18 m, 2 s me 8 m, difference 10 m.)'},
+
+{id:'kin-3', ch:'kinematics', type:'mcq', lvl:'easy',
+ q:'Kisi particle ka velocity-time graph time axis ke parallel seedhi line hai. To acceleration kya hai?',
+ o:['Increasing','Zero','Constant par non-zero','Non-uniform'], a:1,
+ sol:'v constant hai, isliye dv/dt = 0. Acceleration zero.'},
+
+{id:'kin-4', ch:'kinematics', type:'num', lvl:'easy',
+ q:'Ek car 20 m/s se uniform deceleration se 5 s me ruk jati hai. Is dauran tay ki gayi doori? (metre me)',
+ ans:50, tol:0.01,
+ sol:'Average velocity = (20 + 0)/2 = 10 m/s, time 5 s, doori = 50 m. (Ya a = 4 m/s<sup>2</sup>, s = u<sup>2</sup>/2a = 400/8.)'},
+
+{id:'kin-5', ch:'kinematics', type:'mcq', lvl:'hard',
+ q:'Ek particle ka n-ve second me displacement s<sub>n</sub> = (2n + 3) metre hai. Uska acceleration kya hai?',
+ o:['2 m/s<sup>2</sup>','3 m/s<sup>2</sup>','4 m/s<sup>2</sup>','6 m/s<sup>2</sup>'], a:0,
+ sol:'s<sub>n</sub> = u + (a/2)(2n &minus; 1) = (u &minus; a/2) + a n. Isko 2n + 3 se compare karo: a = 2 m/s<sup>2</sup>, aur u = 4 m/s.'},
+
+{id:'kin-6', ch:'kinematics', type:'mcq', lvl:'medium',
+ q:'Ek projectile ki maximum height uske range ki 1/4 hai. Projection angle kya hai?',
+ o:['30&deg;','45&deg;','60&deg;','tan<sup>-1</sup>(2)'], a:1,
+ sol:'H/R = tan&theta;/4. H = R/4 &rArr; tan&theta; = 1 &rArr; &theta; = 45&deg;.'},
+
+/* ---------------- Newton's Laws of Motion ---------------- */
+{id:'nlm-1', ch:'nlm', type:'mcq', lvl:'easy',
+ q:'Frictionless horizontal surface par rakhe 10 kg block par 20 N ka horizontal force lagta hai. Acceleration?',
+ o:['0.5 m/s<sup>2</sup>','2 m/s<sup>2</sup>','20 m/s<sup>2</sup>','10 m/s<sup>2</sup>'], a:1,
+ sol:'a = F/m = 20/10 = 2 m/s<sup>2</sup>.'},
+
+{id:'nlm-2', ch:'nlm', type:'num', lvl:'medium',
+ q:'60 kg ka aadmi lift me khada hai. Lift 5 m/s<sup>2</sup> se neeche accelerate kar rahi hai (g = 10 m/s<sup>2</sup>). Uska apparent weight? (N me)',
+ ans:300, tol:0.01,
+ sol:'N = m(g &minus; a) = 60(10 &minus; 5) = 300 N.'},
+
+{id:'nlm-3', ch:'nlm', type:'mcq', lvl:'easy',
+ q:'Newton ke third law ke action-reaction pair ke baare me kya sahi hai?',
+ o:['Wo ek hi body par lagte hain','Wo alag-alag bodies par lagte hain aur same nature ke hote hain','Wo alag bodies par lagte hain par alag nature ke ho sakte hain','Wo ek doosre ko cancel kar dete hain isliye motion possible nahi'], a:1,
+ sol:'Action aur reaction do alag bodies par lagte hain, same type ke (dono force), magnitude barabar, direction ulti. Isliye wo cancel nahi hote.'},
+
+{id:'nlm-4', ch:'nlm', type:'num', lvl:'medium',
+ q:'3 kg aur 2 kg ke do blocks ek frictionless pulley ke upar string se latke hain (g = 10 m/s<sup>2</sup>). String me tension kitni hai? (N me)',
+ ans:24, tol:0.01,
+ sol:'a = (m<sub>1</sub> &minus; m<sub>2</sub>)g/(m<sub>1</sub>+m<sub>2</sub>) = (1)(10)/5 = 2 m/s<sup>2</sup>. T = m<sub>2</sub>(g + a) = 2(12) = 24 N.'},
+
+{id:'nlm-5', ch:'nlm', type:'num', lvl:'hard',
+ q:'2 kg ki body rest se chalti hai aur uspar F = 4t (N) force 3 s tak lagta hai. 3 s baad speed? (m/s me)',
+ ans:9, tol:0.01,
+ sol:'Impulse = &int;4t dt (0 se 3) = 2t<sup>2</sup> = 18 N&middot;s. v = 18/2 = 9 m/s.'},
+
+{id:'nlm-6', ch:'nlm', type:'mcq', lvl:'medium',
+ q:'Ek spring balance 5 kg ki body ko latka kar dikha raha hai. Lift 2 m/s<sup>2</sup> se upar accelerate kare to reading kya hogi (g = 10 m/s<sup>2</sup>)?',
+ o:['50 N','60 N','40 N','Zero'], a:1,
+ sol:'T = m(g + a) = 5(12) = 60 N. Upward acceleration me apparent weight badh jata hai.'},
+
+/* ---------------- Friction ---------------- */
+{id:'fric-1', ch:'friction', type:'mcq', lvl:'medium',
+ q:'Kisi surface par angle of repose 30&deg; hai. Coefficient of static friction kitna hai?',
+ o:['0.5','0.577','0.866','1'], a:1,
+ sol:'&mu;<sub>s</sub> = tan&theta; = tan 30&deg; = 1/&radic;3 &asymp; 0.577.'},
+
+{id:'fric-2', ch:'friction', type:'num', lvl:'medium',
+ q:'5 kg ka block horizontal floor par rakha hai, &mu;<sub>s</sub> = 0.4. Us par 15 N ka horizontal force lagaya jata hai (g = 10 m/s<sup>2</sup>). Friction force kitni hai? (N me)',
+ ans:15, tol:0.01,
+ sol:'Maximum static friction = 0.4 &times; 50 = 20 N. Applied 15 N < 20 N, isliye block nahi hilta aur friction applied force ke barabar = 15 N (self-adjusting).'},
+
+{id:'fric-3', ch:'friction', type:'num', lvl:'medium',
+ q:'10 m/s se fisalta hua block rough floor par &mu; = 0.5 ke saath rukta hai (g = 10 m/s<sup>2</sup>). Rukne se pehle doori? (metre me)',
+ ans:10, tol:0.01,
+ sol:'a = &mu;g = 5 m/s<sup>2</sup>. s = u<sup>2</sup>/(2a) = 100/10 = 10 m.'},
+
+{id:'fric-4', ch:'friction', type:'mcq', lvl:'easy',
+ q:'Friction ke teen type ki magnitude ka sahi order kya hai?',
+ o:['Rolling > sliding > static','Static > sliding > rolling','Sliding > static > rolling','Rolling > static > sliding'], a:1,
+ sol:'Static friction sabse bada (tode bina), phir sliding, sabse kam rolling. Isliye rolling friction sabse kam hota hai.'},
+
+{id:'fric-5', ch:'friction', type:'mcq', lvl:'easy',
+ q:'Angle of friction aur angle of repose ke baare me kya sahi hai?',
+ o:['Dono barabar hote hain','Angle of friction hamesha bada hota hai','Angle of repose hamesha bada hota hai','Dono ka koi relation nahi'], a:0,
+ sol:'Dono ke liye tan&theta; = &mu;<sub>s</sub>, isliye dono barabar hote hain.'},
+
+{id:'fric-6', ch:'friction', type:'num', lvl:'medium',
+ q:'2 kg ka block rough horizontal surface par hai, &mu;<sub>k</sub> = 0.5. Us par 20 N ka horizontal force lagta hai (g = 10 m/s<sup>2</sup>). Acceleration? (m/s<sup>2</sup> me)',
+ ans:5, tol:0.01,
+ sol:'Friction = 0.5 &times; 20 = 10 N. Net force = 20 &minus; 10 = 10 N. a = 10/2 = 5 m/s<sup>2</sup>.'}
+]);
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Geometrical Optics ---------------- */
+{id:'opt-1', ch:'optics', type:'mcq', lvl:'easy',
+ q:'Concave mirror ke saamne object centre of curvature (C) par rakha hai. Image kaisi banegi?',
+ o:['C par, real, inverted, same size','Focus par, real, chhoti','C par, virtual, seedhi','Anant par, real'], a:0,
+ sol:'Object C par ho to image bhi C par banti hai, real, inverted aur same size ki.'},
+
+{id:'opt-2', ch:'optics', type:'num', lvl:'hard',
+ q:'Ek convex lens ki focal length hawa me 20 cm hai (glass ka n = 1.5). Pani me (n = 4/3) iski focal length kitni hogi? (cm me)',
+ ans:80, tol:0.01,
+ sol:'1/f = (n<sub>rel</sub> &minus; 1)(1/R<sub>1</sub> &minus; 1/R<sub>2</sub>). f<sub>water</sub>/f<sub>air</sub> = (1.5 &minus; 1)/((1.5)/(4/3) &minus; 1) = 0.5/0.125 = 4. To f = 80 cm.'},
+
+{id:'opt-3', ch:'optics', type:'mcq', lvl:'easy',
+ q:'Total internal reflection kab hota hai?',
+ o:['Denser se rarer medium me, angle of incidence critical angle se bada ho','Rarer se denser me, kisi bhi angle par','Denser se rarer me, critical angle se chhota ho','Sirf mirror me'], a:0,
+ sol:'Light denser se rarer me jate waqt, agar incidence angle critical angle se bada ho to refraction nahi hota, poori light wapas aa jati hai.'},
+
+{id:'opt-4', ch:'optics', type:'num', lvl:'medium',
+ q:'Convex lens (f = 15 cm) ke saamne object 10 cm door rakha hai. Image lens se kitni door banti hai? (cm me, magnitude)',
+ ans:30, tol:0.01,
+ sol:'1/v &minus; 1/u = 1/f, u = &minus;10: 1/v = 1/15 &minus; 1/10 = &minus;1/30, to v = &minus;30 cm. Image 30 cm door, usi side, virtual aur seedhi.'},
+
+{id:'opt-5', ch:'optics', type:'mcq', lvl:'easy',
+ q:'Convex mirror hamesha kaisi image banata hai (real object ke liye)?',
+ o:['Real aur inverted','Virtual, seedhi aur chhoti','Real aur same size','Virtual aur badi'], a:1,
+ sol:'Convex mirror ka focus peeche hota hai, isliye image hamesha virtual, erect aur diminished banti hai. Isi liye vehicle me rear-view mirror ke roop me lagta hai.'},
+
+{id:'opt-6', ch:'optics', type:'num', lvl:'medium',
+ q:'Ek medium ka refractive index &radic;2 hai. Critical angle kitna hoga? (degrees me)',
+ ans:45, tol:0.01,
+ sol:'sin C = 1/n = 1/&radic;2 &rArr; C = 45&deg;.'},
+
+/* ---------------- Electrostatics ---------------- */
+{id:'elec-1', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Do point charges ke beech force F hai. Agar unke beech ki doori double kar di jaye to force kya hoga?',
+ o:['2F','F/2','F/4','4F'], a:2,
+ sol:'F &prop; 1/r<sup>2</sup>. Doori double &rArr; force chauthai (F/4).'},
+
+{id:'elec-2', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Electrostatic equilibrium me conductor ke andar electric field kitna hota hai?',
+ o:['Zero','Surface se centre tak badhta hai','Uniform non-zero','Charge par depend karta hai'], a:0,
+ sol:'Conductor ke andar free electrons aise arrange hote hain ki andar net field zero ho jaye. Charge sirf surface par rukta hai.'},
+
+{id:'elec-3', ch:'electrostatics', type:'num', lvl:'medium',
+ q:'2 &mu;C aur 3 &mu;C ke do charges 30 cm door vacuum me rakhe hain. Unke beech force kitna hai? (N me)',
+ ans:0.6, tol:0.01,
+ sol:'F = kq<sub>1</sub>q<sub>2</sub>/r<sup>2</sup> = 9&times;10<sup>9</sup> &times; (6&times;10<sup>-12</sup>)/(0.3)<sup>2</sup> = 0.054/0.09 = 0.6 N.'},
+
+{id:'elec-4', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Parallel plate capacitor ki capacitance C hai. Plates ke beech ki doori double kar dein to capacitance?',
+ o:['2C','C/2','4C','Wahi rahegi'], a:1,
+ sol:'C = &epsilon;<sub>0</sub>A/d, to d double &rArr; C aadha.'},
+
+{id:'elec-5', ch:'electrostatics', type:'num', lvl:'medium',
+ q:'2 &mu;F ka capacitor 100 V tak charge kiya gaya hai. Usme stored energy kitni hai? (mJ me)',
+ ans:10, tol:0.01,
+ sol:'U = &frac12;CV<sup>2</sup> = 0.5 &times; 2&times;10<sup>-6</sup> &times; 10<sup>4</sup> = 0.01 J = 10 mJ.'},
+
+{id:'elec-6', ch:'electrostatics', type:'mcq', lvl:'easy',
+ q:'Gauss law ke hisaab se kisi closed surface se nikalne wala total electric flux kis par depend karta hai?',
+ o:['Surface ke andar enclosed total charge par','Surface ke shape par','Bahar ke charges par bhi','Surface ke area par'], a:0,
+ sol:'&phi; = q<sub>enclosed</sub>/&epsilon;<sub>0</sub>. Shape aur bahar ke charges se flux nahi badalta.'},
+
+/* ---------------- Current Electricity ---------------- */
+{id:'curr-1', ch:'current', type:'mcq', lvl:'easy',
+ q:'6 &Omega; aur 3 &Omega; ke do resistors parallel me jode gaye hain. Equivalent resistance?',
+ o:['9 &Omega;','4.5 &Omega;','2 &Omega;','3 &Omega;'], a:2,
+ sol:'1/R = 1/6 + 1/3 = 1/2 &rArr; R = 2 &Omega;.'},
+
+{id:'curr-2', ch:'current', type:'mcq', lvl:'easy',
+ q:'Drift velocity aur current ka relation kya hai?',
+ o:['I = neAv<sub>d</sub>','I = neA/v<sub>d</sub>','I = nA/v<sub>d</sub>','I = ne/v<sub>d</sub>'], a:0,
+ sol:'Current = charge density &times; area &times; drift velocity: I = n e A v<sub>d</sub>.'},
+
+{id:'curr-3', ch:'current', type:'num', lvl:'medium',
+ q:'Ek wire ka resistance 10 &Omega; hai. Ise kheench kar lambai double kar di jati hai (volume same). Naya resistance? (&Omega; me)',
+ ans:40, tol:0.01,
+ sol:'L double &rArr; A aadha. R = &rho;L/A &rArr; R naya = 4 &times; purana = 40 &Omega;.'},
+
+{id:'curr-4', ch:'current', type:'num', lvl:'medium',
+ q:'12 V ki battery (internal resistance 1 &Omega;) 5 &Omega; ke external resistor se judi hai. Circuit me current kitna hai? (A me)',
+ ans:2, tol:0.01,
+ sol:'I = E/(R + r) = 12/6 = 2 A. (Terminal voltage = 12 &minus; 2 = 10 V.)'},
+
+{id:'curr-5', ch:'current', type:'mcq', lvl:'easy',
+ q:'Kirchhoff ka junction rule kis conservation par based hai?',
+ o:['Charge conservation','Energy conservation','Momentum conservation','Mass conservation'], a:0,
+ sol:'Junction par aane wala current jaane wale current ke barabar hota hai, kyunki charge na banta hai na nasht hota hai.'},
+
+{id:'curr-6', ch:'current', type:'mcq', lvl:'medium',
+ q:'Wheatstone bridge ke balance ki condition kya hai?',
+ o:['P/Q = R/S','P&middot;Q = R&middot;S','P/S = Q/R','P + Q = R + S'], a:0,
+ sol:'Balance par galvanometer me current zero hota hai aur P/Q = R/S.'},
+
+/* ---------------- Rotational Motion ---------------- */
+{id:'rot-1', ch:'rotation', type:'mcq', lvl:'easy',
+ q:'Ek uniform disc ka mass M aur radius R hai. Uske centre se jane wali axis ke about moment of inertia?',
+ o:['MR<sup>2</sup>','MR<sup>2</sup>/2','MR<sup>2</sup>/4','2MR<sup>2</sup>/5'], a:1,
+ sol:'Disc ke liye I = MR<sup>2</sup>/2. Diameter ke about MR<sup>2</sup>/4 hota hai.'},
+
+{id:'rot-2', ch:'rotation', type:'num', lvl:'medium',
+ q:'2 kg m<sup>2</sup> ke moment of inertia wali body par 10 N&middot;m ka torque lagta hai. Angular acceleration? (rad/s<sup>2</sup> me)',
+ ans:5, tol:0.01,
+ sol:'&tau; = I&alpha; &rArr; &alpha; = 10/2 = 5 rad/s<sup>2</sup>.'},
+
+{id:'rot-3', ch:'rotation', type:'mcq', lvl:'easy',
+ q:'Angular momentum kab conserved rehta hai?',
+ o:['Jab net torque zero ho','Jab net force zero ho','Jab angular velocity constant ho','Hamesha'], a:0,
+ sol:'dL/dt = &tau;<sub>net</sub>. Net torque zero ho to L constant. (Isliye ice skater haath andar karke spin tez karta hai.)'},
+
+{id:'rot-4', ch:'rotation', type:'num', lvl:'easy',
+ q:'2 kg mass aur 0.5 m radius wali uniform disc ka centre se jane wali axis ke about moment of inertia? (kg m<sup>2</sup> me)',
+ ans:0.25, tol:0.001,
+ sol:'I = MR<sup>2</sup>/2 = 2 &times; 0.25 / 2 = 0.25 kg m<sup>2</sup>.'},
+
+{id:'rot-5', ch:'rotation', type:'mcq', lvl:'easy',
+ q:'Rolling without slipping ki condition kya hai?',
+ o:['v = &omega;R','v = &omega;/R','v = &omega;R<sup>2</sup>','&omega; = vR'], a:0,
+ sol:'Contact point ka velocity zero hone ke liye v = &omega;R.'},
+
+{id:'rot-6', ch:'rotation', type:'mcq', lvl:'medium',
+ q:'Ek solid sphere aur ek hollow sphere same incline par bina slip ke roll karte hain. Kaun pehle neeche pahunchega?',
+ o:['Solid sphere','Hollow sphere','Dono ek saath','Data kaafi nahi'], a:0,
+ sol:'a = g sin&theta;/(1 + I/MR<sup>2</sup>). Solid sphere ka I/MR<sup>2</sup> = 2/5, hollow ka 2/3. Chhota ratio zyada acceleration deta hai, isliye solid sphere pehle.'}
+]);
+window.QUESTIONS = (window.QUESTIONS || []).concat([
 /* ---------------- Mole Concept ---------------- */
 {id:'mole-1', ch:'mole', type:'mcq', lvl:'easy',
  q:'22 g CO<sub>2</sub> me kitne mole hain? (C = 12, O = 16)',
@@ -397,7 +647,381 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
  o:['Order experiment se milta hai, molecularity reaction ke mechanism se','Dono same cheez hain','Molecularity fractional ho sakti hai','Order hamesha integer hota hai'], a:0,
  sol:'Order experimentally determined hota hai (fractional ya zero bhi ho sakta hai). Molecularity ek elementary step ke liye theoretical hai, hamesha positive integer.'}
 ]);
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Matrices ---------------- */
+{id:'mat-1', ch:'matrices', type:'mcq', lvl:'easy',
+ q:'A ka order 3&times;2 hai aur B ka order 2&times;4 hai. AB ka order kya hoga?',
+ o:['3&times;4','2&times;2','4&times;3','Define nahi hai'], a:0,
+ sol:'(3&times;2)(2&times;4) &rArr; andar ke 2 match karte hain, product ka order 3&times;4.'},
 
+{id:'mat-2', ch:'matrices', type:'mcq', lvl:'easy',
+ q:'Ek square matrix A symmetric kab hoti hai?',
+ o:['A<sup>T</sup> = A','A<sup>T</sup> = &minus;A','A<sup>2</sup> = A','A<sup>2</sup> = I'], a:0,
+ sol:'Symmetric matrix me a<sub>ij</sub> = a<sub>ji</sub>, matlab A<sup>T</sup> = A. (A<sup>T</sup> = &minus;A wali skew-symmetric hoti hai.)'},
+
+{id:'mat-3', ch:'matrices', type:'num', lvl:'easy',
+ q:'Matrix A = [[1, 2], [3, 4]] ka trace kya hai?',
+ ans:5, tol:0.01,
+ sol:'Trace = diagonal elements ka sum = 1 + 4 = 5.'},
+
+{id:'mat-4', ch:'matrices', type:'num', lvl:'medium',
+ q:'A ek 2&times;2 matrix hai jiska determinant 5 hai. |2A| kitna hoga?',
+ ans:20, tol:0.01,
+ sol:'|kA| = k<sup>n</sup>|A|, yahan n = 2. |2A| = 4 &times; 5 = 20.'},
+
+{id:'mat-5', ch:'matrices', type:'mcq', lvl:'medium',
+ q:'Agar A<sup>2</sup> = A ho to A ko kya kehte hain?',
+ o:['Idempotent','Nilpotent','Involutory','Orthogonal'], a:0,
+ sol:'A<sup>2</sup> = A wali matrix idempotent hoti hai (jaise projection matrix). Nilpotent: A<sup>k</sup> = O, involutory: A<sup>2</sup> = I.'},
+
+{id:'mat-6', ch:'matrices', type:'num', lvl:'medium',
+ q:'A = [[2, 0], [0, 3]]. A<sup>2</sup> ka trace kitna hai?',
+ ans:13, tol:0.01,
+ sol:'Diagonal matrix ka square diagonal hi rehta hai: [[4,0],[0,9]]. Trace = 4 + 9 = 13.'},
+
+/* ---------------- Determinants ---------------- */
+{id:'det-1', ch:'determinants', type:'num', lvl:'easy',
+ q:'|1 2; 3 4| ka value kya hai?',
+ ans:-2, tol:0.01,
+ sol:'(1)(4) &minus; (2)(3) = 4 &minus; 6 = &minus;2.'},
+
+{id:'det-2', ch:'determinants', type:'mcq', lvl:'easy',
+ q:'Kisi determinant me do rows bilkul same hon to uski value kya hoti hai?',
+ o:['Zero','1','Row ke elements ka sum','Depend karta hai'], a:0,
+ sol:'Do identical rows (ya columns) ho to determinant zero. Ye determinant ki standard property hai.'},
+
+{id:'det-3', ch:'determinants', type:'num', lvl:'medium',
+ q:'A ek 3&times;3 matrix hai aur |A| = 4 hai. |adj A| kitna hoga?',
+ ans:16, tol:0.01,
+ sol:'|adj A| = |A|<sup>n&minus;1</sup> = 4<sup>2</sup> = 16.'},
+
+{id:'det-4', ch:'determinants', type:'num', lvl:'easy',
+ q:'|2 1; 4 3| ka value kitna hai?',
+ ans:2, tol:0.01,
+ sol:'(2)(3) &minus; (1)(4) = 6 &minus; 4 = 2.'},
+
+{id:'det-5', ch:'determinants', type:'mcq', lvl:'medium',
+ q:'Linear equations ke system me agar coefficient matrix ka determinant zero hai aur (adj A)&middot;B bhi zero hai, to system?',
+ o:['Unique solution','Infinitely many solutions','Koi solution nahi','Sirf trivial solution'], a:1,
+ sol:'|A| = 0 aur (adj A)B = O &rArr; infinitely many solutions (consistent). Agar (adj A)B &ne; O hota to no solution.'},
+
+{id:'det-6', ch:'determinants', type:'mcq', lvl:'easy',
+ q:'3&times;3 matrix A ke liye |kA| kitna hota hai?',
+ o:['k|A|','k<sup>2</sup>|A|','k<sup>3</sup>|A|','|A|/k'], a:2,
+ sol:'n&times;n matrix me har row se k common nikalta hai, isliye |kA| = k<sup>n</sup>|A| = k<sup>3</sup>|A|.'},
+
+/* ---------------- Permutations & Combinations ---------------- */
+{id:'pc-1', ch:'pc', type:'num', lvl:'medium',
+ q:'"LEVEL" ke letters se kitne different arrangements ban sakte hain?',
+ ans:30, tol:0.01,
+ sol:'5 letters, L do baar aur E do baar. 5!/(2!&times;2!) = 120/4 = 30.'},
+
+{id:'pc-2', ch:'pc', type:'mcq', lvl:'easy',
+ q:'<sup>n</sup>C<sub>r</sub> kis ke barabar hota hai?',
+ o:['<sup>n</sup>C<sub>n&minus;r</sub>','<sup>n</sup>P<sub>r</sub>','r! &times; <sup>n</sup>P<sub>r</sub>','<sup>n</sup>P<sub>n&minus;r</sub>'], a:0,
+ sol:'<sup>n</sup>C<sub>r</sub> = <sup>n</sup>C<sub>n&minus;r</sub>, kyunki r chunna aur n&minus;r chhodna ek hi baat hai.'},
+
+{id:'pc-3', ch:'pc', type:'num', lvl:'easy',
+ q:'1, 2, 3, 4, 5 se kitne 3-digit numbers banenge bina repetition ke?',
+ ans:60, tol:0.01,
+ sol:'<sup>5</sup>P<sub>3</sub> = 5 &times; 4 &times; 3 = 60.'},
+
+{id:'pc-4', ch:'pc', type:'num', lvl:'medium',
+ q:'5 log ek gol mez ke around kitne tarike se baith sakte hain?',
+ ans:24, tol:0.01,
+ sol:'Circular arrangement = (n&minus;1)! = 4! = 24.'},
+
+{id:'pc-5', ch:'pc', type:'num', lvl:'easy',
+ q:'<sup>7</sup>C<sub>3</sub> ka value kya hai?',
+ ans:35, tol:0.01,
+ sol:'7!/(3!4!) = (7&times;6&times;5)/(3&times;2&times;1) = 35.'},
+
+{id:'pc-6', ch:'pc', type:'mcq', lvl:'medium',
+ q:'Ek regular octagon me kitne diagonals hote hain?',
+ o:['16','20','28','8'], a:1,
+ sol:'Har do vertices ko jodne wali lines <sup>8</sup>C<sub>2</sub> = 28, inme 8 sides hain. Diagonals = 28 &minus; 8 = 20.'},
+
+/* ---------------- Sets ---------------- */
+{id:'set-1', ch:'sets', type:'mcq', lvl:'easy',
+ q:'n(A &cup; B) ka formula kya hai?',
+ o:['n(A) + n(B) &minus; n(A &cap; B)','n(A) + n(B)','n(A) + n(B) + n(A &cap; B)','n(A) &minus; n(B)'], a:0,
+ sol:'Union me overlap do baar count ho jata hai, isliye intersection ek baar ghata dete hain.'},
+
+{id:'set-2', ch:'sets', type:'num', lvl:'easy',
+ q:'n(A) = 20, n(B) = 15, n(A &cap; B) = 5. n(A &cup; B) kitna hai?',
+ ans:30, tol:0.01,
+ sol:'20 + 15 &minus; 5 = 30.'},
+
+{id:'set-3', ch:'sets', type:'num', lvl:'easy',
+ q:'4 elements wale set ke power set me kitne elements hote hain?',
+ ans:16, tol:0.01,
+ sol:'Power set me 2<sup>n</sup> subsets hote hain = 2<sup>4</sup> = 16.'},
+
+{id:'set-4', ch:'sets', type:'mcq', lvl:'medium',
+ q:'A &cap; (B &cup; C) kis ke barabar hai?',
+ o:['(A &cap; B) &cup; (A &cap; C)','(A &cup; B) &cap; (A &cup; C)','(A &cap; B) &cap; C','A &cup; (B &cap; C)'], a:0,
+ sol:'Intersection, union par distribute karta hai: A &cap; (B &cup; C) = (A &cap; B) &cup; (A &cap; C).'},
+
+{id:'set-5', ch:'sets', type:'num', lvl:'medium',
+ q:'3 elements wale set ke kitne proper subsets hote hain?',
+ ans:7, tol:0.01,
+ sol:'Total subsets 2<sup>3</sup> = 8. Proper subsets me set khud nahi ginta, to 8 &minus; 1 = 7.'},
+
+{id:'set-6', ch:'sets', type:'mcq', lvl:'easy',
+ q:'De Morgan ka law kya kehta hai?',
+ o:['(A &cup; B)<sup>c</sup> = A<sup>c</sup> &cap; B<sup>c</sup>','(A &cup; B)<sup>c</sup> = A<sup>c</sup> &cup; B<sup>c</sup>','(A &cap; B)<sup>c</sup> = A<sup>c</sup> &cap; B<sup>c</sup>','A &cup; A<sup>c</sup> = A'], a:0,
+ sol:'Complement union ko intersection me badal deta hai: (A &cup; B)<sup>c</sup> = A<sup>c</sup> &cap; B<sup>c</sup>, aur (A &cap; B)<sup>c</sup> = A<sup>c</sup> &cup; B<sup>c</sup>.'}
+]);
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Statistics ---------------- */
+{id:'stat-1', ch:'statistics', type:'num', lvl:'easy',
+ q:'Pehle 10 natural numbers ka mean kitna hai? (1 decimal)',
+ ans:5.5, tol:0.01,
+ sol:'Sum = 55, n = 10, mean = 5.5. (Formula (n+1)/2 bhi yahi deta hai.)'},
+
+{id:'stat-2', ch:'statistics', type:'num', lvl:'medium',
+ q:'Data 2, 4, 6, 8, 10 ka variance kitna hai?',
+ ans:8, tol:0.01,
+ sol:'Mean = 6. Deviations &minus;4, &minus;2, 0, 2, 4. Squares ka sum = 16+4+0+4+16 = 40. Variance = 40/5 = 8.'},
+
+{id:'stat-3', ch:'statistics', type:'num', lvl:'easy',
+ q:'Data 3, 5, 7, 9, 11 ka median kitna hai?',
+ ans:7, tol:0.01,
+ sol:'5 values, beech wali value 7.'},
+
+{id:'stat-4', ch:'statistics', type:'mcq', lvl:'easy',
+ q:'Standard deviation aur variance ka relation kya hai?',
+ o:['SD = variance<sup>2</sup>','SD = &radic;variance','SD = variance/2','Koi relation nahi'], a:1,
+ sol:'Variance, SD ka square hota hai. Isliye SD = &radic;variance.'},
+
+{id:'stat-5', ch:'statistics', type:'num', lvl:'medium',
+ q:'5 numbers ka mean 20 hai. Ek number hatane par baaki 4 ka mean 18 ho jata hai. Hataya gaya number kya hai?',
+ ans:28, tol:0.01,
+ sol:'Total = 100. Baaki 4 ka total = 72. Hataya number = 100 &minus; 72 = 28.'},
+
+{id:'stat-6', ch:'statistics', type:'mcq', lvl:'easy',
+ q:'Mode kya hota hai?',
+ o:['Sabse zyada baar aane wali value','Beech wali value','Average','Sabse badi value'], a:0,
+ sol:'Mode wo observation hai jo sabse zyada baar aata hai.'},
+
+/* ---------------- Sequence & Series ---------------- */
+{id:'seq-1', ch:'sequence', type:'num', lvl:'easy',
+ q:'Ek AP ka pehla term 3 aur common difference 4 hai. 10th term kya hai?',
+ ans:39, tol:0.01,
+ sol:'a<sub>n</sub> = a + (n&minus;1)d = 3 + 9(4) = 39.'},
+
+{id:'seq-2', ch:'sequence', type:'num', lvl:'medium',
+ q:'GP 2, 1, 1/2, 1/4, ... ka sum to infinity kitna hai?',
+ ans:4, tol:0.01,
+ sol:'S<sub>&infin;</sub> = a/(1&minus;r) = 2/(1&minus;1/2) = 4.'},
+
+{id:'seq-3', ch:'sequence', type:'num', lvl:'easy',
+ q:'Pehle 20 natural numbers ka sum kitna hai?',
+ ans:210, tol:0.01,
+ sol:'S = n(n+1)/2 = 20&times;21/2 = 210.'},
+
+{id:'seq-4', ch:'sequence', type:'mcq', lvl:'easy',
+ q:'Kisi bhi positive numbers ke liye AM aur GM ke beech kya relation hota hai?',
+ o:['AM &ge; GM','AM &le; GM','AM = GM hamesha','Koi relation nahi'], a:0,
+ sol:'AM &ge; GM, aur equality sirf tab jab saare numbers barabar hon.'},
+
+{id:'seq-5', ch:'sequence', type:'num', lvl:'medium',
+ q:'AP me a = 5, d = 3 hai. Pehle 10 terms ka sum kitna hai?',
+ ans:185, tol:0.01,
+ sol:'S<sub>n</sub> = n/2[2a + (n&minus;1)d] = 5[10 + 27] = 185.'},
+
+{id:'seq-6', ch:'sequence', type:'num', lvl:'medium',
+ q:'GP 3, 6, 12, 24, ... ka 6th term kya hai?',
+ ans:96, tol:0.01,
+ sol:'a<sub>n</sub> = a r<sup>n&minus;1</sup> = 3 &times; 2<sup>5</sup> = 96.'},
+
+/* ---------------- Quadratic Equations ---------------- */
+{id:'quad-1', ch:'quadratic', type:'mcq', lvl:'easy',
+ q:'x<sup>2</sup> &minus; 5x + 6 = 0 ke roots kya hain?',
+ o:['2 aur 3','&minus;2 aur &minus;3','1 aur 6','&minus;1 aur 6'], a:0,
+ sol:'(x&minus;2)(x&minus;3) = 0, to x = 2, 3. Check: sum 5, product 6.'},
+
+{id:'quad-2', ch:'quadratic', type:'mcq', lvl:'easy',
+ q:'ax<sup>2</sup> + bx + c = 0 ke roots &alpha;, &beta; ke liye &alpha; + &beta; kitna hota hai?',
+ o:['&minus;b/a','b/a','c/a','&minus;c/a'], a:0,
+ sol:'Sum of roots = &minus;b/a, product = c/a.'},
+
+{id:'quad-3', ch:'quadratic', type:'num', lvl:'easy',
+ q:'Agar roots 2 aur 3 hain, to equation x<sup>2</sup> &minus; 5x + 6 = 0 me roots ka sum kitna hai?',
+ ans:5, tol:0.01,
+ sol:'Sum = 2 + 3 = 5, jo &minus;b/a = 5 se match karta hai.'},
+
+{id:'quad-4', ch:'quadratic', type:'mcq', lvl:'easy',
+ q:'Real aur distinct roots ke liye discriminant (D) ki condition kya hai?',
+ o:['D > 0','D = 0','D < 0','D &ge; 0'], a:0,
+ sol:'D = b<sup>2</sup> &minus; 4ac. D > 0 &rArr; real distinct, D = 0 &rArr; real equal, D < 0 &rArr; imaginary.'},
+
+{id:'quad-5', ch:'quadratic', type:'num', lvl:'medium',
+ q:'x<sup>2</sup> &minus; 4x + 4 = 0 ka root kya hai?',
+ ans:2, tol:0.01,
+ sol:'D = 16 &minus; 16 = 0, to equal roots: x = 4/2 = 2.'},
+
+{id:'quad-6', ch:'quadratic', type:'num', lvl:'medium',
+ q:'Agar &alpha;, &beta; equation x<sup>2</sup> &minus; 7x + 12 = 0 ke roots hain, to &alpha;<sup>2</sup> + &beta;<sup>2</sup> kitna hai?',
+ ans:25, tol:0.01,
+ sol:'&alpha;+&beta; = 7, &alpha;&beta; = 12. &alpha;<sup>2</sup>+&beta;<sup>2</sup> = 7<sup>2</sup> &minus; 2(12) = 49 &minus; 24 = 25.'},
+
+/* ---------------- Three Dimensional Geometry ---------------- */
+{id:'td-1', ch:'threeD', type:'num', lvl:'easy',
+ q:'Points (1, 2, 3) aur (4, 6, 3) ke beech ki doori kitni hai?',
+ ans:5, tol:0.01,
+ sol:'&radic;(3<sup>2</sup> + 4<sup>2</sup> + 0) = &radic;25 = 5.'},
+
+{id:'td-2', ch:'threeD', type:'mcq', lvl:'easy',
+ q:'z-axis ke along line ke direction cosines kya honge?',
+ o:['(1, 0, 0)','(0, 1, 0)','(0, 0, 1)','(1, 1, 1)'], a:2,
+ sol:'z-axis ki direction (0, 0, 1) hai, isliye DCs (0, 0, 1).'},
+
+{id:'td-3', ch:'threeD', type:'num', lvl:'easy',
+ q:'Point (1, 2, 2) ki origin se doori kitni hai?',
+ ans:3, tol:0.01,
+ sol:'&radic;(1 + 4 + 4) = 3.'},
+
+{id:'td-4', ch:'threeD', type:'mcq', lvl:'easy',
+ q:'Plane z = 0 kya hai?',
+ o:['xy-plane','yz-plane','xz-plane','z-axis'], a:0,
+ sol:'z = 0 par saare points ka z-coordinate zero hai, matlab xy-plane.'},
+
+{id:'td-5', ch:'threeD', type:'num', lvl:'easy',
+ q:'(1, 2, 3) aur (3, 4, 5) ke midpoint ke coordinates ka sum kitna hai?',
+ ans:9, tol:0.01,
+ sol:'Midpoint = (2, 3, 4). Sum = 9.'},
+
+{id:'td-6', ch:'threeD', type:'mcq', lvl:'medium',
+ q:'Do planes ke normals ka dot product zero ho to planes kaisi hoti hain?',
+ o:['Perpendicular','Parallel','Coincident','Intersect karti hain par 45&deg; par'], a:0,
+ sol:'Dot product zero &rArr; normals perpendicular &rArr; planes bhi perpendicular.'}
+]);
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+/* ---------------- Definite Integration ---------------- */
+{id:'def-1', ch:'definite', type:'num', lvl:'easy',
+ q:'&int;<sub>0</sub><sup>1</sup> x dx ka value kya hai? (decimal me)',
+ ans:0.5, tol:0.01,
+ sol:'[x<sup>2</sup>/2] 0 se 1 = 1/2 = 0.5.'},
+
+{id:'def-2', ch:'definite', type:'num', lvl:'easy',
+ q:'&int;<sub>0</sub><sup>&pi;/2</sup> sin x dx kitna hai?',
+ ans:1, tol:0.01,
+ sol:'[&minus;cos x] 0 se &pi;/2 = &minus;(0) + 1 = 1.'},
+
+{id:'def-3', ch:'definite', type:'mcq', lvl:'easy',
+ q:'&int;<sub>a</sub><sup>a</sup> f(x) dx kitna hota hai?',
+ o:['Zero','f(a)','2f(a)','a'], a:0,
+ sol:'Upper aur lower limit same ho to integral zero, chahe f kuch bhi ho.'},
+
+{id:'def-4', ch:'definite', type:'num', lvl:'easy',
+ q:'&int;<sub>0</sub><sup>1</sup> x<sup>2</sup> dx ka value kitna hai? (decimal, 2 jagah)',
+ ans:0.33, tol:0.01,
+ sol:'[x<sup>3</sup>/3] 0 se 1 = 1/3 &asymp; 0.33.'},
+
+{id:'def-5', ch:'definite', type:'mcq', lvl:'medium',
+ q:'Kaunsi property sahi hai?',
+ o:['&int;<sub>0</sub><sup>a</sup> f(x)dx = &int;<sub>0</sub><sup>a</sup> f(a&minus;x)dx','&int;<sub>0</sub><sup>a</sup> f(x)dx = &int;<sub>0</sub><sup>a</sup> f(x+a)dx','&int;<sub>0</sub><sup>a</sup> f(x)dx = 2&int;<sub>0</sub><sup>a</sup> f(x)dx','&int;<sub>0</sub><sup>a</sup> f(x)dx = &minus;&int;<sub>0</sub><sup>a</sup> f(a&minus;x)dx'], a:0,
+ sol:'x ko a&minus;x se replace karne par definite integral ki value nahi badalti. Ye king property hai.'},
+
+{id:'def-6', ch:'definite', type:'num', lvl:'medium',
+ q:'&int;<sub>0</sub><sup>2</sup> (2x + 1) dx kitna hai?',
+ ans:6, tol:0.01,
+ sol:'[x<sup>2</sup> + x] 0 se 2 = 4 + 2 = 6.'},
+
+/* ---------------- Vector Algebra ---------------- */
+{id:'vec-1', ch:'vectoralgebra', type:'mcq', lvl:'easy',
+ q:'|&icirc; + &jcirc; + k&#770;| ka value kya hai?',
+ o:['1','&radic;2','&radic;3','3'], a:2,
+ sol:'Magnitude = &radic;(1+1+1) = &radic;3.'},
+
+{id:'vec-2', ch:'vectoralgebra', type:'mcq', lvl:'easy',
+ q:'Do non-zero vectors ke dot product zero hone ka matlab kya hai?',
+ o:['Wo perpendicular hain','Wo parallel hain','Wo equal hain','Ek zero vector hai'], a:0,
+ sol:'A&middot;B = |A||B|cos&theta;. Zero hone ke liye cos&theta; = 0, matlab &theta; = 90&deg;.'},
+
+{id:'vec-3', ch:'vectoralgebra', type:'num', lvl:'easy',
+ q:'a = 2&icirc; + 3&jcirc; aur b = &icirc; &minus; &jcirc;. a&middot;b kitna hai?',
+ ans:-1, tol:0.01,
+ sol:'(2)(1) + (3)(&minus;1) = 2 &minus; 3 = &minus;1.'},
+
+{id:'vec-4', ch:'vectoralgebra', type:'mcq', lvl:'easy',
+ q:'&icirc; &times; &jcirc; kis ke barabar hai?',
+ o:['k&#770;','&minus;k&#770;','0','&icirc;'], a:0,
+ sol:'Right hand rule se &icirc; &times; &jcirc; = k&#770;. (&jcirc; &times; &icirc; = &minus;k&#770;.)'},
+
+{id:'vec-5', ch:'vectoralgebra', type:'num', lvl:'easy',
+ q:'|3&icirc; + 4&jcirc;| kitna hai?',
+ ans:5, tol:0.01,
+ sol:'&radic;(9 + 16) = 5.'},
+
+{id:'vec-6', ch:'vectoralgebra', type:'mcq', lvl:'medium',
+ q:'Teen vectors coplanar hote hain jab unka scalar triple product?',
+ o:['Zero ho','1 ho','Positive ho','Infinite ho'], a:0,
+ sol:'[a b c] = 0 ka matlab teeno ek hi plane me hain (volume zero).'},
+
+/* ---------------- Trigonometric Ratios ---------------- */
+{id:'tr-1', ch:'trigratios', type:'mcq', lvl:'easy',
+ q:'sin 30&deg; ka value kya hai?',
+ o:['1/2','&radic;3/2','1/&radic;2','1'], a:0,
+ sol:'sin 30&deg; = 1/2. (sin 45&deg; = 1/&radic;2, sin 60&deg; = &radic;3/2.)'},
+
+{id:'tr-2', ch:'trigratios', type:'mcq', lvl:'easy',
+ q:'sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta; kitna hota hai?',
+ o:['1','0','2','tan<sup>2</sup>&theta;'], a:0,
+ sol:'Ye fundamental identity hai, har &theta; ke liye 1.'},
+
+{id:'tr-3', ch:'trigratios', type:'num', lvl:'easy',
+ q:'tan 45&deg; ka value kya hai?',
+ ans:1, tol:0.01,
+ sol:'tan 45&deg; = sin45/cos45 = 1.'},
+
+{id:'tr-4', ch:'trigratios', type:'mcq', lvl:'easy',
+ q:'sin(90&deg; &minus; &theta;) kis ke barabar hai?',
+ o:['cos &theta;','sin &theta;','&minus;cos &theta;','tan &theta;'], a:0,
+ sol:'Complementary angle: sin(90&deg;&minus;&theta;) = cos&theta;.'},
+
+{id:'tr-5', ch:'trigratios', type:'num', lvl:'medium',
+ q:'sin 15&deg; cos 15&deg; ka value kitna hai? (decimal)',
+ ans:0.25, tol:0.01,
+ sol:'2 sin&theta; cos&theta; = sin2&theta; &rArr; sin15 cos15 = &frac12; sin30&deg; = &frac12; &times; &frac12; = 0.25.'},
+
+{id:'tr-6', ch:'trigratios', type:'mcq', lvl:'medium',
+ q:'cos 2&theta; ka formula kaunsa sahi hai?',
+ o:['1 &minus; 2sin<sup>2</sup>&theta;','2sin<sup>2</sup>&theta; &minus; 1','1 + 2sin<sup>2</sup>&theta;','2cos<sup>2</sup>&theta; + 1'], a:0,
+ sol:'cos2&theta; = 1 &minus; 2sin<sup>2</sup>&theta; = 2cos<sup>2</sup>&theta; &minus; 1 = cos<sup>2</sup>&theta; &minus; sin<sup>2</sup>&theta;.'},
+
+/* ---------------- Trigonometric Equations ---------------- */
+{id:'te-1', ch:'trigeq', type:'mcq', lvl:'easy',
+ q:'sin x = 0 ka general solution kya hai?',
+ o:['x = n&pi;','x = 2n&pi;','x = (2n+1)&pi;/2','x = n&pi;/2'], a:0,
+ sol:'sin x zero hota hai x = 0, &pi;, 2&pi;, ... par, matlab x = n&pi;, n &isin; Z.'},
+
+{id:'te-2', ch:'trigeq', type:'num', lvl:'medium',
+ q:'2 sin x = 1 ke [0, 2&pi;) me kitne solutions hain?',
+ ans:2, tol:0.01,
+ sol:'sin x = 1/2 &rArr; x = &pi;/6 aur 5&pi;/6. Do solutions.'},
+
+{id:'te-3', ch:'trigeq', type:'mcq', lvl:'easy',
+ q:'cos x = 0 ka general solution kya hai?',
+ o:['x = (2n+1)&pi;/2','x = n&pi;','x = 2n&pi;','x = n&pi;/4'], a:0,
+ sol:'cos x zero hota hai &pi;/2, 3&pi;/2, ... par, matlab x = (2n+1)&pi;/2.'},
+
+{id:'te-4', ch:'trigeq', type:'mcq', lvl:'medium',
+ q:'tan x = 1 ka general solution kya hai?',
+ o:['x = n&pi; + &pi;/4','x = 2n&pi; + &pi;/4','x = n&pi; &minus; &pi;/4','x = n&pi;/2 + &pi;/4'], a:0,
+ sol:'tan ka period &pi; hai, isliye x = n&pi; + &pi;/4.'},
+
+{id:'te-5', ch:'trigeq', type:'num', lvl:'medium',
+ q:'sin<sup>2</sup>x = 1 ke [0, 2&pi;] me kitne solutions hain?',
+ ans:2, tol:0.01,
+ sol:'sin x = &plusmn;1 &rArr; x = &pi;/2 aur 3&pi;/2. Do solutions.'},
+
+{id:'te-6', ch:'trigeq', type:'mcq', lvl:'medium',
+ q:'sin x = cos x ka [0, 2&pi;) me solution kaunsa hai?',
+ o:['&pi;/4 aur 5&pi;/4','&pi;/6 aur 5&pi;/6','&pi;/3 aur 4&pi;/3','Sirf &pi;/4'], a:0,
+ sol:'tan x = 1 &rArr; x = &pi;/4 aur &pi;/4 + &pi; = 5&pi;/4.'}
+]);
 window.QUESTIONS = (window.QUESTIONS || []).concat([
 /* ---------------- Matrices (round 2) ---------------- */
 {id:'mat-7', ch:'matrices', type:'mcq', lvl:'medium',
@@ -585,7 +1209,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
  o:['Virtual, seedhi aur chhoti','Real aur inverted','Real aur badi','Virtual aur badi'], a:0,
  sol:'Concave lens diverge karta hai, isliye image hamesha virtual, erect aur diminished banti hai.'}
 ]);
-
 window.QUESTIONS = (window.QUESTIONS || []).concat([
 /* ---------------- Permutations & Combinations (round 2) ---------------- */
 {id:'pc-7', ch:'pc', type:'num', lvl:'medium',
@@ -804,7 +1427,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
  o:['1','0','2','Infinite'], a:0,
  sol:'Empty set ka sirf ek subset hota hai: khud empty set. (Power set = {&phi;}, isliye 2<sup>0</sup> = 1.)'}
 ]);
-
 window.QUESTIONS = (window.QUESTIONS || []).concat([
 /* ---------------- Electrostatics (round 2) ---------------- */
 {id:'elec-7', ch:'electrostatics', type:'num', lvl:'medium',
@@ -992,7 +1614,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
  ans:6, tol:0.01,
  sol:'Oxalate bidentate hai, teen ligands &rArr; 3 &times; 2 = 6 donor atoms.'}
 ]);
-
 window.QUESTIONS = (window.QUESTIONS || []).concat([
 /* ---------------- Chemical Kinetics (round 2) ---------------- */
 {id:'kinet-7', ch:'kinetics', type:'mcq', lvl:'medium',
@@ -1118,7 +1739,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
  o:['2&int;<sub>0</sub><sup>a</sup> f(x)dx','Zero','&int;<sub>0</sub><sup>a</sup> f(x)dx','a&middot;f(a)'], a:0,
  sol:'Even function symmetric hota hai, isliye dono taraf ka area barabar hota hai aur total double ho jata hai.'}
 ]);
-
 window.QUESTIONS = (window.QUESTIONS || []).concat([
 /* ---------------- Vector Algebra (round 2) ---------------- */
 {id:'vec-7', ch:'vectoralgebra', type:'num', lvl:'easy',
@@ -1213,637 +1833,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
  o:['x = n&pi;/2','x = n&pi;','x = 2n&pi;','x = (2n+1)&pi;/4'], a:0,
  sol:'2x = n&pi; &rArr; x = n&pi;/2.'}
 ]);
-
-window.QUESTIONS = (window.QUESTIONS || []).concat([
-/* ---------------- Matrices ---------------- */
-{id:'mat-1', ch:'matrices', type:'mcq', lvl:'easy',
- q:'A ka order 3&times;2 hai aur B ka order 2&times;4 hai. AB ka order kya hoga?',
- o:['3&times;4','2&times;2','4&times;3','Define nahi hai'], a:0,
- sol:'(3&times;2)(2&times;4) &rArr; andar ke 2 match karte hain, product ka order 3&times;4.'},
-
-{id:'mat-2', ch:'matrices', type:'mcq', lvl:'easy',
- q:'Ek square matrix A symmetric kab hoti hai?',
- o:['A<sup>T</sup> = A','A<sup>T</sup> = &minus;A','A<sup>2</sup> = A','A<sup>2</sup> = I'], a:0,
- sol:'Symmetric matrix me a<sub>ij</sub> = a<sub>ji</sub>, matlab A<sup>T</sup> = A. (A<sup>T</sup> = &minus;A wali skew-symmetric hoti hai.)'},
-
-{id:'mat-3', ch:'matrices', type:'num', lvl:'easy',
- q:'Matrix A = [[1, 2], [3, 4]] ka trace kya hai?',
- ans:5, tol:0.01,
- sol:'Trace = diagonal elements ka sum = 1 + 4 = 5.'},
-
-{id:'mat-4', ch:'matrices', type:'num', lvl:'medium',
- q:'A ek 2&times;2 matrix hai jiska determinant 5 hai. |2A| kitna hoga?',
- ans:20, tol:0.01,
- sol:'|kA| = k<sup>n</sup>|A|, yahan n = 2. |2A| = 4 &times; 5 = 20.'},
-
-{id:'mat-5', ch:'matrices', type:'mcq', lvl:'medium',
- q:'Agar A<sup>2</sup> = A ho to A ko kya kehte hain?',
- o:['Idempotent','Nilpotent','Involutory','Orthogonal'], a:0,
- sol:'A<sup>2</sup> = A wali matrix idempotent hoti hai (jaise projection matrix). Nilpotent: A<sup>k</sup> = O, involutory: A<sup>2</sup> = I.'},
-
-{id:'mat-6', ch:'matrices', type:'num', lvl:'medium',
- q:'A = [[2, 0], [0, 3]]. A<sup>2</sup> ka trace kitna hai?',
- ans:13, tol:0.01,
- sol:'Diagonal matrix ka square diagonal hi rehta hai: [[4,0],[0,9]]. Trace = 4 + 9 = 13.'},
-
-/* ---------------- Determinants ---------------- */
-{id:'det-1', ch:'determinants', type:'num', lvl:'easy',
- q:'|1 2; 3 4| ka value kya hai?',
- ans:-2, tol:0.01,
- sol:'(1)(4) &minus; (2)(3) = 4 &minus; 6 = &minus;2.'},
-
-{id:'det-2', ch:'determinants', type:'mcq', lvl:'easy',
- q:'Kisi determinant me do rows bilkul same hon to uski value kya hoti hai?',
- o:['Zero','1','Row ke elements ka sum','Depend karta hai'], a:0,
- sol:'Do identical rows (ya columns) ho to determinant zero. Ye determinant ki standard property hai.'},
-
-{id:'det-3', ch:'determinants', type:'num', lvl:'medium',
- q:'A ek 3&times;3 matrix hai aur |A| = 4 hai. |adj A| kitna hoga?',
- ans:16, tol:0.01,
- sol:'|adj A| = |A|<sup>n&minus;1</sup> = 4<sup>2</sup> = 16.'},
-
-{id:'det-4', ch:'determinants', type:'num', lvl:'easy',
- q:'|2 1; 4 3| ka value kitna hai?',
- ans:2, tol:0.01,
- sol:'(2)(3) &minus; (1)(4) = 6 &minus; 4 = 2.'},
-
-{id:'det-5', ch:'determinants', type:'mcq', lvl:'medium',
- q:'Linear equations ke system me agar coefficient matrix ka determinant zero hai aur (adj A)&middot;B bhi zero hai, to system?',
- o:['Unique solution','Infinitely many solutions','Koi solution nahi','Sirf trivial solution'], a:1,
- sol:'|A| = 0 aur (adj A)B = O &rArr; infinitely many solutions (consistent). Agar (adj A)B &ne; O hota to no solution.'},
-
-{id:'det-6', ch:'determinants', type:'mcq', lvl:'easy',
- q:'3&times;3 matrix A ke liye |kA| kitna hota hai?',
- o:['k|A|','k<sup>2</sup>|A|','k<sup>3</sup>|A|','|A|/k'], a:2,
- sol:'n&times;n matrix me har row se k common nikalta hai, isliye |kA| = k<sup>n</sup>|A| = k<sup>3</sup>|A|.'},
-
-/* ---------------- Permutations & Combinations ---------------- */
-{id:'pc-1', ch:'pc', type:'num', lvl:'medium',
- q:'"LEVEL" ke letters se kitne different arrangements ban sakte hain?',
- ans:30, tol:0.01,
- sol:'5 letters, L do baar aur E do baar. 5!/(2!&times;2!) = 120/4 = 30.'},
-
-{id:'pc-2', ch:'pc', type:'mcq', lvl:'easy',
- q:'<sup>n</sup>C<sub>r</sub> kis ke barabar hota hai?',
- o:['<sup>n</sup>C<sub>n&minus;r</sub>','<sup>n</sup>P<sub>r</sub>','r! &times; <sup>n</sup>P<sub>r</sub>','<sup>n</sup>P<sub>n&minus;r</sub>'], a:0,
- sol:'<sup>n</sup>C<sub>r</sub> = <sup>n</sup>C<sub>n&minus;r</sub>, kyunki r chunna aur n&minus;r chhodna ek hi baat hai.'},
-
-{id:'pc-3', ch:'pc', type:'num', lvl:'easy',
- q:'1, 2, 3, 4, 5 se kitne 3-digit numbers banenge bina repetition ke?',
- ans:60, tol:0.01,
- sol:'<sup>5</sup>P<sub>3</sub> = 5 &times; 4 &times; 3 = 60.'},
-
-{id:'pc-4', ch:'pc', type:'num', lvl:'medium',
- q:'5 log ek gol mez ke around kitne tarike se baith sakte hain?',
- ans:24, tol:0.01,
- sol:'Circular arrangement = (n&minus;1)! = 4! = 24.'},
-
-{id:'pc-5', ch:'pc', type:'num', lvl:'easy',
- q:'<sup>7</sup>C<sub>3</sub> ka value kya hai?',
- ans:35, tol:0.01,
- sol:'7!/(3!4!) = (7&times;6&times;5)/(3&times;2&times;1) = 35.'},
-
-{id:'pc-6', ch:'pc', type:'mcq', lvl:'medium',
- q:'Ek regular octagon me kitne diagonals hote hain?',
- o:['16','20','28','8'], a:1,
- sol:'Har do vertices ko jodne wali lines <sup>8</sup>C<sub>2</sub> = 28, inme 8 sides hain. Diagonals = 28 &minus; 8 = 20.'},
-
-/* ---------------- Sets ---------------- */
-{id:'set-1', ch:'sets', type:'mcq', lvl:'easy',
- q:'n(A &cup; B) ka formula kya hai?',
- o:['n(A) + n(B) &minus; n(A &cap; B)','n(A) + n(B)','n(A) + n(B) + n(A &cap; B)','n(A) &minus; n(B)'], a:0,
- sol:'Union me overlap do baar count ho jata hai, isliye intersection ek baar ghata dete hain.'},
-
-{id:'set-2', ch:'sets', type:'num', lvl:'easy',
- q:'n(A) = 20, n(B) = 15, n(A &cap; B) = 5. n(A &cup; B) kitna hai?',
- ans:30, tol:0.01,
- sol:'20 + 15 &minus; 5 = 30.'},
-
-{id:'set-3', ch:'sets', type:'num', lvl:'easy',
- q:'4 elements wale set ke power set me kitne elements hote hain?',
- ans:16, tol:0.01,
- sol:'Power set me 2<sup>n</sup> subsets hote hain = 2<sup>4</sup> = 16.'},
-
-{id:'set-4', ch:'sets', type:'mcq', lvl:'medium',
- q:'A &cap; (B &cup; C) kis ke barabar hai?',
- o:['(A &cap; B) &cup; (A &cap; C)','(A &cup; B) &cap; (A &cup; C)','(A &cap; B) &cap; C','A &cup; (B &cap; C)'], a:0,
- sol:'Intersection, union par distribute karta hai: A &cap; (B &cup; C) = (A &cap; B) &cup; (A &cap; C).'},
-
-{id:'set-5', ch:'sets', type:'num', lvl:'medium',
- q:'3 elements wale set ke kitne proper subsets hote hain?',
- ans:7, tol:0.01,
- sol:'Total subsets 2<sup>3</sup> = 8. Proper subsets me set khud nahi ginta, to 8 &minus; 1 = 7.'},
-
-{id:'set-6', ch:'sets', type:'mcq', lvl:'easy',
- q:'De Morgan ka law kya kehta hai?',
- o:['(A &cup; B)<sup>c</sup> = A<sup>c</sup> &cap; B<sup>c</sup>','(A &cup; B)<sup>c</sup> = A<sup>c</sup> &cup; B<sup>c</sup>','(A &cap; B)<sup>c</sup> = A<sup>c</sup> &cap; B<sup>c</sup>','A &cup; A<sup>c</sup> = A'], a:0,
- sol:'Complement union ko intersection me badal deta hai: (A &cup; B)<sup>c</sup> = A<sup>c</sup> &cap; B<sup>c</sup>, aur (A &cap; B)<sup>c</sup> = A<sup>c</sup> &cup; B<sup>c</sup>.'}
-]);
-
-window.QUESTIONS = (window.QUESTIONS || []).concat([
-/* ---------------- Statistics ---------------- */
-{id:'stat-1', ch:'statistics', type:'num', lvl:'easy',
- q:'Pehle 10 natural numbers ka mean kitna hai? (1 decimal)',
- ans:5.5, tol:0.01,
- sol:'Sum = 55, n = 10, mean = 5.5. (Formula (n+1)/2 bhi yahi deta hai.)'},
-
-{id:'stat-2', ch:'statistics', type:'num', lvl:'medium',
- q:'Data 2, 4, 6, 8, 10 ka variance kitna hai?',
- ans:8, tol:0.01,
- sol:'Mean = 6. Deviations &minus;4, &minus;2, 0, 2, 4. Squares ka sum = 16+4+0+4+16 = 40. Variance = 40/5 = 8.'},
-
-{id:'stat-3', ch:'statistics', type:'num', lvl:'easy',
- q:'Data 3, 5, 7, 9, 11 ka median kitna hai?',
- ans:7, tol:0.01,
- sol:'5 values, beech wali value 7.'},
-
-{id:'stat-4', ch:'statistics', type:'mcq', lvl:'easy',
- q:'Standard deviation aur variance ka relation kya hai?',
- o:['SD = variance<sup>2</sup>','SD = &radic;variance','SD = variance/2','Koi relation nahi'], a:1,
- sol:'Variance, SD ka square hota hai. Isliye SD = &radic;variance.'},
-
-{id:'stat-5', ch:'statistics', type:'num', lvl:'medium',
- q:'5 numbers ka mean 20 hai. Ek number hatane par baaki 4 ka mean 18 ho jata hai. Hataya gaya number kya hai?',
- ans:28, tol:0.01,
- sol:'Total = 100. Baaki 4 ka total = 72. Hataya number = 100 &minus; 72 = 28.'},
-
-{id:'stat-6', ch:'statistics', type:'mcq', lvl:'easy',
- q:'Mode kya hota hai?',
- o:['Sabse zyada baar aane wali value','Beech wali value','Average','Sabse badi value'], a:0,
- sol:'Mode wo observation hai jo sabse zyada baar aata hai.'},
-
-/* ---------------- Sequence & Series ---------------- */
-{id:'seq-1', ch:'sequence', type:'num', lvl:'easy',
- q:'Ek AP ka pehla term 3 aur common difference 4 hai. 10th term kya hai?',
- ans:39, tol:0.01,
- sol:'a<sub>n</sub> = a + (n&minus;1)d = 3 + 9(4) = 39.'},
-
-{id:'seq-2', ch:'sequence', type:'num', lvl:'medium',
- q:'GP 2, 1, 1/2, 1/4, ... ka sum to infinity kitna hai?',
- ans:4, tol:0.01,
- sol:'S<sub>&infin;</sub> = a/(1&minus;r) = 2/(1&minus;1/2) = 4.'},
-
-{id:'seq-3', ch:'sequence', type:'num', lvl:'easy',
- q:'Pehle 20 natural numbers ka sum kitna hai?',
- ans:210, tol:0.01,
- sol:'S = n(n+1)/2 = 20&times;21/2 = 210.'},
-
-{id:'seq-4', ch:'sequence', type:'mcq', lvl:'easy',
- q:'Kisi bhi positive numbers ke liye AM aur GM ke beech kya relation hota hai?',
- o:['AM &ge; GM','AM &le; GM','AM = GM hamesha','Koi relation nahi'], a:0,
- sol:'AM &ge; GM, aur equality sirf tab jab saare numbers barabar hon.'},
-
-{id:'seq-5', ch:'sequence', type:'num', lvl:'medium',
- q:'AP me a = 5, d = 3 hai. Pehle 10 terms ka sum kitna hai?',
- ans:185, tol:0.01,
- sol:'S<sub>n</sub> = n/2[2a + (n&minus;1)d] = 5[10 + 27] = 185.'},
-
-{id:'seq-6', ch:'sequence', type:'num', lvl:'medium',
- q:'GP 3, 6, 12, 24, ... ka 6th term kya hai?',
- ans:96, tol:0.01,
- sol:'a<sub>n</sub> = a r<sup>n&minus;1</sup> = 3 &times; 2<sup>5</sup> = 96.'},
-
-/* ---------------- Quadratic Equations ---------------- */
-{id:'quad-1', ch:'quadratic', type:'mcq', lvl:'easy',
- q:'x<sup>2</sup> &minus; 5x + 6 = 0 ke roots kya hain?',
- o:['2 aur 3','&minus;2 aur &minus;3','1 aur 6','&minus;1 aur 6'], a:0,
- sol:'(x&minus;2)(x&minus;3) = 0, to x = 2, 3. Check: sum 5, product 6.'},
-
-{id:'quad-2', ch:'quadratic', type:'mcq', lvl:'easy',
- q:'ax<sup>2</sup> + bx + c = 0 ke roots &alpha;, &beta; ke liye &alpha; + &beta; kitna hota hai?',
- o:['&minus;b/a','b/a','c/a','&minus;c/a'], a:0,
- sol:'Sum of roots = &minus;b/a, product = c/a.'},
-
-{id:'quad-3', ch:'quadratic', type:'num', lvl:'easy',
- q:'Agar roots 2 aur 3 hain, to equation x<sup>2</sup> &minus; 5x + 6 = 0 me roots ka sum kitna hai?',
- ans:5, tol:0.01,
- sol:'Sum = 2 + 3 = 5, jo &minus;b/a = 5 se match karta hai.'},
-
-{id:'quad-4', ch:'quadratic', type:'mcq', lvl:'easy',
- q:'Real aur distinct roots ke liye discriminant (D) ki condition kya hai?',
- o:['D > 0','D = 0','D < 0','D &ge; 0'], a:0,
- sol:'D = b<sup>2</sup> &minus; 4ac. D > 0 &rArr; real distinct, D = 0 &rArr; real equal, D < 0 &rArr; imaginary.'},
-
-{id:'quad-5', ch:'quadratic', type:'num', lvl:'medium',
- q:'x<sup>2</sup> &minus; 4x + 4 = 0 ka root kya hai?',
- ans:2, tol:0.01,
- sol:'D = 16 &minus; 16 = 0, to equal roots: x = 4/2 = 2.'},
-
-{id:'quad-6', ch:'quadratic', type:'num', lvl:'medium',
- q:'Agar &alpha;, &beta; equation x<sup>2</sup> &minus; 7x + 12 = 0 ke roots hain, to &alpha;<sup>2</sup> + &beta;<sup>2</sup> kitna hai?',
- ans:25, tol:0.01,
- sol:'&alpha;+&beta; = 7, &alpha;&beta; = 12. &alpha;<sup>2</sup>+&beta;<sup>2</sup> = 7<sup>2</sup> &minus; 2(12) = 49 &minus; 24 = 25.'},
-
-/* ---------------- Three Dimensional Geometry ---------------- */
-{id:'td-1', ch:'threeD', type:'num', lvl:'easy',
- q:'Points (1, 2, 3) aur (4, 6, 3) ke beech ki doori kitni hai?',
- ans:5, tol:0.01,
- sol:'&radic;(3<sup>2</sup> + 4<sup>2</sup> + 0) = &radic;25 = 5.'},
-
-{id:'td-2', ch:'threeD', type:'mcq', lvl:'easy',
- q:'z-axis ke along line ke direction cosines kya honge?',
- o:['(1, 0, 0)','(0, 1, 0)','(0, 0, 1)','(1, 1, 1)'], a:2,
- sol:'z-axis ki direction (0, 0, 1) hai, isliye DCs (0, 0, 1).'},
-
-{id:'td-3', ch:'threeD', type:'num', lvl:'easy',
- q:'Point (1, 2, 2) ki origin se doori kitni hai?',
- ans:3, tol:0.01,
- sol:'&radic;(1 + 4 + 4) = 3.'},
-
-{id:'td-4', ch:'threeD', type:'mcq', lvl:'easy',
- q:'Plane z = 0 kya hai?',
- o:['xy-plane','yz-plane','xz-plane','z-axis'], a:0,
- sol:'z = 0 par saare points ka z-coordinate zero hai, matlab xy-plane.'},
-
-{id:'td-5', ch:'threeD', type:'num', lvl:'easy',
- q:'(1, 2, 3) aur (3, 4, 5) ke midpoint ke coordinates ka sum kitna hai?',
- ans:9, tol:0.01,
- sol:'Midpoint = (2, 3, 4). Sum = 9.'},
-
-{id:'td-6', ch:'threeD', type:'mcq', lvl:'medium',
- q:'Do planes ke normals ka dot product zero ho to planes kaisi hoti hain?',
- o:['Perpendicular','Parallel','Coincident','Intersect karti hain par 45&deg; par'], a:0,
- sol:'Dot product zero &rArr; normals perpendicular &rArr; planes bhi perpendicular.'}
-]);
-
-window.QUESTIONS = (window.QUESTIONS || []).concat([
-/* ---------------- Definite Integration ---------------- */
-{id:'def-1', ch:'definite', type:'num', lvl:'easy',
- q:'&int;<sub>0</sub><sup>1</sup> x dx ka value kya hai? (decimal me)',
- ans:0.5, tol:0.01,
- sol:'[x<sup>2</sup>/2] 0 se 1 = 1/2 = 0.5.'},
-
-{id:'def-2', ch:'definite', type:'num', lvl:'easy',
- q:'&int;<sub>0</sub><sup>&pi;/2</sup> sin x dx kitna hai?',
- ans:1, tol:0.01,
- sol:'[&minus;cos x] 0 se &pi;/2 = &minus;(0) + 1 = 1.'},
-
-{id:'def-3', ch:'definite', type:'mcq', lvl:'easy',
- q:'&int;<sub>a</sub><sup>a</sup> f(x) dx kitna hota hai?',
- o:['Zero','f(a)','2f(a)','a'], a:0,
- sol:'Upper aur lower limit same ho to integral zero, chahe f kuch bhi ho.'},
-
-{id:'def-4', ch:'definite', type:'num', lvl:'easy',
- q:'&int;<sub>0</sub><sup>1</sup> x<sup>2</sup> dx ka value kitna hai? (decimal, 2 jagah)',
- ans:0.33, tol:0.01,
- sol:'[x<sup>3</sup>/3] 0 se 1 = 1/3 &asymp; 0.33.'},
-
-{id:'def-5', ch:'definite', type:'mcq', lvl:'medium',
- q:'Kaunsi property sahi hai?',
- o:['&int;<sub>0</sub><sup>a</sup> f(x)dx = &int;<sub>0</sub><sup>a</sup> f(a&minus;x)dx','&int;<sub>0</sub><sup>a</sup> f(x)dx = &int;<sub>0</sub><sup>a</sup> f(x+a)dx','&int;<sub>0</sub><sup>a</sup> f(x)dx = 2&int;<sub>0</sub><sup>a</sup> f(x)dx','&int;<sub>0</sub><sup>a</sup> f(x)dx = &minus;&int;<sub>0</sub><sup>a</sup> f(a&minus;x)dx'], a:0,
- sol:'x ko a&minus;x se replace karne par definite integral ki value nahi badalti. Ye king property hai.'},
-
-{id:'def-6', ch:'definite', type:'num', lvl:'medium',
- q:'&int;<sub>0</sub><sup>2</sup> (2x + 1) dx kitna hai?',
- ans:6, tol:0.01,
- sol:'[x<sup>2</sup> + x] 0 se 2 = 4 + 2 = 6.'},
-
-/* ---------------- Vector Algebra ---------------- */
-{id:'vec-1', ch:'vectoralgebra', type:'mcq', lvl:'easy',
- q:'|&icirc; + &jcirc; + k&#770;| ka value kya hai?',
- o:['1','&radic;2','&radic;3','3'], a:2,
- sol:'Magnitude = &radic;(1+1+1) = &radic;3.'},
-
-{id:'vec-2', ch:'vectoralgebra', type:'mcq', lvl:'easy',
- q:'Do non-zero vectors ke dot product zero hone ka matlab kya hai?',
- o:['Wo perpendicular hain','Wo parallel hain','Wo equal hain','Ek zero vector hai'], a:0,
- sol:'A&middot;B = |A||B|cos&theta;. Zero hone ke liye cos&theta; = 0, matlab &theta; = 90&deg;.'},
-
-{id:'vec-3', ch:'vectoralgebra', type:'num', lvl:'easy',
- q:'a = 2&icirc; + 3&jcirc; aur b = &icirc; &minus; &jcirc;. a&middot;b kitna hai?',
- ans:-1, tol:0.01,
- sol:'(2)(1) + (3)(&minus;1) = 2 &minus; 3 = &minus;1.'},
-
-{id:'vec-4', ch:'vectoralgebra', type:'mcq', lvl:'easy',
- q:'&icirc; &times; &jcirc; kis ke barabar hai?',
- o:['k&#770;','&minus;k&#770;','0','&icirc;'], a:0,
- sol:'Right hand rule se &icirc; &times; &jcirc; = k&#770;. (&jcirc; &times; &icirc; = &minus;k&#770;.)'},
-
-{id:'vec-5', ch:'vectoralgebra', type:'num', lvl:'easy',
- q:'|3&icirc; + 4&jcirc;| kitna hai?',
- ans:5, tol:0.01,
- sol:'&radic;(9 + 16) = 5.'},
-
-{id:'vec-6', ch:'vectoralgebra', type:'mcq', lvl:'medium',
- q:'Teen vectors coplanar hote hain jab unka scalar triple product?',
- o:['Zero ho','1 ho','Positive ho','Infinite ho'], a:0,
- sol:'[a b c] = 0 ka matlab teeno ek hi plane me hain (volume zero).'},
-
-/* ---------------- Trigonometric Ratios ---------------- */
-{id:'tr-1', ch:'trigratios', type:'mcq', lvl:'easy',
- q:'sin 30&deg; ka value kya hai?',
- o:['1/2','&radic;3/2','1/&radic;2','1'], a:0,
- sol:'sin 30&deg; = 1/2. (sin 45&deg; = 1/&radic;2, sin 60&deg; = &radic;3/2.)'},
-
-{id:'tr-2', ch:'trigratios', type:'mcq', lvl:'easy',
- q:'sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta; kitna hota hai?',
- o:['1','0','2','tan<sup>2</sup>&theta;'], a:0,
- sol:'Ye fundamental identity hai, har &theta; ke liye 1.'},
-
-{id:'tr-3', ch:'trigratios', type:'num', lvl:'easy',
- q:'tan 45&deg; ka value kya hai?',
- ans:1, tol:0.01,
- sol:'tan 45&deg; = sin45/cos45 = 1.'},
-
-{id:'tr-4', ch:'trigratios', type:'mcq', lvl:'easy',
- q:'sin(90&deg; &minus; &theta;) kis ke barabar hai?',
- o:['cos &theta;','sin &theta;','&minus;cos &theta;','tan &theta;'], a:0,
- sol:'Complementary angle: sin(90&deg;&minus;&theta;) = cos&theta;.'},
-
-{id:'tr-5', ch:'trigratios', type:'num', lvl:'medium',
- q:'sin 15&deg; cos 15&deg; ka value kitna hai? (decimal)',
- ans:0.25, tol:0.01,
- sol:'2 sin&theta; cos&theta; = sin2&theta; &rArr; sin15 cos15 = &frac12; sin30&deg; = &frac12; &times; &frac12; = 0.25.'},
-
-{id:'tr-6', ch:'trigratios', type:'mcq', lvl:'medium',
- q:'cos 2&theta; ka formula kaunsa sahi hai?',
- o:['1 &minus; 2sin<sup>2</sup>&theta;','2sin<sup>2</sup>&theta; &minus; 1','1 + 2sin<sup>2</sup>&theta;','2cos<sup>2</sup>&theta; + 1'], a:0,
- sol:'cos2&theta; = 1 &minus; 2sin<sup>2</sup>&theta; = 2cos<sup>2</sup>&theta; &minus; 1 = cos<sup>2</sup>&theta; &minus; sin<sup>2</sup>&theta;.'},
-
-/* ---------------- Trigonometric Equations ---------------- */
-{id:'te-1', ch:'trigeq', type:'mcq', lvl:'easy',
- q:'sin x = 0 ka general solution kya hai?',
- o:['x = n&pi;','x = 2n&pi;','x = (2n+1)&pi;/2','x = n&pi;/2'], a:0,
- sol:'sin x zero hota hai x = 0, &pi;, 2&pi;, ... par, matlab x = n&pi;, n &isin; Z.'},
-
-{id:'te-2', ch:'trigeq', type:'num', lvl:'medium',
- q:'2 sin x = 1 ke [0, 2&pi;) me kitne solutions hain?',
- ans:2, tol:0.01,
- sol:'sin x = 1/2 &rArr; x = &pi;/6 aur 5&pi;/6. Do solutions.'},
-
-{id:'te-3', ch:'trigeq', type:'mcq', lvl:'easy',
- q:'cos x = 0 ka general solution kya hai?',
- o:['x = (2n+1)&pi;/2','x = n&pi;','x = 2n&pi;','x = n&pi;/4'], a:0,
- sol:'cos x zero hota hai &pi;/2, 3&pi;/2, ... par, matlab x = (2n+1)&pi;/2.'},
-
-{id:'te-4', ch:'trigeq', type:'mcq', lvl:'medium',
- q:'tan x = 1 ka general solution kya hai?',
- o:['x = n&pi; + &pi;/4','x = 2n&pi; + &pi;/4','x = n&pi; &minus; &pi;/4','x = n&pi;/2 + &pi;/4'], a:0,
- sol:'tan ka period &pi; hai, isliye x = n&pi; + &pi;/4.'},
-
-{id:'te-5', ch:'trigeq', type:'num', lvl:'medium',
- q:'sin<sup>2</sup>x = 1 ke [0, 2&pi;] me kitne solutions hain?',
- ans:2, tol:0.01,
- sol:'sin x = &plusmn;1 &rArr; x = &pi;/2 aur 3&pi;/2. Do solutions.'},
-
-{id:'te-6', ch:'trigeq', type:'mcq', lvl:'medium',
- q:'sin x = cos x ka [0, 2&pi;) me solution kaunsa hai?',
- o:['&pi;/4 aur 5&pi;/4','&pi;/6 aur 5&pi;/6','&pi;/3 aur 4&pi;/3','Sirf &pi;/4'], a:0,
- sol:'tan x = 1 &rArr; x = &pi;/4 aur &pi;/4 + &pi; = 5&pi;/4.'}
-]);
-
-window.QUESTIONS = (window.QUESTIONS || []).concat([
-/* ---------------- Units & Dimensions ---------------- */
-{id:'units-1', ch:'units', type:'mcq', lvl:'easy',
- q:'Surface tension ka dimensional formula kya hai?',
- o:['[M L T<sup>-2</sup>]','[M T<sup>-2</sup>]','[M L<sup>-1</sup> T<sup>-2</sup>]','[M L<sup>2</sup> T<sup>-2</sup>]'], a:1,
- sol:'Surface tension = force / length = [M L T<sup>-2</sup>] / [L] = [M T<sup>-2</sup>]. (Surface energy per area bhi yahi deta hai: energy/area = M L<sup>2</sup>T<sup>-2</sup> / L<sup>2</sup>.)'},
-
-{id:'units-2', ch:'units', type:'mcq', lvl:'medium',
- q:'Agar force (F), velocity (v) aur time (T) ko fundamental quantities maan lein, to mass ka dimensional formula kya hoga?',
- o:['[F T v<sup>-1</sup>]','[F T v]','[F T<sup>-1</sup> v]','[F v<sup>-1</sup> T<sup>-1</sup>]'], a:0,
- sol:'F = m a = m (v/T) &rArr; m = F T / v. Isliye mass ka formula [F T v<sup>-1</sup>].'},
-
-{id:'units-3', ch:'units', type:'mcq', lvl:'easy',
- q:'Planck constant ke dimensions kis quantity ke dimensions ke barabar hain?',
- o:['Energy','Power','Angular momentum','Pressure'], a:2,
- sol:'h ki unit J&middot;s = [M L<sup>2</sup> T<sup>-1</sup>]. Angular momentum L = m v r = [M L<sup>2</sup> T<sup>-1</sup>]. Dono same.'},
-
-{id:'units-4', ch:'units', type:'mcq', lvl:'medium',
- q:'Ek quantity P = a<sup>3</sup>b<sup>2</sup> / (c&radic;d). a, b, c, d ke measurement me errors 1%, 2%, 3%, 4% hain. P me maximum percentage error kitna hoga?',
- o:['10%','12%','14%','6%'], a:1,
- sol:'Errors add hote hain powers ke saath: 3(1) + 2(2) + 1(3) + (1/2)(4) = 3 + 4 + 3 + 2 = 12%.'},
-
-{id:'units-5', ch:'units', type:'mcq', lvl:'easy',
- q:'Coefficient of viscosity ka dimensional formula kya hai?',
- o:['[M L<sup>-1</sup> T<sup>-1</sup>]','[M L T<sup>-1</sup>]','[M L<sup>-1</sup> T<sup>-2</sup>]','[M L<sup>2</sup> T<sup>-1</sup>]'], a:0,
- sol:'F = &eta;A(dv/dx) &rArr; &eta; = F/(A &middot; velocity gradient) = [M L T<sup>-2</sup>] / ([L<sup>2</sup>][T<sup>-1</sup>]) = [M L<sup>-1</sup> T<sup>-1</sup>].'},
-
-{id:'units-6', ch:'units', type:'num', lvl:'medium',
- q:'Kisi material ki density SI me 128 kg/m<sup>3</sup> hai. Ek aise system me jisme length ka unit 25 cm aur mass ka unit 50 g hai, density ka numerical value kitna hoga? (integer)',
- ans:40, tol:0.01,
- sol:'128 kg/m<sup>3</sup> = 0.128 g/cm<sup>3</sup>. Naya volume unit = 25<sup>3</sup> = 15625 cm<sup>3</sup>, to ek naye volume unit me mass = 0.128 &times; 15625 = 2000 g. Naye mass unit (50 g) me = 2000/50 = 40.'},
-
-/* ---------------- Kinematics ---------------- */
-{id:'kin-1', ch:'kinematics', type:'mcq', lvl:'easy',
- q:'Ek ball ko 20 m/s se seedha upar phenka jata hai (g = 10 m/s<sup>2</sup>). Wapas haath me aane me kitna time lagega?',
- o:['2 s','3 s','4 s','5 s'], a:2,
- sol:'Upar jaane ka time = u/g = 2 s. Aane ka bhi 2 s. Total 4 s.'},
-
-{id:'kin-2', ch:'kinematics', type:'num', lvl:'medium',
- q:'Ek body rest se 4 m/s<sup>2</sup> ke constant acceleration se chalti hai. Teesre second (3rd second) me kitni doori tay karegi? (metre me, integer)',
- ans:10, tol:0.01,
- sol:'s<sub>n</sub> = u + (a/2)(2n &minus; 1) = 0 + 2(5) = 10 m. (Ya: 3 s me 18 m, 2 s me 8 m, difference 10 m.)'},
-
-{id:'kin-3', ch:'kinematics', type:'mcq', lvl:'easy',
- q:'Kisi particle ka velocity-time graph time axis ke parallel seedhi line hai. To acceleration kya hai?',
- o:['Increasing','Zero','Constant par non-zero','Non-uniform'], a:1,
- sol:'v constant hai, isliye dv/dt = 0. Acceleration zero.'},
-
-{id:'kin-4', ch:'kinematics', type:'num', lvl:'easy',
- q:'Ek car 20 m/s se uniform deceleration se 5 s me ruk jati hai. Is dauran tay ki gayi doori? (metre me)',
- ans:50, tol:0.01,
- sol:'Average velocity = (20 + 0)/2 = 10 m/s, time 5 s, doori = 50 m. (Ya a = 4 m/s<sup>2</sup>, s = u<sup>2</sup>/2a = 400/8.)'},
-
-{id:'kin-5', ch:'kinematics', type:'mcq', lvl:'hard',
- q:'Ek particle ka n-ve second me displacement s<sub>n</sub> = (2n + 3) metre hai. Uska acceleration kya hai?',
- o:['2 m/s<sup>2</sup>','3 m/s<sup>2</sup>','4 m/s<sup>2</sup>','6 m/s<sup>2</sup>'], a:0,
- sol:'s<sub>n</sub> = u + (a/2)(2n &minus; 1) = (u &minus; a/2) + a n. Isko 2n + 3 se compare karo: a = 2 m/s<sup>2</sup>, aur u = 4 m/s.'},
-
-{id:'kin-6', ch:'kinematics', type:'mcq', lvl:'medium',
- q:'Ek projectile ki maximum height uske range ki 1/4 hai. Projection angle kya hai?',
- o:['30&deg;','45&deg;','60&deg;','tan<sup>-1</sup>(2)'], a:1,
- sol:'H/R = tan&theta;/4. H = R/4 &rArr; tan&theta; = 1 &rArr; &theta; = 45&deg;.'},
-
-/* ---------------- Newton's Laws of Motion ---------------- */
-{id:'nlm-1', ch:'nlm', type:'mcq', lvl:'easy',
- q:'Frictionless horizontal surface par rakhe 10 kg block par 20 N ka horizontal force lagta hai. Acceleration?',
- o:['0.5 m/s<sup>2</sup>','2 m/s<sup>2</sup>','20 m/s<sup>2</sup>','10 m/s<sup>2</sup>'], a:1,
- sol:'a = F/m = 20/10 = 2 m/s<sup>2</sup>.'},
-
-{id:'nlm-2', ch:'nlm', type:'num', lvl:'medium',
- q:'60 kg ka aadmi lift me khada hai. Lift 5 m/s<sup>2</sup> se neeche accelerate kar rahi hai (g = 10 m/s<sup>2</sup>). Uska apparent weight? (N me)',
- ans:300, tol:0.01,
- sol:'N = m(g &minus; a) = 60(10 &minus; 5) = 300 N.'},
-
-{id:'nlm-3', ch:'nlm', type:'mcq', lvl:'easy',
- q:'Newton ke third law ke action-reaction pair ke baare me kya sahi hai?',
- o:['Wo ek hi body par lagte hain','Wo alag-alag bodies par lagte hain aur same nature ke hote hain','Wo alag bodies par lagte hain par alag nature ke ho sakte hain','Wo ek doosre ko cancel kar dete hain isliye motion possible nahi'], a:1,
- sol:'Action aur reaction do alag bodies par lagte hain, same type ke (dono force), magnitude barabar, direction ulti. Isliye wo cancel nahi hote.'},
-
-{id:'nlm-4', ch:'nlm', type:'num', lvl:'medium',
- q:'3 kg aur 2 kg ke do blocks ek frictionless pulley ke upar string se latke hain (g = 10 m/s<sup>2</sup>). String me tension kitni hai? (N me)',
- ans:24, tol:0.01,
- sol:'a = (m<sub>1</sub> &minus; m<sub>2</sub>)g/(m<sub>1</sub>+m<sub>2</sub>) = (1)(10)/5 = 2 m/s<sup>2</sup>. T = m<sub>2</sub>(g + a) = 2(12) = 24 N.'},
-
-{id:'nlm-5', ch:'nlm', type:'num', lvl:'hard',
- q:'2 kg ki body rest se chalti hai aur uspar F = 4t (N) force 3 s tak lagta hai. 3 s baad speed? (m/s me)',
- ans:9, tol:0.01,
- sol:'Impulse = &int;4t dt (0 se 3) = 2t<sup>2</sup> = 18 N&middot;s. v = 18/2 = 9 m/s.'},
-
-{id:'nlm-6', ch:'nlm', type:'mcq', lvl:'medium',
- q:'Ek spring balance 5 kg ki body ko latka kar dikha raha hai. Lift 2 m/s<sup>2</sup> se upar accelerate kare to reading kya hogi (g = 10 m/s<sup>2</sup>)?',
- o:['50 N','60 N','40 N','Zero'], a:1,
- sol:'T = m(g + a) = 5(12) = 60 N. Upward acceleration me apparent weight badh jata hai.'},
-
-/* ---------------- Friction ---------------- */
-{id:'fric-1', ch:'friction', type:'mcq', lvl:'medium',
- q:'Kisi surface par angle of repose 30&deg; hai. Coefficient of static friction kitna hai?',
- o:['0.5','0.577','0.866','1'], a:1,
- sol:'&mu;<sub>s</sub> = tan&theta; = tan 30&deg; = 1/&radic;3 &asymp; 0.577.'},
-
-{id:'fric-2', ch:'friction', type:'num', lvl:'medium',
- q:'5 kg ka block horizontal floor par rakha hai, &mu;<sub>s</sub> = 0.4. Us par 15 N ka horizontal force lagaya jata hai (g = 10 m/s<sup>2</sup>). Friction force kitni hai? (N me)',
- ans:15, tol:0.01,
- sol:'Maximum static friction = 0.4 &times; 50 = 20 N. Applied 15 N < 20 N, isliye block nahi hilta aur friction applied force ke barabar = 15 N (self-adjusting).'},
-
-{id:'fric-3', ch:'friction', type:'num', lvl:'medium',
- q:'10 m/s se fisalta hua block rough floor par &mu; = 0.5 ke saath rukta hai (g = 10 m/s<sup>2</sup>). Rukne se pehle doori? (metre me)',
- ans:10, tol:0.01,
- sol:'a = &mu;g = 5 m/s<sup>2</sup>. s = u<sup>2</sup>/(2a) = 100/10 = 10 m.'},
-
-{id:'fric-4', ch:'friction', type:'mcq', lvl:'easy',
- q:'Friction ke teen type ki magnitude ka sahi order kya hai?',
- o:['Rolling > sliding > static','Static > sliding > rolling','Sliding > static > rolling','Rolling > static > sliding'], a:1,
- sol:'Static friction sabse bada (tode bina), phir sliding, sabse kam rolling. Isliye rolling friction sabse kam hota hai.'},
-
-{id:'fric-5', ch:'friction', type:'mcq', lvl:'easy',
- q:'Angle of friction aur angle of repose ke baare me kya sahi hai?',
- o:['Dono barabar hote hain','Angle of friction hamesha bada hota hai','Angle of repose hamesha bada hota hai','Dono ka koi relation nahi'], a:0,
- sol:'Dono ke liye tan&theta; = &mu;<sub>s</sub>, isliye dono barabar hote hain.'},
-
-{id:'fric-6', ch:'friction', type:'num', lvl:'medium',
- q:'2 kg ka block rough horizontal surface par hai, &mu;<sub>k</sub> = 0.5. Us par 20 N ka horizontal force lagta hai (g = 10 m/s<sup>2</sup>). Acceleration? (m/s<sup>2</sup> me)',
- ans:5, tol:0.01,
- sol:'Friction = 0.5 &times; 20 = 10 N. Net force = 20 &minus; 10 = 10 N. a = 10/2 = 5 m/s<sup>2</sup>.'}
-]);
-
-window.QUESTIONS = (window.QUESTIONS || []).concat([
-/* ---------------- Geometrical Optics ---------------- */
-{id:'opt-1', ch:'optics', type:'mcq', lvl:'easy',
- q:'Concave mirror ke saamne object centre of curvature (C) par rakha hai. Image kaisi banegi?',
- o:['C par, real, inverted, same size','Focus par, real, chhoti','C par, virtual, seedhi','Anant par, real'], a:0,
- sol:'Object C par ho to image bhi C par banti hai, real, inverted aur same size ki.'},
-
-{id:'opt-2', ch:'optics', type:'num', lvl:'hard',
- q:'Ek convex lens ki focal length hawa me 20 cm hai (glass ka n = 1.5). Pani me (n = 4/3) iski focal length kitni hogi? (cm me)',
- ans:80, tol:0.01,
- sol:'1/f = (n<sub>rel</sub> &minus; 1)(1/R<sub>1</sub> &minus; 1/R<sub>2</sub>). f<sub>water</sub>/f<sub>air</sub> = (1.5 &minus; 1)/((1.5)/(4/3) &minus; 1) = 0.5/0.125 = 4. To f = 80 cm.'},
-
-{id:'opt-3', ch:'optics', type:'mcq', lvl:'easy',
- q:'Total internal reflection kab hota hai?',
- o:['Denser se rarer medium me, angle of incidence critical angle se bada ho','Rarer se denser me, kisi bhi angle par','Denser se rarer me, critical angle se chhota ho','Sirf mirror me'], a:0,
- sol:'Light denser se rarer me jate waqt, agar incidence angle critical angle se bada ho to refraction nahi hota, poori light wapas aa jati hai.'},
-
-{id:'opt-4', ch:'optics', type:'num', lvl:'medium',
- q:'Convex lens (f = 15 cm) ke saamne object 10 cm door rakha hai. Image lens se kitni door banti hai? (cm me, magnitude)',
- ans:30, tol:0.01,
- sol:'1/v &minus; 1/u = 1/f, u = &minus;10: 1/v = 1/15 &minus; 1/10 = &minus;1/30, to v = &minus;30 cm. Image 30 cm door, usi side, virtual aur seedhi.'},
-
-{id:'opt-5', ch:'optics', type:'mcq', lvl:'easy',
- q:'Convex mirror hamesha kaisi image banata hai (real object ke liye)?',
- o:['Real aur inverted','Virtual, seedhi aur chhoti','Real aur same size','Virtual aur badi'], a:1,
- sol:'Convex mirror ka focus peeche hota hai, isliye image hamesha virtual, erect aur diminished banti hai. Isi liye vehicle me rear-view mirror ke roop me lagta hai.'},
-
-{id:'opt-6', ch:'optics', type:'num', lvl:'medium',
- q:'Ek medium ka refractive index &radic;2 hai. Critical angle kitna hoga? (degrees me)',
- ans:45, tol:0.01,
- sol:'sin C = 1/n = 1/&radic;2 &rArr; C = 45&deg;.'},
-
-/* ---------------- Electrostatics ---------------- */
-{id:'elec-1', ch:'electrostatics', type:'mcq', lvl:'easy',
- q:'Do point charges ke beech force F hai. Agar unke beech ki doori double kar di jaye to force kya hoga?',
- o:['2F','F/2','F/4','4F'], a:2,
- sol:'F &prop; 1/r<sup>2</sup>. Doori double &rArr; force chauthai (F/4).'},
-
-{id:'elec-2', ch:'electrostatics', type:'mcq', lvl:'easy',
- q:'Electrostatic equilibrium me conductor ke andar electric field kitna hota hai?',
- o:['Zero','Surface se centre tak badhta hai','Uniform non-zero','Charge par depend karta hai'], a:0,
- sol:'Conductor ke andar free electrons aise arrange hote hain ki andar net field zero ho jaye. Charge sirf surface par rukta hai.'},
-
-{id:'elec-3', ch:'electrostatics', type:'num', lvl:'medium',
- q:'2 &mu;C aur 3 &mu;C ke do charges 30 cm door vacuum me rakhe hain. Unke beech force kitna hai? (N me)',
- ans:0.6, tol:0.01,
- sol:'F = kq<sub>1</sub>q<sub>2</sub>/r<sup>2</sup> = 9&times;10<sup>9</sup> &times; (6&times;10<sup>-12</sup>)/(0.3)<sup>2</sup> = 0.054/0.09 = 0.6 N.'},
-
-{id:'elec-4', ch:'electrostatics', type:'mcq', lvl:'easy',
- q:'Parallel plate capacitor ki capacitance C hai. Plates ke beech ki doori double kar dein to capacitance?',
- o:['2C','C/2','4C','Wahi rahegi'], a:1,
- sol:'C = &epsilon;<sub>0</sub>A/d, to d double &rArr; C aadha.'},
-
-{id:'elec-5', ch:'electrostatics', type:'num', lvl:'medium',
- q:'2 &mu;F ka capacitor 100 V tak charge kiya gaya hai. Usme stored energy kitni hai? (mJ me)',
- ans:10, tol:0.01,
- sol:'U = &frac12;CV<sup>2</sup> = 0.5 &times; 2&times;10<sup>-6</sup> &times; 10<sup>4</sup> = 0.01 J = 10 mJ.'},
-
-{id:'elec-6', ch:'electrostatics', type:'mcq', lvl:'easy',
- q:'Gauss law ke hisaab se kisi closed surface se nikalne wala total electric flux kis par depend karta hai?',
- o:['Surface ke andar enclosed total charge par','Surface ke shape par','Bahar ke charges par bhi','Surface ke area par'], a:0,
- sol:'&phi; = q<sub>enclosed</sub>/&epsilon;<sub>0</sub>. Shape aur bahar ke charges se flux nahi badalta.'},
-
-/* ---------------- Current Electricity ---------------- */
-{id:'curr-1', ch:'current', type:'mcq', lvl:'easy',
- q:'6 &Omega; aur 3 &Omega; ke do resistors parallel me jode gaye hain. Equivalent resistance?',
- o:['9 &Omega;','4.5 &Omega;','2 &Omega;','3 &Omega;'], a:2,
- sol:'1/R = 1/6 + 1/3 = 1/2 &rArr; R = 2 &Omega;.'},
-
-{id:'curr-2', ch:'current', type:'mcq', lvl:'easy',
- q:'Drift velocity aur current ka relation kya hai?',
- o:['I = neAv<sub>d</sub>','I = neA/v<sub>d</sub>','I = nA/v<sub>d</sub>','I = ne/v<sub>d</sub>'], a:0,
- sol:'Current = charge density &times; area &times; drift velocity: I = n e A v<sub>d</sub>.'},
-
-{id:'curr-3', ch:'current', type:'num', lvl:'medium',
- q:'Ek wire ka resistance 10 &Omega; hai. Ise kheench kar lambai double kar di jati hai (volume same). Naya resistance? (&Omega; me)',
- ans:40, tol:0.01,
- sol:'L double &rArr; A aadha. R = &rho;L/A &rArr; R naya = 4 &times; purana = 40 &Omega;.'},
-
-{id:'curr-4', ch:'current', type:'num', lvl:'medium',
- q:'12 V ki battery (internal resistance 1 &Omega;) 5 &Omega; ke external resistor se judi hai. Circuit me current kitna hai? (A me)',
- ans:2, tol:0.01,
- sol:'I = E/(R + r) = 12/6 = 2 A. (Terminal voltage = 12 &minus; 2 = 10 V.)'},
-
-{id:'curr-5', ch:'current', type:'mcq', lvl:'easy',
- q:'Kirchhoff ka junction rule kis conservation par based hai?',
- o:['Charge conservation','Energy conservation','Momentum conservation','Mass conservation'], a:0,
- sol:'Junction par aane wala current jaane wale current ke barabar hota hai, kyunki charge na banta hai na nasht hota hai.'},
-
-{id:'curr-6', ch:'current', type:'mcq', lvl:'medium',
- q:'Wheatstone bridge ke balance ki condition kya hai?',
- o:['P/Q = R/S','P&middot;Q = R&middot;S','P/S = Q/R','P + Q = R + S'], a:0,
- sol:'Balance par galvanometer me current zero hota hai aur P/Q = R/S.'},
-
-/* ---------------- Rotational Motion ---------------- */
-{id:'rot-1', ch:'rotation', type:'mcq', lvl:'easy',
- q:'Ek uniform disc ka mass M aur radius R hai. Uske centre se jane wali axis ke about moment of inertia?',
- o:['MR<sup>2</sup>','MR<sup>2</sup>/2','MR<sup>2</sup>/4','2MR<sup>2</sup>/5'], a:1,
- sol:'Disc ke liye I = MR<sup>2</sup>/2. Diameter ke about MR<sup>2</sup>/4 hota hai.'},
-
-{id:'rot-2', ch:'rotation', type:'num', lvl:'medium',
- q:'2 kg m<sup>2</sup> ke moment of inertia wali body par 10 N&middot;m ka torque lagta hai. Angular acceleration? (rad/s<sup>2</sup> me)',
- ans:5, tol:0.01,
- sol:'&tau; = I&alpha; &rArr; &alpha; = 10/2 = 5 rad/s<sup>2</sup>.'},
-
-{id:'rot-3', ch:'rotation', type:'mcq', lvl:'easy',
- q:'Angular momentum kab conserved rehta hai?',
- o:['Jab net torque zero ho','Jab net force zero ho','Jab angular velocity constant ho','Hamesha'], a:0,
- sol:'dL/dt = &tau;<sub>net</sub>. Net torque zero ho to L constant. (Isliye ice skater haath andar karke spin tez karta hai.)'},
-
-{id:'rot-4', ch:'rotation', type:'num', lvl:'easy',
- q:'2 kg mass aur 0.5 m radius wali uniform disc ka centre se jane wali axis ke about moment of inertia? (kg m<sup>2</sup> me)',
- ans:0.25, tol:0.001,
- sol:'I = MR<sup>2</sup>/2 = 2 &times; 0.25 / 2 = 0.25 kg m<sup>2</sup>.'},
-
-{id:'rot-5', ch:'rotation', type:'mcq', lvl:'easy',
- q:'Rolling without slipping ki condition kya hai?',
- o:['v = &omega;R','v = &omega;/R','v = &omega;R<sup>2</sup>','&omega; = vR'], a:0,
- sol:'Contact point ka velocity zero hone ke liye v = &omega;R.'},
-
-{id:'rot-6', ch:'rotation', type:'mcq', lvl:'medium',
- q:'Ek solid sphere aur ek hollow sphere same incline par bina slip ke roll karte hain. Kaun pehle neeche pahunchega?',
- o:['Solid sphere','Hollow sphere','Dono ek saath','Data kaafi nahi'], a:0,
- sol:'a = g sin&theta;/(1 + I/MR<sup>2</sup>). Solid sphere ka I/MR<sup>2</sup> = 2/5, hollow ka 2/3. Chhota ratio zyada acceleration deta hai, isliye solid sphere pehle.'}
-]);
-
 
 </script>
 <script>
