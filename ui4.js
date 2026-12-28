@@ -73,6 +73,12 @@
     return h;
   };
 
+  function accLabel(p) {
+    if (p.accuracy !== null && p.accuracy !== undefined) return ' <span class="small">(' + p.accuracy + '% accuracy)</span>';
+    if (p.fresh) return ' <span class="small">(naya)</span>';
+    return ' <span class="small">(sab chhode)</span>';
+  }
+
   /* ---------- result: ab kya karo ---------- */
   U.nextStepsHTML = function () {
     var picks = C.nextSteps(S.db, 3);
@@ -83,8 +89,7 @@
     picks.forEach(function (p, i) {
       h += '<div class="step">' +
         '<div class="step-n">' + (i + 1) + '</div>' +
-        '<div class="step-body"><div class="step-name">' + U.esc(p.name) +
-        (p.accuracy !== null && p.accuracy !== undefined ? ' <span class="small">(' + p.accuracy + '% accuracy)</span>' : ' <span class="small">(naya)</span>') +
+        '<div class="step-body"><div class="step-name">' + U.esc(p.name) + accLabel(p) +
         '</div><div class="step-why">' + U.esc(p.reason) + '</div>' +
         '<div class="row" style="margin-top:8px">' +
         '<button class="btn small primary" data-act="drill" data-ch="' + p.ch + '">Drill: 10 sawal</button>' +
