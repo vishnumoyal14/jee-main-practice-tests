@@ -60,3 +60,37 @@ item.sel so the option stays highlighted, but grading uses item.answer.
 Colours: answered #2FAF00, not answered #E24401, not visited #E3E3E3, marked #6B41AE circle,
 answered+marked purple with green tick. Instructions page gates the paper behind an agree checkbox.
 Source for behaviour: NTA's own CBT document (nta.ac.in/Download/AboutCBT.pdf), not copied visuals.
+
+## v2 — dashboard, analysis, drill (2026-12-28)
+
+New screens: **home** (dashboard), **chapter** (one chapter), **analyse** (wajah tagging).
+Existing setup / instructions / CBT / result / review / history screens are unchanged in behaviour.
+
+Files added or changed:
+- `ui4.js` (new) — dashboard, chapter view, mistake tagging, next-step panel, drill start, nav paint. Loads last and calls `render()`.
+- `core.js` — added `analyse`, `chapterStats`, `overallCauses`, `nextSteps`, `suggestCause`, `lostOf`, `streak`, `CAUSES`, storage v2 + v1 migration.
+- `ui1.js` — default view `home`; `U.startTest(opts)` takes `{mode:'drill'}` (drill skips the instructions gate); `U.plain()` decodes question HTML to text.
+- `ui2.js` — result screen inserts the analysis card and the next-step card, chapter table gains a "Gaye" column, review shows each wrong answer's wajah, `U.chart` exposed, trailing `render()` moved to ui4.
+- `ui3.js` — question-paper modal now uses `U.plain` so `&times;`/`<sup>` don't leak as raw entities.
+- `style.css` — dashboard/analysis/tag styles; CBT palette now collapses to one column at 900px instead of 740px (the 8-column palette used to overflow on tablets 741–820px wide).
+
+### Analysis model (the numbers that must add up)
+For every question, potential marks = 4.
+- correct: earned 4, lost 0
+- wrong: earned −1, lost 5 (4 not earned + 1 penalty)
+- skipped: earned 0, lost 4
+
+So **marks + total lost = max marks**, always. `Core.analyse(result).balanced` asserts this; `analyse()` also returns `byCause` and `byChapter` buckets, and the cause buckets sum to `totalLost`.
+
+Causes: `silly` (galti se), `concept`, `formula`, `time`, `risk` (skipped on purpose). On submit every wrong/skipped row gets a first-pass cause from `Core.suggestCause` (fast wrong → silly, very slow → time, unvisited → concept). He can re-tag on the analyse screen or from Review; re-tagging only moves marks between causes, never changes the total.
+
+Manual NTA entries have no rows; their loss is derived from `result.byChapter` (`total*4 − marks`), which matches the same identity (5 per wrong + 4 per skipped), and lands in the `untagged` bucket.
+
+### Storage
+`localStorage['jeeTestPlatform.v2']`. On first load, if v2 is missing, v1 (`jeeTestPlatform.v1`) is read once and written into v2, so existing history survives. Export/import still dumps/loads the whole db object.
+
+### Next step
+`Core.nextSteps(db, 3)` ranks chapters by marks lost (plus a bump for accuracy < 50% and for skips), takes the dominant cause per chapter, and writes the reason in plain Hinglish. Chapters never tested fill the remaining slots. No percentile, rank or score prediction anywhere — the result and dashboard say so in a footnote.
+
+### Drill
+One chapter, 10 questions (or 12 for the whole chapter), 1.2 min per question, straight into the CBT screen, `attempt.mode = 'drill'`, result tagged "Chapter drill" and analysed like any other attempt.

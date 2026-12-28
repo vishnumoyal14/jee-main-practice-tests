@@ -7,7 +7,7 @@
 
   var S = U.S = {
     db: C.load(),
-    view: 'setup',
+    view: 'home',
     setup: { chapters: [], count: 20, minsPerQ: 2, types: ['mcq', 'num'] },
     test: null,
     result: null,
@@ -23,6 +23,13 @@
   };
   U.chName = function (id) { var c = C.chapterById(id); return c ? c.name : id; };
   U.esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  // Question text me <sup>/&times; jaise HTML hote hain. Plain text chahiye to yahi use karo.
+  U.plain = function (html) {
+    if (html === null || html === undefined) return '';
+    var d = document.createElement('div');
+    d.innerHTML = String(html);
+    return d.textContent || '';
+  };
   U.pct = function (a, b) { return b ? Math.round((a / b) * 1000) / 10 : 0; };
 
   /* ---------- setup ---------- */
@@ -104,7 +111,8 @@
     U.go('test');
   };
 
-  U.startTest = function () {
+  U.startTest = function (opts) {
+    opts = opts || {};
     var st = S.setup;
     var qs = C.pickQuestions(Q, st.chapters, st.count, st.types, S.db.seen);
     if (qs.length < 5) { alert('Itne sawal nahi hain. Aur chapters chuno.'); return; }
@@ -126,11 +134,12 @@
       idx: sections.length ? sections[0].idx[0] : 0,
       startedAt: Date.now(), endsAt: Date.now() + dur * 1000,
       durationSec: dur, chapterIds: st.chapters.slice(), lastTick: Date.now(),
-      code: 'T-' + Math.random().toString(36).slice(2, 6).toUpperCase()
+      code: 'T-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+      mode: opts.mode || 'test'
     };
     S.db.inProgress = S.test;
     C.save(S.db);
-    U.go('instructions');
+    U.go(S.test.mode === 'drill' ? 'test' : 'instructions');
   };
 
 })(window);

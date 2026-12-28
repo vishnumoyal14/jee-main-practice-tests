@@ -115,7 +115,7 @@ p{margin:0 0 10px}
   color:var(--blue);padding:7px 13px;border-radius:10px;
 }
 .timer.low{background:var(--red-soft);color:var(--red)}
-@media(max-width:820px){
+@media(max-width:900px){
   .palette{position:static}
   .pgrid{grid-template-columns:repeat(8,1fr)}
   .pgrid .pbtn{font-size:12px}
@@ -166,7 +166,7 @@ select,input[type=date],input[type=number],input[type=text]{
 .sectab.on{background:#d97706;border-color:#d97706;color:#fff}
 .headright{display:flex;gap:8px;align-items:center}
 .cbt-body{display:grid;grid-template-columns:1fr 228px;gap:12px;align-items:start}
-@media(max-width:740px){.cbt-body{grid-template-columns:1fr}}
+@media(max-width:900px){.cbt-body{grid-template-columns:1fr}}
 .qpanel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:280px}
 .qbar{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;flex-wrap:wrap}
 .qno{font-weight:800}
@@ -201,11 +201,91 @@ select,input[type=date],input[type=number],input[type=text]{
 .pbtn.markans{background:#6b41ae;border-color:#6b41ae;color:#fff;border-radius:50%;box-shadow:inset 0 -4px 0 #2faf00}
 .pbtn.cur{outline:2px solid #1a56db;outline-offset:2px}
 
+/* ---------- dashboard / analysis (v2) ---------- */
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.navbtn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-family:inherit;
+  font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;min-height:38px;
+}
+.navbtn.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+
+.hero{background:linear-gradient(135deg,#1a56db,#3b82f6);border:0;color:#fff}
+.hero-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.hero-k{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#cfdcff;font-weight:700}
+.hero h2{color:#fff;font-size:20px;margin:4px 0 2px}
+.hero-sub{color:#dce6ff;font-size:13.5px}
+.streakpill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;white-space:nowrap}
+.btn.white{background:#fff;border-color:#fff;color:var(--blue);font-weight:700}
+.btn.ghostw{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+
+.losstop{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:15px}
+.losstop b{font-size:20px}
+.causes{display:grid;gap:11px}
+.cause-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:5px}
+.cause-top b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hbar{height:8px;border-radius:5px;background:#e9eef7;overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--blue)}
+.hbar.silly i{background:#c92a1f}
+.hbar.concept i{background:#1a56db}
+.hbar.formula i{background:#a86b00}
+.hbar.time i{background:#6b3fa0}
+.hbar.risk i{background:#5b6478}
+.hbar.untagged i{background:#b9c2d4}
+.callout{background:var(--blue-soft);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:11px 13px;font-size:14.5px;margin-top:12px;color:#1f2c4d}
+
+.step{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fbfcfe}
+.step-n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.step-body{flex:1;min-width:0}
+.step-name{font-weight:700;font-size:15.5px}
+.step-why{font-size:13.5px;color:#33405c;margin-top:3px;line-height:1.5}
+
+.grid-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px}
+.chtile{
+  border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;text-align:left;
+  font-family:inherit;cursor:pointer;min-height:64px;display:block;color:var(--ink);
+}
+.chtile:active{transform:translateY(1px)}
+.chtile .cname{font-size:12.5px;font-weight:700;line-height:1.25;display:block}
+.chtile .cacc{font-size:11.5px;color:var(--muted);margin-top:5px;display:block;font-variant-numeric:tabular-nums}
+.chtile.acc-low{background:var(--red-soft);border-color:#f0c7c3}
+.chtile.acc-low .cacc{color:var(--red)}
+.chtile.acc-mid{background:var(--amber-soft);border-color:#f2dda0}
+.chtile.acc-mid .cacc{color:var(--amber)}
+.chtile.acc-high{background:var(--green-soft);border-color:#bfe3cd}
+.chtile.acc-high .cacc{color:var(--green)}
+.chtile.acc-none{background:#f7f9fd;border-style:dashed}
+.legend3{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.legend3 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dot.low{background:#f7d5d2}.dot.mid{background:#ffe6a8}.dot.high{background:#c9ebd8}.dot.none{background:#eef1f6;border:1px solid #d7dde9}
+.sect-h{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:16px 0 10px}
+
+.tagrow{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
+.taghead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tagq{font-size:14.5px;line-height:1.5;margin-bottom:5px}
+.tagans{font-size:13px;margin-bottom:9px;color:#33405c}
+.tagchips{gap:7px}
+.tagchip{min-height:40px;padding:8px 13px;font-size:14px}
+.badge.drill{background:var(--purple-soft);color:var(--purple)}
+@media(max-width:520px){
+  .grid-ch{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .hero h2{font-size:18px}
+  .losstop b{font-size:18px}
+  .topbar{padding:8px 12px;gap:8px}
+  .brand{font-size:15px!important}
+  .navbtn{padding:6px 12px;font-size:13.5px;min-height:36px}
+  .wrap{padding:12px 12px 56px}
+}
+
 </style>
 </head>
 <body>
 <div class="topbar">
   <div class="brand">Mera <span>Test</span> Platform</div>
+  <nav class="nav">
+    <button class="navbtn" data-nav="home" data-act="home">Home</button>
+    <button class="navbtn" data-nav="setup" data-act="newtest">Test</button>
+    <button class="navbtn" data-nav="history" data-act="view-history">History</button>
+  </nav>
   <div class="spacer"></div>
 </div>
 <div class="wrap"><div id="app"></div></div>
@@ -1836,7 +1916,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
 
 </script>
 <script>
-/* Core: chapters, storage, test building, scoring. No DOM. */
+/* Core: chapters, storage, test building, scoring, analysis. No DOM. */
 (function (root) {
   'use strict';
 
@@ -1873,22 +1953,54 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ];
 
   var MARK_CORRECT = 4, MARK_WRONG = -1;
-  var STORE_KEY = 'jeeTestPlatform.v1';
+  var STORE_KEY = 'jeeTestPlatform.v2';
+  var OLD_STORE_KEYS = ['jeeTestPlatform.v1'];
+
+  // Wajah: marks kis type ki galti se gaye. wrong = galat sawal par, skip = chhode sawal par.
+  var CAUSES = [
+    { id: 'silly',   label: 'Galti se galat',     short: 'Galti se', wrong: true,  skip: false, fix: 'Concept theek hai. Bas calculation aur last step check karna hai.' },
+    { id: 'concept', label: 'Concept nahi aata',  short: 'Concept',  wrong: true,  skip: true,  fix: 'Pehle theory sheet padho, phir usi chapter ke 10 sawal.' },
+    { id: 'formula', label: 'Formula bhool gaya', short: 'Formula',  wrong: true,  skip: true,  fix: 'Formula list banao aur roz 2 minute use dekho.' },
+    { id: 'time',    label: 'Time kam pada',      short: 'Time',     wrong: true,  skip: true,  fix: 'Timed drill karo, har sawal 90 second me.' },
+    { id: 'risk',    label: 'Risk nahi liya',     short: 'Chhoda',   wrong: false, skip: true,  fix: 'Aata tha to attempt karo. Negative se darna zyada mehnga padta hai.' }
+  ];
+
+  function causeById(id) {
+    for (var i = 0; i < CAUSES.length; i++) if (CAUSES[i].id === id) return CAUSES[i];
+    return null;
+  }
+  function causeLabel(id) {
+    if (id === 'untagged') return 'Wajah nahi batayi';
+    var c = causeById(id);
+    return c ? c.label : id;
+  }
 
   function blank() {
     return { attempts: [], seen: {}, inProgress: null };
   }
 
+  function normalise(d) {
+    if (!d || typeof d !== 'object') return blank();
+    if (!Array.isArray(d.attempts)) d.attempts = [];
+    if (!d.seen || typeof d.seen !== 'object') d.seen = {};
+    if (!('inProgress' in d)) d.inProgress = null;
+    return d;
+  }
+
   function load() {
     try {
       var raw = root.localStorage.getItem(STORE_KEY);
-      if (!raw) return blank();
-      var d = JSON.parse(raw);
-      if (!d || typeof d !== 'object') return blank();
-      if (!Array.isArray(d.attempts)) d.attempts = [];
-      if (!d.seen || typeof d.seen !== 'object') d.seen = {};
-      if (!('inProgress' in d)) d.inProgress = null;
-      return d;
+      if (raw) return normalise(JSON.parse(raw));
+      // purana data (v1) ho to utha lo, taki history na chhoote
+      for (var i = 0; i < OLD_STORE_KEYS.length; i++) {
+        var old = root.localStorage.getItem(OLD_STORE_KEYS[i]);
+        if (old) {
+          var d = normalise(JSON.parse(old));
+          try { root.localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (e) {}
+          return d;
+        }
+      }
+      return blank();
     } catch (e) { return blank(); }
   }
 
@@ -1939,17 +2051,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       byCh[k] = shuffle(byCh[k].slice(0, Math.max(4, byCh[k].length)));
     });
     var order = shuffle(Object.keys(byCh));
-    var out = [], i = 0, guard = 0;
-    while (out.length < count && guard < 500) {
+    var out2 = [], i = 0, guard = 0;
+    while (out2.length < count && guard < 500) {
       var progressed = false;
-      for (var k = 0; k < order.length && out.length < count; k++) {
+      for (var k = 0; k < order.length && out2.length < count; k++) {
         var list = byCh[order[k]];
-        if (i < list.length) { out.push(list[i]); progressed = true; }
+        if (i < list.length) { out2.push(list[i]); progressed = true; }
       }
       i++; guard++;
       if (!progressed) break;
     }
-    return out;
+    return out2;
   }
 
   function availableCount(bank, chapterIds, types) {
@@ -1991,7 +2103,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       if (!attempted) skipped++;
       else if (ok) { correct++; marks += MARK_CORRECT; }
       else { wrong++; marks += MARK_WRONG; }
-      return { qid: q.id, ch: q.ch, type: q.type, answer: ans, attempted: attempted, correct: ok, timeMs: item.timeMs || 0 };
+      return {
+        qid: q.id, ch: q.ch, type: q.type, answer: ans, sel: item.sel === undefined ? null : item.sel,
+        attempted: attempted, correct: ok, timeMs: item.timeMs || 0, cause: null, auto: false
+      };
     });
     var byCh = {};
     rows.forEach(function (r) {
@@ -2006,6 +2121,71 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       max: test.questions.length * MARK_CORRECT,
       accuracy: (correct + wrong) ? Math.round((correct / (correct + wrong)) * 1000) / 10 : 0,
       rows: rows, byChapter: byCh
+    };
+  }
+
+  /* ---------- analysis: marks kahan gaye ---------- */
+
+  // Ek sawal se kitne marks gaye: sahi = 0, galat = 5 (+4 chhoot gaya, -1 laga), chhoda = 4.
+  function lostOf(row) {
+    var earned = row.correct ? MARK_CORRECT : (row.attempted ? MARK_WRONG : 0);
+    return MARK_CORRECT - earned;
+  }
+
+  // Time dekh ke wajah ka andaaza. Ye sirf shuruaati guess hai, user badal sakta hai.
+  function suggestCause(row) {
+    if (!row || row.correct) return null;
+    var t = row.timeMs || 0;
+    if (!row.attempted) return t >= 60000 ? 'time' : 'concept';
+    if (t > 0 && t <= 20000) return 'silly';
+    if (t >= 180000) return 'time';
+    return 'concept';
+  }
+
+  // Poora result: kis wajah se kitne marks, kis chapter me kitne.
+  // marks + totalLost === max — yahi check app ke andar bhi hota hai.
+  function analyse(result) {
+    var rows = (result && result.rows) || [];
+    var byCause = {}, byChapter = {}, totalLost = 0, tagged = 0, untagged = 0, wrongN = 0, skipN = 0;
+
+    function bump(cause, lost) {
+      if (!(lost > 0)) return;
+      var k = cause || 'untagged';
+      var c = byCause[k] || (byCause[k] = { cause: k, n: 0, lost: 0 });
+      c.n++; c.lost += lost;
+      totalLost += lost;
+      if (k === 'untagged') untagged++; else tagged++;
+    }
+
+    if (rows.length) {
+      rows.forEach(function (r) {
+        var lost = lostOf(r);
+        var ch = byChapter[r.ch] || (byChapter[r.ch] = { ch: r.ch, total: 0, correct: 0, wrong: 0, skipped: 0, lost: 0 });
+        ch.total++; ch.lost += lost;
+        if (r.correct) ch.correct++;
+        else if (r.attempted) { ch.wrong++; wrongN++; }
+        else { ch.skipped++; skipN++; }
+        bump(r.cause, lost);
+      });
+    } else if (result && result.byChapter) {
+      // NTA app wale haath se daale gaye score: rows nahi hote
+      Object.keys(result.byChapter).forEach(function (k) {
+        var src = result.byChapter[k];
+        var lost = Math.max(0, (src.total || 0) * MARK_CORRECT - (src.marks || 0));
+        byChapter[k] = {
+          ch: k, total: src.total || 0, correct: src.correct || 0,
+          wrong: src.wrong || 0, skipped: src.skipped || 0, lost: lost
+        };
+        wrongN += src.wrong || 0; skipN += src.skipped || 0;
+        bump(null, lost);
+      });
+    }
+
+    var marks = (result && result.marks) || 0, max = (result && result.max) || 0;
+    return {
+      totalLost: totalLost, byCause: byCause, byChapter: byChapter,
+      tagged: tagged, untagged: untagged, wrong: wrongN, skipped: skipN,
+      balanced: (marks + totalLost) === max
     };
   }
 
@@ -2026,15 +2206,196 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     return byCh;
   }
 
+  // Chapter-wise lifetime stats, wajah ke saath. Dashboard, drill aur next-step sab isi par chalte hain.
+  function chapterStats(db) {
+    var out = {};
+    CHAPTERS.forEach(function (c) {
+      out[c.id] = {
+        ch: c.id, name: c.name, subj: c.subj, tests: 0, total: 0, correct: 0, wrong: 0,
+        skipped: 0, lost: 0, timeMs: 0, lastAt: null, causes: {}, attempts: 0
+      };
+    });
+    (db.attempts || []).forEach(function (a) {
+      var rows = (a.result && a.result.rows) || [];
+      var seenCh = {};
+      if (rows.length) {
+        rows.forEach(function (r) {
+          var s = out[r.ch]; if (!s) return;
+          s.total++;
+          if (r.correct) s.correct++;
+          else if (r.attempted) s.wrong++;
+          else s.skipped++;
+          s.lost += lostOf(r);
+          s.timeMs += r.timeMs || 0;
+          if (!r.correct) {
+            var k = r.cause || 'untagged';
+            var cc = s.causes[k] || (s.causes[k] = { cause: k, n: 0, lost: 0 });
+            cc.n++; cc.lost += lostOf(r);
+          }
+          seenCh[r.ch] = 1;
+        });
+      } else if (a.result && a.result.byChapter) {
+        Object.keys(a.result.byChapter).forEach(function (k) {
+          var s = out[k]; if (!s) return;
+          var src = a.result.byChapter[k];
+          s.total += src.total || 0;
+          s.correct += src.correct || 0;
+          s.wrong += src.wrong || 0;
+          s.skipped += src.skipped || 0;
+          s.lost += Math.max(0, (src.total || 0) * MARK_CORRECT - (src.marks || 0));
+          s.timeMs += src.timeMs || 0;
+          var miss = (src.wrong || 0) + (src.skipped || 0);
+          if (miss) {
+            var cc2 = s.causes.untagged || (s.causes.untagged = { cause: 'untagged', n: 0, lost: 0 });
+            cc2.n += miss;
+            cc2.lost += (src.wrong || 0) * 5 + (src.skipped || 0) * 4;
+          }
+          seenCh[k] = 1;
+        });
+      }
+      Object.keys(seenCh).forEach(function (k) {
+        var s = out[k]; if (!s) return;
+        s.attempts++;
+        if (a.at && (!s.lastAt || a.at > s.lastAt)) s.lastAt = a.at;
+      });
+    });
+    Object.keys(out).forEach(function (k) {
+      var s = out[k];
+      var att = s.correct + s.wrong;
+      s.attempted = att;
+      s.accuracy = att ? Math.round((s.correct / att) * 1000) / 10 : null;
+      s.avgTimeMs = s.total ? Math.round(s.timeMs / s.total) : 0;
+    });
+    return out;
+  }
+
+  function overallCauses(db) {
+    var byCause = {}, total = 0;
+    (db.attempts || []).forEach(function (a) {
+      if (!a.result) return;
+      var an = analyse(a.result);
+      total += an.totalLost;
+      Object.keys(an.byCause).forEach(function (k) {
+        var src = an.byCause[k];
+        var c = byCause[k] || (byCause[k] = { cause: k, n: 0, lost: 0 });
+        c.n += src.n; c.lost += src.lost;
+      });
+    });
+    return { byCause: byCause, totalLost: total };
+  }
+
+  function causeCount(causes, k) {
+    var c = (causes || {})[k];
+    if (!c) return 0;
+    return typeof c === 'number' ? c : (c.n || 0);
+  }
+
+  function topCause(causes) {
+    var best = null;
+    Object.keys(causes || {}).forEach(function (k) {
+      if (!best || causeCount(causes, k) > causeCount(causes, best)) best = k;
+    });
+    return best;
+  }
+
+  function reasonFor(chName, s, cause) {
+    var bucket = s.causes[cause];
+    var n = bucket ? (typeof bucket === 'number' ? bucket : bucket.n) : 0;
+    var lost = bucket && bucket.lost ? bucket.lost : s.lost;
+    var head = n + ' sawal ';
+    if (cause === 'untagged') {
+      return s.wrong + ' galat, ' + s.skipped + ' chhode — ' + lost + ' marks gaye. Wajah tag nahi hui, isliye plan adhoora hai.';
+    }
+    var mid = {
+      silly: 'galti se galat hue',
+      concept: 'concept clear na hone se gaye',
+      formula: 'formula bhoolne se gaye',
+      time: 'time kam padne se gaye',
+      risk: 'risk na lene se chhoot gaye'
+    }[cause] || 'gaye';
+    var tail = {
+      silly: 'Concept theek hai — bas checking aur speed chahiye.',
+      concept: 'Pehle theory sheet, phir isi chapter ke 10 sawal.',
+      formula: 'Formula list banao, phir timed drill.',
+      time: 'Isi chapter ka timed drill — har sawal 90 second.',
+      risk: 'Attempt karna seekho, chhodna sabse mehnga hai.'
+    }[cause] || '';
+    return head + mid + ' — ' + lost + ' marks ka nuksaan. ' + tail;
+  }
+
+  // Agla kaam: sabse zyada marks jahan gaye, wajah ke saath, 2-3 chapters.
+  function nextSteps(db, limit) {
+    limit = limit || 3;
+    var stats = chapterStats(db);
+    var list = [];
+    Object.keys(stats).forEach(function (k) {
+      var s = stats[k];
+      if (!s.total) return;
+      var cause = topCause(s.causes) || 'concept';
+      var score = s.lost;
+      if (s.accuracy !== null && s.accuracy < 50) score += 4;
+      if (s.skipped > 0) score += 2;
+      list.push({ ch: k, name: s.name, lost: s.lost, accuracy: s.accuracy, cause: cause, score: score });
+    });
+    list.sort(function (a, b) { return b.score - a.score || a.name.localeCompare(b.name); });
+
+    var picks = list.slice(0, limit).map(function (p) {
+      return {
+        ch: p.ch, name: p.name, lost: p.lost, accuracy: p.accuracy, cause: p.cause,
+        reason: reasonFor(p.name, stats[p.ch], p.cause),
+        action: (p.cause === 'concept' || p.cause === 'formula') ? 'theory-phir-drill' : 'drill'
+      };
+    });
+    if (picks.length < limit) {
+      CHAPTERS.forEach(function (c) {
+        if (picks.length >= limit) return;
+        if (stats[c.id].total) return;
+        picks.push({
+          ch: c.id, name: c.name, lost: 0, accuracy: null, cause: null, fresh: true,
+          reason: 'Is chapter ka ek bhi sawal abhi tak test me nahi aaya. Ek drill do, tab pata chalega kahan ho.',
+          action: 'drill'
+        });
+      });
+    }
+    return picks;
+  }
+
+  /* ---------- streak ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dayKey(d) {
+    if (typeof d === 'string') d = new Date(d);
+    if (!d || isNaN(d.getTime())) return null;
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function streak(db, now) {
+    now = now || new Date();
+    var days = {}, total = 0;
+    (db.attempts || []).forEach(function (a) {
+      var k = dayKey(a.at);
+      if (k && !days[k]) { days[k] = 1; total++; }
+    });
+    var cur = 0;
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (!days[dayKey(d)]) d.setDate(d.getDate() - 1); // aaj nahi diya to kal tak ki streak ginti hai
+    while (days[dayKey(d)]) { cur++; d.setDate(d.getDate() - 1); }
+    var today = !!days[dayKey(now)];
+    return { current: cur, days: total, today: today };
+  }
+
   root.Core = {
     CHAPTERS: CHAPTERS,
+    CAUSES: CAUSES,
     MARK_CORRECT: MARK_CORRECT,
     MARK_WRONG: MARK_WRONG,
     STORE_KEY: STORE_KEY,
     load: load, save: save, blank: blank,
-    chapterById: chapterById, shuffle: shuffle,
+    chapterById: chapterById, shuffle: shuffle, causeById: causeById, causeLabel: causeLabel,
     pickQuestions: pickQuestions, availableCount: availableCount, planCount: planCount,
-    isCorrect: isCorrect, scoreTest: scoreTest, aggregate: aggregate
+    isCorrect: isCorrect, scoreTest: scoreTest, aggregate: aggregate,
+    lostOf: lostOf, suggestCause: suggestCause, analyse: analyse,
+    chapterStats: chapterStats, overallCauses: overallCauses, nextSteps: nextSteps,
+    topCause: topCause, causeCount: causeCount, streak: streak, dayKey: dayKey
   };
 })(typeof window !== 'undefined' ? window : this);
 
@@ -2049,7 +2410,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
 
   var S = U.S = {
     db: C.load(),
-    view: 'setup',
+    view: 'home',
     setup: { chapters: [], count: 20, minsPerQ: 2, types: ['mcq', 'num'] },
     test: null,
     result: null,
@@ -2065,6 +2426,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   };
   U.chName = function (id) { var c = C.chapterById(id); return c ? c.name : id; };
   U.esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  // Question text me <sup>/&times; jaise HTML hote hain. Plain text chahiye to yahi use karo.
+  U.plain = function (html) {
+    if (html === null || html === undefined) return '';
+    var d = document.createElement('div');
+    d.innerHTML = String(html);
+    return d.textContent || '';
+  };
   U.pct = function (a, b) { return b ? Math.round((a / b) * 1000) / 10 : 0; };
 
   /* ---------- setup ---------- */
@@ -2146,7 +2514,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     U.go('test');
   };
 
-  U.startTest = function () {
+  U.startTest = function (opts) {
+    opts = opts || {};
     var st = S.setup;
     var qs = C.pickQuestions(Q, st.chapters, st.count, st.types, S.db.seen);
     if (qs.length < 5) { alert('Itne sawal nahi hain. Aur chapters chuno.'); return; }
@@ -2168,11 +2537,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       idx: sections.length ? sections[0].idx[0] : 0,
       startedAt: Date.now(), endsAt: Date.now() + dur * 1000,
       durationSec: dur, chapterIds: st.chapters.slice(), lastTick: Date.now(),
-      code: 'T-' + Math.random().toString(36).slice(2, 6).toUpperCase()
+      code: 'T-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+      mode: opts.mode || 'test'
     };
     S.db.inProgress = S.test;
     C.save(S.db);
-    U.go('instructions');
+    U.go(S.test.mode === 'drill' ? 'test' : 'instructions');
   };
 
 })(window);
@@ -2190,6 +2560,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     var t = S.test; if (!t) return;
     U.tickTime(); U.stopTimer();
     var res = C.scoreTest(t);
+    // Har galat/chhode sawal par shuruaati wajah: time dekh ke andaaza. User baad me badal sakta hai.
+    res.rows.forEach(function (r) {
+      if (!r.correct) { r.cause = C.suggestCause(r); r.auto = true; }
+    });
     var used = Math.round((Date.now() - t.startedAt) / 1000);
     var attempt = {
       id: 'a' + Date.now(),
@@ -2199,6 +2573,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       durationSec: t.durationSec,
       usedSec: Math.min(used, t.durationSec),
       auto: !!auto,
+      mode: t.mode || 'test',
       result: res
     };
     S.db.attempts.unshift(attempt);
@@ -2216,7 +2591,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     var r = a.result;
     var h = '<div class="card"><h2>Result ' + (a.manual
       ? '<span class="badge manual">NTA app, haath se daala</span>'
-      : '<span class="badge auto">is app me diya</span>') + '</h2><p class="hint">' +
+      : (a.mode === 'drill' ? '<span class="badge drill">Chapter drill</span>' : '<span class="badge auto">is app me diya</span>')) + '</h2><p class="hint">' +
       new Date(a.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) +
       ' &middot; ' + a.chapterIds.map(U.chName).join(', ') + '</p>';
     h += '<div class="scorecard">' +
@@ -2228,13 +2603,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       '<div class="stat"><div class="k">Time used</div><div class="v">' + U.fmt(a.usedSec) + '</div></div>' +
       '</div></div>';
 
-    h += '<div class="card"><h2>Chapter wise</h2><table><thead><tr><th>Chapter</th><th class="n">Qs</th><th class="n">Sahi</th><th class="n">Galat</th><th class="n">Marks</th><th class="n">Time</th></tr></thead><tbody>';
+    h += U.analysisHTML(a);
+
+    var an2 = C.analyse(r);
+    h += '<div class="card"><h2>Chapter wise</h2><table><thead><tr><th>Chapter</th><th class="n">Qs</th><th class="n">Sahi</th><th class="n">Galat</th><th class="n">Marks</th><th class="n">Gaye</th><th class="n">Time</th></tr></thead><tbody>';
     Object.keys(r.byChapter).forEach(function (k) {
       var c = r.byChapter[k];
+      var lost = an2.byChapter[k] ? an2.byChapter[k].lost : 0;
       h += '<tr><td>' + U.esc(U.chName(k)) + '</td><td class="n">' + c.total + '</td><td class="n ok">' + c.correct +
-        '</td><td class="n bad">' + c.wrong + '</td><td class="n">' + c.marks + '</td><td class="n">' + U.fmt(c.timeMs / 1000) + '</td></tr>';
+        '</td><td class="n bad">' + c.wrong + '</td><td class="n">' + c.marks + '</td><td class="n">' + lost +
+        '</td><td class="n">' + U.fmt(c.timeMs / 1000) + '</td></tr>';
     });
     h += '</tbody></table></div>';
+
+    h += U.nextStepsHTML(a);
 
     if (r.rows && r.rows.length) {
       h += '<div class="card"><h2>Time per question</h2><table><thead><tr><th class="n">Q</th><th>Chapter</th><th class="n">Time</th><th>Result</th></tr></thead><tbody>';
@@ -2261,7 +2643,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     S.review = a;
     filter = filter || 'all';
     var rows = a.result.rows;
-    var h = '<div class="card"><h2>Solutions</h2><p class="hint">' + a.chapterIds.map(U.chName).join(', ') + '</p><div class="tabs">' +
+    var h = '<div class="card"><h2>Solutions</h2><p class="hint">' + a.chapterIds.map(U.chName).join(', ') + '</p>' +
+      ((a.result.rows || []).length ? '<div class="row" style="margin-bottom:10px"><button class="btn small" data-act="tagview" data-id="' + a.id + '">Wajah badlo</button></div>' : '') +
+      '<div class="tabs">' +
       [['all', 'Sab'], ['wrong', 'Galat'], ['right', 'Sahi'], ['skip', 'Chhode']].map(function (f) {
         return '<button class="' + (filter === f[0] ? 'on' : '') + '" data-act="rfilter" data-v="' + f[0] + '">' + f[1] + '</button>';
       }).join('') + '</div>';
@@ -2287,6 +2671,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
         }).join('') + '</div>';
       }
       h += '<div class="ansline">Tumhara answer: <b>' + String(your) + '</b> &nbsp;&middot;&nbsp; Sahi answer: <b class="ok">' + String(right) + '</b></div>' +
+        (row.correct ? '' : '<div class="small">Wajah: <b>' + U.esc(C.causeLabel(row.cause || 'untagged')) + '</b></div>') +
         '<div class="sol"><b>Solution:</b> ' + q.sol + '</div>' +
         '<div class="small" style="margin-top:6px">Time: ' + U.fmt(row.timeMs / 1000) + '</div></div>';
     });
@@ -2313,6 +2698,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       '<line x1="' + pad + '" y1="' + pad + '" x2="' + (w - pad) + '" y2="' + pad + '" stroke="#f0f3f9"/>' +
       '<path d="' + path + '" fill="none" stroke="#1a56db" stroke-width="2.5"/>' + dots + '</svg>';
   }
+
+  U.chart = chart;
 
   U.renderHistory = function () {
     var db = S.db, h = '';
@@ -2423,7 +2810,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   window.render = function () {
     var el = document.getElementById('app');
     var h = '';
-    if (S.view === 'setup') h = U.renderSetup();
+    if (S.view === 'home') h = U.renderHome ? U.renderHome() : U.renderSetup();
+    else if (S.view === 'chapter') h = U.renderChapter ? U.renderChapter(S.chapterId) : U.renderSetup();
+    else if (S.view === 'analyse') h = U.renderAnalyse ? U.renderAnalyse() : U.renderSetup();
+    else if (S.view === 'setup') h = U.renderSetup();
     else if (S.view === 'test') h = U.renderTest();
     else if (S.view === 'result') h = U.renderResult();
     else if (S.view === 'review') h = U.renderReview(null, S.rfilter);
@@ -2431,6 +2821,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     else if (S.view === 'manual') h = U.renderManual();
     else if (S.view === 'instructions') h = U.renderInstructions();
     el.innerHTML = h;
+    if (U.paintNav) U.paintNav();
     var top = document.querySelector('.topbar');
     if (top) top.style.display = (S.view === 'test') ? 'none' : '';
     var tbar = document.getElementById('timer');
@@ -2537,8 +2928,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   window.addEventListener('beforeunload', function (e) {
     if (S.view === 'test') { e.preventDefault(); e.returnValue = ''; }
   });
-
-  render();
 })(window);
 
 </script>
@@ -2793,7 +3182,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       sec.idx.forEach(function (gi, j) {
         var q = t.questions[gi].q;
         html += '<div class="paperrow"><b>' + (j + 1) + '.</b> <span class="badge">' + U.esc(U.chName(q.ch)) + '</span> ' +
-          q.q.replace(/<[^>]+>/g, '').slice(0, 110) + (q.q.length > 110 ? '&hellip;' : '') + '</div>';
+          U.esc(U.plain(q.q).slice(0, 110)) + (U.plain(q.q).length > 110 ? '&hellip;' : '') + '</div>';
       });
     });
     html += '</div><div class="row"><button class="btn" data-act="closemodal">Band karo</button></div></div></div>';
@@ -2811,6 +3200,331 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     node.querySelector('[data-act="newtest"]').outerHTML = '';
     document.body.appendChild(node);
   };
+})(window);
+
+</script>
+<script>
+/* UI part 4: dashboard, chapter view, mistake tagging, next-step panel */
+(function (root) {
+  'use strict';
+  var C = root.Core, U = root.UI, S = U.S;
+
+  function stat(k, v) {
+    return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>';
+  }
+
+  function accClass(acc) {
+    if (acc === null || acc === undefined) return 'acc-none';
+    if (acc < 40) return 'acc-low';
+    if (acc < 70) return 'acc-mid';
+    return 'acc-high';
+  }
+  U.accClass = accClass;
+
+  /* ---------- cause bars ---------- */
+  var CAUSE_ORDER = ['silly', 'concept', 'formula', 'time', 'risk', 'untagged'];
+
+  function causeBars(byCause, totalLost) {
+    var h = '<div class="causes">';
+    var any = false;
+    CAUSE_ORDER.forEach(function (id) {
+      var c = byCause[id];
+      if (!c || !c.n) return;
+      any = true;
+      var pct = totalLost ? Math.round((c.lost / totalLost) * 100) : 0;
+      h += '<div class="cause">' +
+        '<div class="cause-top"><span>' + U.esc(C.causeLabel(id)) + '</span>' +
+        '<b>' + c.n + ' sawal &middot; ' + c.lost + ' marks</b></div>' +
+        '<div class="hbar ' + id + '"><i style="width:' + Math.max(3, pct) + '%"></i></div>' +
+        '</div>';
+    });
+    if (!any) h += '<p class="small">Abhi koi wajah record nahi hui.</p>';
+    return h + '</div>';
+  }
+  U.causeBars = causeBars;
+
+  /* ---------- result: marks kahan gaye ---------- */
+  U.analysisHTML = function (a) {
+    if (!a || !a.result) return '';
+    var an = C.analyse(a.result);
+    var h = '<div class="card"><h2>Marks kahan gaye</h2>';
+    if (!an.totalLost) {
+      h += '<p class="hint">Is test me ek bhi mark nahi gaya. Sab sahi. Ab next chapter ka drill lo.</p></div>';
+      return h;
+    }
+    h += '<p class="hint">Score + gaye marks = poore marks. Isliye neeche har mark ka hisaab hai.</p>';
+    h += '<div class="losstop"><div><b>' + an.totalLost + ' marks</b> gaye</div>' +
+      '<div class="small">' + an.wrong + ' galat (&minus;' + (an.wrong * 5) + ') &middot; ' +
+      an.skipped + ' chhode (&minus;' + (an.skipped * 4) + ')</div></div>';
+    h += causeBars(an.byCause, an.totalLost);
+
+    var top = null;
+    CAUSE_ORDER.forEach(function (id) {
+      var c = an.byCause[id];
+      if (c && (!top || c.lost > an.byCause[top].lost)) top = id;
+    });
+    if (top && top !== 'untagged') {
+      var cb = C.causeById(top);
+      h += '<div class="callout"><b>Sabse bada leak: ' + U.esc(C.causeLabel(top)) + '</b> &mdash; ' +
+        an.byCause[top].lost + ' marks. ' + U.esc(cb ? cb.fix : '') + '</div>';
+    }
+    if (an.untagged) {
+      h += '<div class="note" style="margin-top:10px">' + an.untagged + ' sawal ki wajah nahi batayi, isliye wo "Wajah nahi batayi" me hai. ' +
+        '<button class="btn small" data-act="tagview" data-id="' + a.id + '">Wajah batao</button></div>';
+    } else {
+      h += '<div class="row" style="margin-top:10px"><button class="btn small ghost" data-act="tagview" data-id="' + a.id + '">Wajah badlo</button>' +
+        '<span class="small">Wajah time dekh ke andaazi lagi hai. Galat lage to badal do.</span></div>';
+    }
+    h += '</div>';
+    return h;
+  };
+
+  /* ---------- result: ab kya karo ---------- */
+  U.nextStepsHTML = function () {
+    var picks = C.nextSteps(S.db, 3);
+    var h = '<div class="card"><h2>Ab kya karo</h2><p class="hint">Tumhare hi test data se, sabse zyada marks wahan pehle jahan sabse zyada gaye.</p>';
+    if (!picks.length) {
+      return h + '<p class="small">Pehle ek test do, phir yahan plan aayega.</p></div>';
+    }
+    picks.forEach(function (p, i) {
+      h += '<div class="step">' +
+        '<div class="step-n">' + (i + 1) + '</div>' +
+        '<div class="step-body"><div class="step-name">' + U.esc(p.name) +
+        (p.accuracy !== null && p.accuracy !== undefined ? ' <span class="small">(' + p.accuracy + '% accuracy)</span>' : ' <span class="small">(naya)</span>') +
+        '</div><div class="step-why">' + U.esc(p.reason) + '</div>' +
+        '<div class="row" style="margin-top:8px">' +
+        '<button class="btn small primary" data-act="drill" data-ch="' + p.ch + '">Drill: 10 sawal</button>' +
+        '<button class="btn small ghost" data-act="chapter" data-ch="' + p.ch + '">Chapter kholo</button>' +
+        '</div></div></div>';
+    });
+    h += '<p class="footnote">Ye plan tumhare attempts se banta hai. Koi percentile ya rank ka andaaza isme nahi hai.</p></div>';
+    return h;
+  };
+
+  /* ---------- dashboard ---------- */
+  U.renderHome = function () {
+    var db = S.db, atts = db.attempts || [];
+    var stats = C.chapterStats(db);
+    var st = C.streak(db);
+    var oc = C.overallCauses(db);
+    var picks = C.nextSteps(db, 3);
+    var top = picks[0];
+    var h = '';
+
+    var todayLine = top
+      ? (top.fresh ? 'Pehla kaam: ' + top.name + ' ka drill' : top.name + ' ka drill')
+      : 'Pehla test do, phir yahan plan banega';
+    h += '<div class="card hero">' +
+      '<div class="hero-row"><div><div class="hero-k">Aaj ka kaam</div><h2>' + U.esc(todayLine) + '</h2>' +
+      '<div class="hero-sub">' + (top ? '10 sawal &middot; 12 minute &middot; ek chapter' : 'Chapters chuno, timer chalta hai, phir analysis') + '</div></div>' +
+      '<div class="streakpill">' + (st.current ? st.current + ' din lagatar' : 'Aaj se shuru') + '</div></div>' +
+      '<div class="row" style="margin-top:14px">' +
+      (top ? '<button class="btn white" data-act="drill" data-ch="' + top.ch + '">Drill shuru karo</button>' : '') +
+      '<button class="btn white ghostw" data-act="newtest">Naya test banao</button>' +
+      '</div></div>';
+
+    var cor = 0, wrong = 0, best = 0, touched = 0, totalSec = 0;
+    atts.forEach(function (a) {
+      var r = a.result || {};
+      cor += r.correct || 0; wrong += r.wrong || 0;
+      totalSec += a.usedSec || 0;
+      var p = r.max ? (r.marks / r.max) * 100 : 0;
+      if (p > best) best = p;
+    });
+    Object.keys(stats).forEach(function (k) { if (stats[k].total) touched++; });
+    var acc = (cor + wrong) ? Math.round((cor / (cor + wrong)) * 100) : 0;
+
+    h += '<div class="card"><h2>Tumhara record</h2><div class="scorecard">' +
+      stat('Tests', atts.length) +
+      stat('Accuracy', atts.length ? acc + '%' : '\u2014') +
+      stat('Best score', atts.length ? Math.round(best) + '%' : '\u2014') +
+      stat('Chapters', touched + '/26') +
+      stat('Study time', atts.length ? U.fmt(totalSec) : '\u2014') +
+      '</div></div>';
+
+    if (picks.length) h += U.nextStepsHTML();
+
+    if (oc.totalLost) {
+      h += '<div class="card"><h2>Marks kis wajah se ja rahe hain</h2>' +
+        '<p class="hint">Sab tests mila ke. Ye batata hai galti ka type kya hai.</p>' +
+        causeBars(oc.byCause, oc.totalLost) + '</div>';
+    }
+
+    if (atts.length > 1) {
+      h += '<div class="card"><h2>Score trend</h2>' + U.chart(atts) + '</div>';
+    }
+
+    // chapter grid
+    h += '<div class="card"><h2>Chapter wise</h2>' +
+      '<p class="hint">Kisi bhi chapter par tap karo — uski accuracy dikhegi aur wahin se drill shuru hogi.</p>' +
+      '<div class="legend3"><span><i class="dot low"></i>40% se neeche</span><span><i class="dot mid"></i>40&ndash;70%</span>' +
+      '<span><i class="dot high"></i>70% se upar</span><span><i class="dot none"></i>abhi test nahi hua</span></div>';
+    ['Physics', 'Chemistry', 'Maths'].forEach(function (subj) {
+      h += '<div class="subj"><h3>' + subj + '</h3><div class="grid-ch">';
+      C.CHAPTERS.filter(function (c) { return c.subj === subj; }).forEach(function (c) {
+        var s = stats[c.id];
+        h += '<button class="chtile ' + accClass(s.accuracy) + '" data-act="chapter" data-ch="' + c.id + '">' +
+          '<span class="cname">' + U.esc(c.name) + '</span>' +
+          '<span class="cacc">' + (s.accuracy === null ? 'nahi diya' : s.accuracy + '% &middot; ' + s.total + ' sawal') + '</span>' +
+          '</button>';
+      });
+      h += '</div></div>';
+    });
+    h += '</div>';
+
+    h += '<div class="card"><div class="row">' +
+      '<button class="btn" data-act="view-history">Poori history</button>' +
+      '<button class="btn ghost" data-act="manual">NTA app ka score add karo</button>' +
+      '</div><p class="footnote">Sab kuch is tablet ke browser me save hota hai. Browser data clear karne se chala jayega, isliye History me Export button hai.</p></div>';
+    return h;
+  };
+
+  /* ---------- ek chapter ---------- */
+  U.renderChapter = function (id) {
+    var c = C.chapterById(id);
+    if (!c) { U.go('home'); return ''; }
+    var s = C.chapterStats(S.db)[id];
+    var bank = (root.QUESTIONS || []).filter(function (q) { return q.ch === id; });
+    var h = '<div class="card">' +
+      '<div class="row" style="margin-bottom:10px"><button class="btn small ghost" data-act="home">&larr; Home</button>' +
+      '<span class="badge">' + c.subj + '</span></div>' +
+      '<h2>' + U.esc(c.name) + '</h2>' +
+      '<p class="hint">' + (s.total ? 'Abhi tak ' + s.total + ' sawal is chapter se kiye.' : 'Is chapter ka ek bhi sawal abhi tak test me nahi aaya.') + '</p>' +
+      '<div class="scorecard">' +
+      stat('Accuracy', s.accuracy === null ? '\u2014' : s.accuracy + '%') +
+      stat('Sahi', s.correct) + stat('Galat', s.wrong) + stat('Chhode', s.skipped) +
+      stat('Marks gaye', s.lost) +
+      '</div>';
+
+    h += '<div class="row" style="margin-top:14px">' +
+      '<button class="btn primary" data-act="drill" data-ch="' + id + '">Drill: 10 sawal &middot; 12 min</button>' +
+      '<button class="btn" data-act="drill" data-ch="' + id + '" data-n="12">Poora chapter: 12 sawal</button>' +
+      '</div><p class="small" style="margin-top:8px">Timer chalta hai. Drill ka result bhi wahi history me judta hai.</p>';
+
+    if (s.total) {
+      h += '<h3 class="sect-h">Marks kis wajah se gaye</h3>' + causeBars(s.causes, s.lost);
+      var top = C.topCause(s.causes);
+      var cb = C.causeById(top);
+      if (cb) h += '<div class="callout">' + U.esc(cb.fix) + '</div>';
+    }
+    h += '</div>';
+
+    var mine = (S.db.attempts || []).filter(function (a) { return (a.chapterIds || []).indexOf(id) !== -1; }).slice(0, 6);
+    if (mine.length) {
+      h += '<div class="card"><h2>Is chapter ke attempts</h2><table><thead><tr><th>Kab</th><th class="n">Score</th><th class="n">Acc</th><th class="n">Time</th></tr></thead><tbody>';
+      mine.forEach(function (a) {
+        h += '<tr><td>' + new Date(a.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + '</td>' +
+          '<td class="n">' + a.result.marks + '/' + a.result.max + '</td>' +
+          '<td class="n">' + a.result.accuracy + '%</td>' +
+          '<td class="n">' + U.fmt(a.usedSec || 0) + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+
+    h += '<div class="card"><p class="small">Is chapter me ' + bank.length + ' sawal hain (maine likhe aur solve karke check kiye). ' +
+      'Drill har baar naye sawal chunega, pehle jo kam dekhe wo pehle.</p></div>';
+    return h;
+  };
+
+  /* ---------- wajah tag karo ---------- */
+  U.openTag = function (a) {
+    S.tagAttempt = a || S.result || S.review;
+    if (!S.tagAttempt || !S.tagAttempt.result || !(S.tagAttempt.result.rows || []).length) { U.go('result'); return; }
+    U.go('analyse');
+  };
+
+  U.setCause = function (i, cause) {
+    var a = S.tagAttempt;
+    if (!a || !a.result || !a.result.rows[i]) return;
+    a.result.rows[i].cause = cause;
+    a.result.rows[i].auto = false;
+    C.save(S.db);
+    render();
+  };
+
+  U.renderAnalyse = function () {
+    var a = S.tagAttempt || S.result;
+    if (!a || !a.result || !(a.result.rows || []).length) { U.go('home'); return ''; }
+    var rows = a.result.rows;
+    var items = [];
+    rows.forEach(function (r, i) { if (!r.correct) items.push({ r: r, i: i }); });
+    var h = '<div class="card"><h2>Wajah batao</h2>' +
+      '<p class="hint">Har galat aur chhode sawal par ek wajah chuno. Isse pata chalta hai marks kis type ki galti se gaye. ' +
+      'Jo tum nahi chunte, main time dekh ke andaaza lagata hu — wo badal sakte ho.</p>';
+    if (!items.length) {
+      return h + '<p class="small">Is test me koi sawal galat nahi hua. Kuch tag karne ki zaroorat nahi.</p>' +
+        '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="doneyes">Result dekho</button></div></div>';
+    }
+    var bank = root.QUESTIONS || [];
+    function bankQ(id) { for (var k = 0; k < bank.length; k++) if (bank[k].id === id) return bank[k]; return null; }
+
+    items.forEach(function (it) {
+      var r = it.r, q = bankQ(r.qid);
+      var allowed = C.CAUSES.filter(function (c) { return r.attempted ? c.wrong : c.skip; });
+      var qtext = q ? U.plain(q.q) : '';
+      if (qtext.length > 130) qtext = qtext.slice(0, 130) + '\u2026';
+      var your = q && r.attempted
+        ? (q.type === 'mcq' ? 'ABCD'[r.answer] + '. ' + U.plain(q.o[r.answer]) : r.answer)
+        : 'Nahi diya';
+      var right = q ? (q.type === 'mcq' ? 'ABCD'[q.a] + '. ' + U.plain(q.o[q.a]) : q.ans) : '';
+      h += '<div class="tagrow">' +
+        '<div class="taghead"><b>Q' + (it.i + 1) + '</b>' +
+        '<span class="badge">' + U.esc(U.chName(r.ch)) + '</span>' +
+        '<span class="' + (r.attempted ? 'bad' : 'skip') + '">' + (r.attempted ? 'Galat' : 'Chhoda') + '</span>' +
+        '<span class="small" style="margin-left:auto">' + U.fmt((r.timeMs || 0) / 1000) + '</span></div>' +
+        '<div class="tagq">' + U.esc(qtext) + '</div>' +
+        '<div class="tagans small">Tumhara: <b>' + U.esc(String(your)) + '</b> &middot; Sahi: <b class="ok">' + U.esc(String(right)) + '</b></div>' +
+        '<div class="chips tagchips">' + allowed.map(function (c) {
+          return '<button class="chip tagchip' + (r.cause === c.id ? ' on' : '') + '" data-act="tag" data-i="' + it.i + '" data-c="' + c.id + '">' +
+            U.esc(c.label) + '</button>';
+        }).join('') + '</div></div>';
+    });
+    h += '<div class="row" style="margin-top:6px"><button class="btn primary" data-act="doneyes">Ho gaya, analysis dekho</button>' +
+      '<button class="btn ghost" data-act="doneyes">Baad me</button></div></div>';
+    return h;
+  };
+
+  /* ---------- drill ---------- */
+  U.startDrill = function (ch, n) {
+    var c = C.chapterById(ch);
+    if (!c) { U.go('home'); return; }
+    n = n || 10;
+    var backup = S.setup;
+    S.setup = { chapters: [ch], count: n, minsPerQ: 1.2, types: ['mcq', 'num'] };
+    U.startTest({ mode: 'drill' });
+    S.setup = backup;
+  };
+
+  /* ---------- nav ---------- */
+  U.paintNav = function () {
+    var btns = document.querySelectorAll('.navbtn');
+    for (var i = 0; i < btns.length; i++) {
+      var v = btns[i].getAttribute('data-nav');
+      var on = (v === S.view) ||
+        (v === 'home' && (S.view === 'chapter' || S.view === 'analyse')) ||
+        (v === 'setup' && S.view === 'instructions');
+      btns[i].className = 'navbtn' + (on ? ' on' : '');
+    }
+  };
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    if (act === 'home') { U.go('home'); }
+    else if (act === 'chapter') { S.chapterId = t.getAttribute('data-ch'); U.go('chapter'); }
+    else if (act === 'drill') { U.startDrill(t.getAttribute('data-ch'), Number(t.getAttribute('data-n') || 10)); }
+    else if (act === 'tag') { U.setCause(Number(t.getAttribute('data-i')), t.getAttribute('data-c')); }
+    else if (act === 'tagview') {
+      var id = t.getAttribute('data-id');
+      var a = null;
+      (S.db.attempts || []).forEach(function (x) { if (x.id === id) a = x; });
+      U.openTag(a || S.result);
+    }
+    else if (act === 'doneyes') { U.go('result'); }
+  });
+
+  render();
 })(window);
 
 </script>

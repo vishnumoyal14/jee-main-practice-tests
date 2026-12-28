@@ -9,6 +9,10 @@
     var t = S.test; if (!t) return;
     U.tickTime(); U.stopTimer();
     var res = C.scoreTest(t);
+    // Har galat/chhode sawal par shuruaati wajah: time dekh ke andaaza. User baad me badal sakta hai.
+    res.rows.forEach(function (r) {
+      if (!r.correct) { r.cause = C.suggestCause(r); r.auto = true; }
+    });
     var used = Math.round((Date.now() - t.startedAt) / 1000);
     var attempt = {
       id: 'a' + Date.now(),
@@ -18,6 +22,7 @@
       durationSec: t.durationSec,
       usedSec: Math.min(used, t.durationSec),
       auto: !!auto,
+      mode: t.mode || 'test',
       result: res
     };
     S.db.attempts.unshift(attempt);
@@ -35,7 +40,7 @@
     var r = a.result;
     var h = '<div class="card"><h2>Result ' + (a.manual
       ? '<span class="badge manual">NTA app, haath se daala</span>'
-      : '<span class="badge auto">is app me diya</span>') + '</h2><p class="hint">' +
+      : (a.mode === 'drill' ? '<span class="badge drill">Chapter drill</span>' : '<span class="badge auto">is app me diya</span>')) + '</h2><p class="hint">' +
       new Date(a.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) +
       ' &middot; ' + a.chapterIds.map(U.chName).join(', ') + '</p>';
     h += '<div class="scorecard">' +
@@ -47,13 +52,20 @@
       '<div class="stat"><div class="k">Time used</div><div class="v">' + U.fmt(a.usedSec) + '</div></div>' +
       '</div></div>';
 
-    h += '<div class="card"><h2>Chapter wise</h2><table><thead><tr><th>Chapter</th><th class="n">Qs</th><th class="n">Sahi</th><th class="n">Galat</th><th class="n">Marks</th><th class="n">Time</th></tr></thead><tbody>';
+    h += U.analysisHTML(a);
+
+    var an2 = C.analyse(r);
+    h += '<div class="card"><h2>Chapter wise</h2><table><thead><tr><th>Chapter</th><th class="n">Qs</th><th class="n">Sahi</th><th class="n">Galat</th><th class="n">Marks</th><th class="n">Gaye</th><th class="n">Time</th></tr></thead><tbody>';
     Object.keys(r.byChapter).forEach(function (k) {
       var c = r.byChapter[k];
+      var lost = an2.byChapter[k] ? an2.byChapter[k].lost : 0;
       h += '<tr><td>' + U.esc(U.chName(k)) + '</td><td class="n">' + c.total + '</td><td class="n ok">' + c.correct +
-        '</td><td class="n bad">' + c.wrong + '</td><td class="n">' + c.marks + '</td><td class="n">' + U.fmt(c.timeMs / 1000) + '</td></tr>';
+        '</td><td class="n bad">' + c.wrong + '</td><td class="n">' + c.marks + '</td><td class="n">' + lost +
+        '</td><td class="n">' + U.fmt(c.timeMs / 1000) + '</td></tr>';
     });
     h += '</tbody></table></div>';
+
+    h += U.nextStepsHTML(a);
 
     if (r.rows && r.rows.length) {
       h += '<div class="card"><h2>Time per question</h2><table><thead><tr><th class="n">Q</th><th>Chapter</th><th class="n">Time</th><th>Result</th></tr></thead><tbody>';
@@ -80,7 +92,9 @@
     S.review = a;
     filter = filter || 'all';
     var rows = a.result.rows;
-    var h = '<div class="card"><h2>Solutions</h2><p class="hint">' + a.chapterIds.map(U.chName).join(', ') + '</p><div class="tabs">' +
+    var h = '<div class="card"><h2>Solutions</h2><p class="hint">' + a.chapterIds.map(U.chName).join(', ') + '</p>' +
+      ((a.result.rows || []).length ? '<div class="row" style="margin-bottom:10px"><button class="btn small" data-act="tagview" data-id="' + a.id + '">Wajah badlo</button></div>' : '') +
+      '<div class="tabs">' +
       [['all', 'Sab'], ['wrong', 'Galat'], ['right', 'Sahi'], ['skip', 'Chhode']].map(function (f) {
         return '<button class="' + (filter === f[0] ? 'on' : '') + '" data-act="rfilter" data-v="' + f[0] + '">' + f[1] + '</button>';
       }).join('') + '</div>';
@@ -106,6 +120,7 @@
         }).join('') + '</div>';
       }
       h += '<div class="ansline">Tumhara answer: <b>' + String(your) + '</b> &nbsp;&middot;&nbsp; Sahi answer: <b class="ok">' + String(right) + '</b></div>' +
+        (row.correct ? '' : '<div class="small">Wajah: <b>' + U.esc(C.causeLabel(row.cause || 'untagged')) + '</b></div>') +
         '<div class="sol"><b>Solution:</b> ' + q.sol + '</div>' +
         '<div class="small" style="margin-top:6px">Time: ' + U.fmt(row.timeMs / 1000) + '</div></div>';
     });
@@ -132,6 +147,8 @@
       '<line x1="' + pad + '" y1="' + pad + '" x2="' + (w - pad) + '" y2="' + pad + '" stroke="#f0f3f9"/>' +
       '<path d="' + path + '" fill="none" stroke="#1a56db" stroke-width="2.5"/>' + dots + '</svg>';
   }
+
+  U.chart = chart;
 
   U.renderHistory = function () {
     var db = S.db, h = '';
@@ -242,7 +259,10 @@
   window.render = function () {
     var el = document.getElementById('app');
     var h = '';
-    if (S.view === 'setup') h = U.renderSetup();
+    if (S.view === 'home') h = U.renderHome ? U.renderHome() : U.renderSetup();
+    else if (S.view === 'chapter') h = U.renderChapter ? U.renderChapter(S.chapterId) : U.renderSetup();
+    else if (S.view === 'analyse') h = U.renderAnalyse ? U.renderAnalyse() : U.renderSetup();
+    else if (S.view === 'setup') h = U.renderSetup();
     else if (S.view === 'test') h = U.renderTest();
     else if (S.view === 'result') h = U.renderResult();
     else if (S.view === 'review') h = U.renderReview(null, S.rfilter);
@@ -250,6 +270,7 @@
     else if (S.view === 'manual') h = U.renderManual();
     else if (S.view === 'instructions') h = U.renderInstructions();
     el.innerHTML = h;
+    if (U.paintNav) U.paintNav();
     var top = document.querySelector('.topbar');
     if (top) top.style.display = (S.view === 'test') ? 'none' : '';
     var tbar = document.getElementById('timer');
@@ -356,6 +377,4 @@
   window.addEventListener('beforeunload', function (e) {
     if (S.view === 'test') { e.preventDefault(); e.returnValue = ''; }
   });
-
-  render();
 })(window);

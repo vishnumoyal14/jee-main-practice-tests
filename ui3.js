@@ -248,7 +248,7 @@
       sec.idx.forEach(function (gi, j) {
         var q = t.questions[gi].q;
         html += '<div class="paperrow"><b>' + (j + 1) + '.</b> <span class="badge">' + U.esc(U.chName(q.ch)) + '</span> ' +
-          q.q.replace(/<[^>]+>/g, '').slice(0, 110) + (q.q.length > 110 ? '&hellip;' : '') + '</div>';
+          U.esc(U.plain(q.q).slice(0, 110)) + (U.plain(q.q).length > 110 ? '&hellip;' : '') + '</div>';
       });
     });
     html += '</div><div class="row"><button class="btn" data-act="closemodal">Band karo</button></div></div></div>';
